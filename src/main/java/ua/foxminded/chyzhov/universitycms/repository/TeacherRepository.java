@@ -14,7 +14,7 @@ public interface TeacherRepository extends JpaRepository<Teacher, Long> {
 
 	List<Teacher> findByPosition(String position);
 
-	@Query("SELECT t FROM Teacher t JOIN t.person p WHERE p.lastName = :lastName")
+	@Query("SELECT t FROM Teacher t WHERE t.person.lastName = :lastName")
 	List<Teacher> findByLastName(@Param("lastName") String lastName);
 
 	@Query("SELECT t FROM Teacher t JOIN t.department d WHERE d.departmentId = :departmentId")

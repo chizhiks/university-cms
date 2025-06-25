@@ -12,19 +12,19 @@ import ua.foxminded.chyzhov.universitycms.entity.ClassSession;
 @Repository
 public interface ClassSessionRepository extends JpaRepository<ClassSession, Integer> {
 
-	@Query("SELECT cs FROM ClassSession cs JOIN cs.subject s WHERE s.subjectId = :subjectId")
+	@Query("SELECT cs FROM ClassSession cs WHERE cs.subject.subjectId = :subjectId")
 	List<ClassSession> findBySubjectId(@Param("subjectId") int subjectId);
 
-	@Query("SELECT cs FROM ClassSession cs JOIN cs.teacher t WHERE t.id = :teacherId")
+	@Query("SELECT cs FROM ClassSession cs WHERE cs.teacher.id = :teacherId")
 	List<ClassSession> findByTeacherId(@Param("teacherId") Long teacherId);
 
-	@Query("SELECT cs FROM ClassSession cs JOIN cs.group g WHERE g.groupId = :groupId")
+	@Query("SELECT cs FROM ClassSession cs WHERE cs.group.groupId = :groupId")
 	List<ClassSession> findByGroupId(@Param("groupId") int groupId);
 
-	@Query("SELECT cs FROM ClassSession cs JOIN cs.room r WHERE r.roomId = :roomId")
+	@Query("SELECT cs FROM ClassSession cs WHERE cs.room.roomId = :roomId")
 	List<ClassSession> findByRoomId(@Param("roomId") int roomId);
 
-	@Query("SELECT cs FROM ClassSession cs JOIN cs.timeSlot ts WHERE ts.timeSlotId = :timeSlotId")
+	@Query("SELECT cs FROM ClassSession cs WHERE cs.timeSlot.timeSlotId = :timeSlotId")
 	List<ClassSession> findByTimeSlotId(@Param("timeSlotId") int timeSlotId);
 
 	@Query("SELECT cs FROM ClassSession cs WHERE cs.teacher.id = :teacherId AND cs.timeSlot.dayOfWeek = :dayOfWeek")
@@ -33,5 +33,4 @@ public interface ClassSessionRepository extends JpaRepository<ClassSession, Inte
 
 	@Query("SELECT cs FROM ClassSession cs WHERE cs.group.groupId = :groupId AND cs.timeSlot.dayOfWeek = :dayOfWeek")
 	List<ClassSession> findByGroupAndDayOfWeek(@Param("groupId") int groupId, @Param("dayOfWeek") String dayOfWeek);
-
 }

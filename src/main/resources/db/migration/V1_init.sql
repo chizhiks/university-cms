@@ -1,7 +1,6 @@
 DROP SCHEMA IF EXISTS university CASCADE;
 CREATE SCHEMA university;
 
-
 CREATE TABLE university.persons
 (
     id bigint NOT NULL,
@@ -25,13 +24,11 @@ CREATE TABLE university.groups
     group_id integer NOT NULL GENERATED ALWAYS AS IDENTITY ( INCREMENT 1 START 1 MINVALUE 1 MAXVALUE 2147483647 CACHE 1 ),
     group_name text COLLATE pg_catalog."default" NOT NULL,
     faculty_id integer NOT NULL,
-    CONSTRAINT group_pkey PRIMARY KEY (group_id)
-        INCLUDE(group_id),
+    CONSTRAINT group_pkey PRIMARY KEY (group_id),
     CONSTRAINT faculty_id FOREIGN KEY (faculty_id)
         REFERENCES university.faculties (faculty_id) MATCH SIMPLE
         ON UPDATE NO ACTION
         ON DELETE NO ACTION
-        NOT VALID
 );
 
 CREATE TABLE university.departments
@@ -44,7 +41,6 @@ CREATE TABLE university.departments
         REFERENCES university.faculties (faculty_id) MATCH SIMPLE
         ON UPDATE NO ACTION
         ON DELETE NO ACTION
-        NOT VALID
 );
 
 CREATE TABLE university.students
@@ -66,9 +62,14 @@ CREATE TABLE university.students
 CREATE TABLE university.teachers
 (
     id bigint NOT NULL,
-    "position" text COLLATE pg_catalog."default" NOT NULL,
+    position text COLLATE pg_catalog."default",
+    department_id integer,
     CONSTRAINT teacher_pkey PRIMARY KEY (id),
-    CONSTRAINT id_fkey FOREIGN KEY (id)
+    CONSTRAINT teacher_department_id_fkey FOREIGN KEY (department_id)
+        REFERENCES university.departments (department_id) MATCH SIMPLE
+        ON UPDATE NO ACTION
+        ON DELETE NO ACTION,
+    CONSTRAINT teacher_id_fkey FOREIGN KEY (id)
         REFERENCES university.persons (id) MATCH SIMPLE
         ON UPDATE NO ACTION
         ON DELETE NO ACTION
@@ -98,16 +99,15 @@ CREATE TABLE university.time_slots
     end_time time without time zone NOT NULL,
     schedule_id integer NOT NULL,
     date date NOT NULL,
-    "isRecurring" boolean NOT NULL,
-    "recurrenceType" text COLLATE pg_catalog."default" NOT NULL,
+    is_recurring boolean NOT NULL,
+    recurrence_type text COLLATE pg_catalog."default" NOT NULL,
     recurrence_interval integer NOT NULL,
-    "endDate" date NOT NULL,
+    end_date date NOT NULL,
     CONSTRAINT time_slot_pkey PRIMARY KEY (time_slot_id),
     CONSTRAINT time_slot_schedule_id_fkey FOREIGN KEY (schedule_id)
         REFERENCES university.schedules (schedule_id) MATCH SIMPLE
         ON UPDATE NO ACTION
         ON DELETE NO ACTION
-        NOT VALID
 );
 
 CREATE TABLE university.subjects
@@ -120,7 +120,7 @@ CREATE TABLE university.subjects
 
 CREATE TABLE university.class_sessions
 (
-    session_id integer NOT NULL,
+    session_id integer NOT NULL GENERATED ALWAYS AS IDENTITY ( INCREMENT 1 START 1 MINVALUE 1 MAXVALUE 2147483647 CACHE 1 ),
     subject_id integer NOT NULL,
     teacher_id bigint NOT NULL,
     group_id integer NOT NULL,
@@ -178,20 +178,6 @@ CREATE TABLE university.students_subjects
         ON DELETE NO ACTION
 );
 
-CREATE TABLE university.teachers_departments
-(
-    teacher_id bigint NOT NULL,
-    department_id integer NOT NULL,
-    CONSTRAINT teachers_departments_department_id_fkey FOREIGN KEY (department_id)
-        REFERENCES university.departments (department_id) MATCH SIMPLE
-        ON UPDATE NO ACTION
-        ON DELETE NO ACTION,
-    CONSTRAINT teachers_departments_teacher_id_fkey FOREIGN KEY (teacher_id)
-        REFERENCES university.teachers (id) MATCH SIMPLE
-        ON UPDATE NO ACTION
-        ON DELETE NO ACTION
-);
-
 CREATE TABLE university.teachers_subjects
 (
     teacher_id bigint NOT NULL,
@@ -206,47 +192,18 @@ CREATE TABLE university.teachers_subjects
         ON DELETE NO ACTION
 );
 
-ALTER TABLE IF EXISTS university.persons
-    OWNER to postgres;
-
-ALTER TABLE IF EXISTS university.faculties
-    OWNER to postgres;
-
-ALTER TABLE IF EXISTS university.groups
-    OWNER to postgres;
-    
-ALTER TABLE IF EXISTS university.departments
-    OWNER to postgres;
-    
-ALTER TABLE IF EXISTS university.students
-    OWNER to postgres;
-    
-ALTER TABLE IF EXISTS university.teachers
-    OWNER to postgres;
-    
-ALTER TABLE IF EXISTS university.rooms
-    OWNER to postgres;
-    
-ALTER TABLE IF EXISTS university.schedules
-    OWNER to postgres;
-
-ALTER TABLE IF EXISTS university.time_slots
-    OWNER to postgres;
-    
-ALTER TABLE IF EXISTS university.subjects
-    OWNER to postgres;
-    
-ALTER TABLE IF EXISTS university.class_sessions
-    OWNER to postgres;
-    
-ALTER TABLE IF EXISTS university.groups_subjects
-    OWNER to postgres;
-    
-ALTER TABLE IF EXISTS university.students_subjects
-    OWNER to postgres;
-    
-ALTER TABLE IF EXISTS university.teachers_departments
-    OWNER to postgres;
-    
-ALTER TABLE IF EXISTS university.teachers_subjects
-    OWNER to postgres;
+-- Встановлюємо власника таблиць
+ALTER TABLE IF EXISTS university.persons OWNER to postgres;
+ALTER TABLE IF EXISTS university.faculties OWNER to postgres;
+ALTER TABLE IF EXISTS university.groups OWNER to postgres;
+ALTER TABLE IF EXISTS university.departments OWNER to postgres;
+ALTER TABLE IF EXISTS university.students OWNER to postgres;
+ALTER TABLE IF EXISTS university.teachers OWNER to postgres;
+ALTER TABLE IF EXISTS university.rooms OWNER to postgres;
+ALTER TABLE IF EXISTS university.schedules OWNER to postgres;
+ALTER TABLE IF EXISTS university.time_slots OWNER to postgres;
+ALTER TABLE IF EXISTS university.subjects OWNER to postgres;
+ALTER TABLE IF EXISTS university.class_sessions OWNER to postgres;
+ALTER TABLE IF EXISTS university.groups_subjects OWNER to postgres;
+ALTER TABLE IF EXISTS university.students_subjects OWNER to postgres;
+ALTER TABLE IF EXISTS university.teachers_subjects OWNER to postgres;

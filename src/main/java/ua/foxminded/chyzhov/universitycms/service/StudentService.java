@@ -31,8 +31,8 @@ public class StudentService {
 		return studentRepository.findByLastName(lastName);
 	}
 
-	public List<Student> getStudentsByGroupId(int id) {
-		return studentRepository.findByGroupId(id);
+	public List<Student> getStudentsByGroupId(int groupId) {
+		return studentRepository.findByGroupId(groupId);
 	}
 
 	public List<Student> getStudentsByGradeYear(int gradeYear) {

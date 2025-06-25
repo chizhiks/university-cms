@@ -22,7 +22,7 @@ public interface SubjectRepository extends JpaRepository<Subject, Integer> {
 	@Query("SELECT s FROM Subject s JOIN s.groups g WHERE g.groupId = :groupId ")
 	List<Subject> findByGroupId(@Param("groupId") int groupId);
 
-	@Query("SELECT s FROM Subject c JOIN s.teachers t WHERE t.id = :teacherId")
+	@Query("SELECT s FROM Subject s JOIN s.teachers t WHERE t.id = :teacherId")
 	List<Subject> findByTeacherId(@Param("teacherId") Long teacherId);
 
 }

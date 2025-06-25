@@ -42,7 +42,7 @@ public class TimeSlot {
 	@Column(name = "is_recurring", nullable = false)
 	private boolean isRecurring;
 
-	@Column(name = "reccurence_type", nullable = false)
+	@Column(name = "recurrence_type", nullable = false)
 	private String recurrenceType;
 
 	@Column(name = "recurrence_interval", nullable = false)

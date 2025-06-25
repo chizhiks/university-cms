@@ -12,9 +12,10 @@ import ua.foxminded.chyzhov.universitycms.entity.Student;
 @Repository
 public interface StudentRepository extends JpaRepository<Student, Long> {
 
-	List<Student> findByGroupId(int id);
-
 	List<Student> findByGradeYear(int gradeYear);
+
+	@Query("SELECT s FROM Student s WHERE s.group.groupId = :groupId")
+	List<Student> findByGroupId(@Param("groupId") int groupId);
 
 	@Query("SELECT s FROM Student s WHERE s.person.lastName = :lastName")
 	List<Student> findByLastName(@Param("lastName") String lastName);

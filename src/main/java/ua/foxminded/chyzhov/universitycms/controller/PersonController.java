@@ -1,5 +1,7 @@
 package ua.foxminded.chyzhov.universitycms.controller;
 
+import java.util.Optional;
+
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -30,11 +32,11 @@ public class PersonController {
 	}
 
 	@GetMapping("/{id}")
-	public Person getPersonById(@PathVariable Long id) {
+	public Optional<Person> getPersonById(@PathVariable Long id) {
 		return personService.getPersonById(id);
 	}
 
-	@DeleteMapping
+	@DeleteMapping("/{id}")
 	public void deletePerson(@PathVariable Long id) {
 		personService.deletePersonById(id);
 	}

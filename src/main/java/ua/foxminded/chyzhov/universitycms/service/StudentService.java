@@ -8,126 +8,128 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import lombok.AllArgsConstructor;
+import org.springframework.transaction.annotation.Transactional;
 import ua.foxminded.chyzhov.universitycms.entity.Student;
 import ua.foxminded.chyzhov.universitycms.repository.StudentRepository;
 
 @Service
 @AllArgsConstructor
+@Transactional(readOnly = true)
 public class StudentService {
 
-	private StudentRepository studentRepository;
+    private StudentRepository studentRepository;
 
-	private static final Logger logger = LoggerFactory.getLogger(StudentService.class);
+    private static final Logger logger = LoggerFactory.getLogger(StudentService.class);
 
-	public Student saveStudent(Student student) {
+    public Student saveStudent(Student student) {
 
-		Student savedStudent = studentRepository.save(student);
+        Student savedStudent = studentRepository.save(student);
 
-		logger.info("Student with id: {} was successfully saved", savedStudent.getId());
+        logger.info("Student with id: {} was successfully saved", savedStudent.getId());
 
-		return savedStudent;
-	}
+        return savedStudent;
+    }
 
-	public List<Student> getAllStudents() {
+    public List<Student> getAllStudents() {
 
-		List<Student> students = studentRepository.findAll();
+        List<Student> students = studentRepository.findAll();
 
-		logger.info("{} students were found", students.size());
+        logger.info("{} students were found", students.size());
 
-		return students;
-	}
+        return students;
+    }
 
-	public Optional<Student> getStudentById(Long id) {
+    public Optional<Student> getStudentById(Long id) {
 
-		Optional<Student> student = studentRepository.findById(id);
+        Optional<Student> student = studentRepository.findById(id);
 
-		if (student.isPresent()) {
-			logger.info("Student with id: {} was successfully found", id);
-		} else {
-			logger.warn("Student with id: {] not found", id);
-		}
+        if (student.isPresent()) {
+            logger.info("Student with id: {} was successfully found", id);
+        } else {
+            logger.warn("Student with id: {] not found", id);
+        }
 
-		return student;
-	}
+        return student;
+    }
 
-	public List<Student> getStudentsByLastName(String lastName) {
+    public List<Student> getStudentsByLastName(String lastName) {
 
-		List<Student> students = studentRepository.findByLastName(lastName);
+        List<Student> students = studentRepository.findByLastName(lastName);
 
-		logger.info("{} students were found by lastName: {}", students.size(), lastName);
+        logger.info("{} students were found by lastName: {}", students.size(), lastName);
 
-		return students;
-	}
+        return students;
+    }
 
-	public List<Student> getStudentsByGroupId(int groupId) {
+    public List<Student> getStudentsByGroupId(int groupId) {
 
-		List<Student> students = studentRepository.findByGroupId(groupId);
+        List<Student> students = studentRepository.findByGroupId(groupId);
 
-		logger.info("{} students were found by groupId: {}", students.size(), groupId);
+        logger.info("{} students were found by groupId: {}", students.size(), groupId);
 
-		return students;
-	}
+        return students;
+    }
 
-	public List<Student> getStudentsByGradeYear(int gradeYear) {
+    public List<Student> getStudentsByGradeYear(int gradeYear) {
 
-		List<Student> students = studentRepository.findByGradeYear(gradeYear);
+        List<Student> students = studentRepository.findByGradeYear(gradeYear);
 
-		logger.info("{} students were found by gradeYear: {}", students.size(), gradeYear);
+        logger.info("{} students were found by gradeYear: {}", students.size(), gradeYear);
 
-		return students;
-	}
+        return students;
+    }
 
-	public List<Student> getStudentsBySubjectId(int subjectId) {
+    public List<Student> getStudentsBySubjectId(int subjectId) {
 
-		List<Student> students = studentRepository.findBySubjectId(subjectId);
+        List<Student> students = studentRepository.findBySubjectId(subjectId);
 
-		logger.info("{} students were found by subjectId: {}", students.size(), subjectId);
+        logger.info("{} students were found by subjectId: {}", students.size(), subjectId);
 
-		return students;
-	}
+        return students;
+    }
 
-	public int getStudentCountByGroupId(int groupId) {
+    public int getStudentCountByGroupId(int groupId) {
 
-		int count = studentRepository.countByGroupId(groupId);
+        int count = studentRepository.countByGroupId(groupId);
 
-		logger.info("{} students were counted by groupId: {}", count, groupId);
+        logger.info("{} students were counted by groupId: {}", count, groupId);
 
-		return count;
+        return count;
 
-	}
+    }
 
-	public Student updateStudent(Long id, Student studentDetails) {
-		Optional<Student> optionalStudent = studentRepository.findById(id);
+    public Student updateStudent(Long id, Student studentDetails) {
+        Optional<Student> optionalStudent = studentRepository.findById(id);
 
-		if (optionalStudent.isEmpty()) {
-			logger.error("Student with id: {} not found", id);
-			throw new RuntimeException("Student with id: " + id + " not found");
-		}
+        if (optionalStudent.isEmpty()) {
+            logger.error("Student with id: {} not found", id);
+            throw new RuntimeException("Student with id: " + id + " not found");
+        }
 
-		Student student = optionalStudent.get();
+        Student student = optionalStudent.get();
 
-		logger.info("Student with id: {} was successfully found to update", student.getId());
+        logger.info("Student with id: {} was successfully found to update", student.getId());
 
-		student.setGradeYear(studentDetails.getGradeYear());
-		student.setGroup(studentDetails.getGroup());
-		student.setSubjects(studentDetails.getSubjects());
+        student.setGradeYear(studentDetails.getGradeYear());
+        student.setGroup(studentDetails.getGroup());
+        student.setSubjects(studentDetails.getSubjects());
 
-		Student updatedStudent = studentRepository.save(student);
+        Student updatedStudent = studentRepository.save(student);
 
-		logger.info("Student with id: {} was successfully updated", updatedStudent.getId());
+        logger.info("Student with id: {} was successfully updated", updatedStudent.getId());
 
-		return updatedStudent;
-	}
+        return updatedStudent;
+    }
 
-	public void deleteStudentById(Long id) {
-		if (!studentRepository.existsById(id)) {
-			logger.error("Student with id: {} not found", id);
-			throw new RuntimeException("Student with id: " + id + " not found");
-		}
+    public void deleteStudentById(Long id) {
+        if (!studentRepository.existsById(id)) {
+            logger.error("Student with id: {} not found", id);
+            throw new RuntimeException("Student with id: " + id + " not found");
+        }
 
-		studentRepository.deleteById(id);
+        studentRepository.deleteById(id);
 
-		logger.info("Student with id: {} was successfully deleted", id);
-	}
+        logger.info("Student with id: {} was successfully deleted", id);
+    }
 
 }

@@ -2,6 +2,9 @@ package ua.foxminded.chyzhov.universitycms.entity;
 
 import java.util.List;
 
+import org.hibernate.annotations.OnDelete;
+import org.hibernate.annotations.OnDeleteAction;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -33,6 +36,7 @@ public class Student {
 	@OneToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name = "id")
 	@MapsId
+	@OnDelete(action = OnDeleteAction.CASCADE)
 	private Person person;
 
 	@ManyToMany

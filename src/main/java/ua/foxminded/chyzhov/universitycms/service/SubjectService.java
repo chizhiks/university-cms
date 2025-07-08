@@ -8,125 +8,127 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import lombok.AllArgsConstructor;
+import org.springframework.transaction.annotation.Transactional;
 import ua.foxminded.chyzhov.universitycms.entity.Subject;
 import ua.foxminded.chyzhov.universitycms.repository.SubjectRepository;
 
 @Service
 @AllArgsConstructor
+@Transactional(readOnly = true)
 public class SubjectService {
 
-	private SubjectRepository subjectRepository;
+    private SubjectRepository subjectRepository;
 
-	private static final Logger logger = LoggerFactory.getLogger(SubjectService.class);
+    private static final Logger logger = LoggerFactory.getLogger(SubjectService.class);
 
-	public Subject saveSubject(Subject subject) {
+    public Subject saveSubject(Subject subject) {
 
-		if (subjectRepository.existsBySubjectName(subject.getSubjectName())) {
-			logger.error("Subject with name: {} already exists", subject.getSubjectName());
-			throw new RuntimeException("Subject with name " + subject.getSubjectName() + " already exists");
-		}
+        if (subjectRepository.existsBySubjectName(subject.getSubjectName())) {
+            logger.error("Subject with name: {} already exists", subject.getSubjectName());
+            throw new RuntimeException("Subject with name " + subject.getSubjectName() + " already exists");
+        }
 
-		Subject savedSubject = subjectRepository.save(subject);
+        Subject savedSubject = subjectRepository.save(subject);
 
-		logger.info("Subject with id: {} was successfully saved", savedSubject.getSubjectId());
+        logger.info("Subject with id: {} was successfully saved", savedSubject.getSubjectId());
 
-		return savedSubject;
-	}
+        return savedSubject;
+    }
 
-	public List<Subject> getAllSubjects() {
+    public List<Subject> getAllSubjects() {
 
-		List<Subject> subjects = subjectRepository.findAll();
+        List<Subject> subjects = subjectRepository.findAll();
 
-		logger.info("{} subjects were found", subjects.size());
+        logger.info("{} subjects were found", subjects.size());
 
-		return subjects;
-	}
+        return subjects;
+    }
 
-	public Optional<Subject> getSubjectById(int subjectId) {
+    public Optional<Subject> getSubjectById(int subjectId) {
 
-		Optional<Subject> subject = subjectRepository.findById(subjectId);
+        Optional<Subject> subject = subjectRepository.findById(subjectId);
 
-		if (subject.isPresent()) {
-			logger.info("Subject with id: {} was successfully found", subjectId);
-		} else {
-			logger.warn("Subject with id: {] not found", subjectId);
-		}
+        if (subject.isPresent()) {
+            logger.info("Subject with id: {} was successfully found", subjectId);
+        } else {
+            logger.warn("Subject with id: {] not found", subjectId);
+        }
 
-		return subject;
-	}
+        return subject;
+    }
 
-	public Optional<Subject> getSubjectByName(String subjectName) {
+    public Optional<Subject> getSubjectByName(String subjectName) {
 
-		Optional<Subject> subject = subjectRepository.findBySubjectName(subjectName);
+        Optional<Subject> subject = subjectRepository.findBySubjectName(subjectName);
 
-		if (subject.isPresent()) {
-			logger.info("Subject with id: {} was successfully found by subjectName: {}", subject.get().getSubjectId(),
-					subjectName);
-		} else {
-			logger.warn("Subject with subjectName: {] not found", subjectName);
-		}
+        if (subject.isPresent()) {
+            logger.info("Subject with id: {} was successfully found by subjectName: {}", subject.get().getSubjectId(),
+                    subjectName);
+        } else {
+            logger.warn("Subject with subjectName: {] not found", subjectName);
+        }
 
-		return subject;
-	}
+        return subject;
+    }
 
-	public List<Subject> getSubjectsByCredits(int credits) {
+    public List<Subject> getSubjectsByCredits(int credits) {
 
-		List<Subject> subjects = subjectRepository.findByCredits(credits);
+        List<Subject> subjects = subjectRepository.findByCredits(credits);
 
-		logger.info("{} subjects were found by credits: {}", subjects.size(), credits);
+        logger.info("{} subjects were found by credits: {}", subjects.size(), credits);
 
-		return subjects;
-	}
+        return subjects;
+    }
 
-	public List<Subject> getSubjectByGroupId(int groupId) {
+    public List<Subject> getSubjectByGroupId(int groupId) {
 
-		List<Subject> subjects = subjectRepository.findByGroupId(groupId);
+        List<Subject> subjects = subjectRepository.findByGroupId(groupId);
 
-		logger.info("{} subjects were found by groupId: {}", subjects.size(), groupId);
+        logger.info("{} subjects were found by groupId: {}", subjects.size(), groupId);
 
-		return subjects;
-	}
+        return subjects;
+    }
 
-	public List<Subject> getSubjectsByTeacherId(Long teacherId) {
+    public List<Subject> getSubjectsByTeacherId(Long teacherId) {
 
-		List<Subject> subjects = subjectRepository.findByTeacherId(teacherId);
+        List<Subject> subjects = subjectRepository.findByTeacherId(teacherId);
 
-		logger.info("{} subjects were found by teacherId: {}", subjects.size(), teacherId);
+        logger.info("{} subjects were found by teacherId: {}", subjects.size(), teacherId);
 
-		return subjects;
-	}
+        return subjects;
+    }
 
-	public Subject updateSubject(int id, Subject subjectDetails) {
-		Optional<Subject> optionalSubject = subjectRepository.findById(id);
+    public Subject updateSubject(int id, Subject subjectDetails) {
+        Optional<Subject> optionalSubject = subjectRepository.findById(id);
 
-		if (optionalSubject.isEmpty()) {
-			logger.error("Subject with id: {} not found", id);
-			throw new RuntimeException("Subject with id: " + id + " not found");
-		}
+        if (optionalSubject.isEmpty()) {
+            logger.error("Subject with id: {} not found", id);
+            throw new RuntimeException("Subject with id: " + id + " not found");
+        }
 
-		Subject subject = optionalSubject.get();
+        Subject subject = optionalSubject.get();
 
-		logger.info("Subject with id: {} was successfully found to update", subject.getSubjectId());
+        logger.info("Subject with id: {} was successfully found to update", subject.getSubjectId());
 
-		subject.setSubjectName(subjectDetails.getSubjectName());
-		subject.setCredits(subjectDetails.getCredits());
+        subject.setSubjectName(subjectDetails.getSubjectName());
+        subject.setCredits(subjectDetails.getCredits());
 
-		Subject updatedSubject = subjectRepository.save(subject);
+        Subject updatedSubject = subjectRepository.save(subject);
 
-		logger.info("Subject with id: {} was successfully updated", updatedSubject.getSubjectId());
+        logger.info("Subject with id: {} was successfully updated", updatedSubject.getSubjectId());
 
-		return updatedSubject;
-	}
+        return updatedSubject;
+    }
 
-	public void deleteSubjectById(int id) {
-		if (!subjectRepository.existsById(id)) {
-			logger.error("Subject with id: {} not found", id);
-			throw new RuntimeException("Subject with id: " + id + " not found");
-		}
+    public void deleteSubjectById(int id) {
+        if (!subjectRepository.existsById(id)) {
+            logger.error("Subject with id: {} not found", id);
+            throw new RuntimeException("Subject with id: " + id + " not found");
+        }
 
-		subjectRepository.deleteById(id);
+        subjectRepository.deleteById(id);
 
-		logger.info("Subject with id: {} was successfully deleted", id);
-	}
+        logger.info("Subject with id: {} was successfully deleted", id);
+    }
 
 }

@@ -2,6 +2,9 @@ package ua.foxminded.chyzhov.universitycms.entity;
 
 import java.util.List;
 
+import org.hibernate.annotations.OnDelete;
+import org.hibernate.annotations.OnDeleteAction;
+
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -22,26 +25,27 @@ import lombok.Data;
 @Data
 public class Teacher {
 
-	@Id
-	private Long id;
+    @Id
+    private Long id;
 
-	@Column(name = "position")
-	private String position;
+    @Column(name = "position")
+    private String position;
 
-	@OneToOne(fetch = FetchType.LAZY)
-	@JoinColumn(name = "id")
-	@MapsId
-	private Person person;
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id")
+    @MapsId
+    @OnDelete(action = OnDeleteAction.CASCADE)
+    private Person person;
 
-	@ManyToOne(fetch = FetchType.LAZY)
-	@JoinColumn(name = "department_id")
-	private Department department;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "department_id")
+    private Department department;
 
-	@ManyToMany
-	@JoinTable(name = "teachers_subjects", schema = "university", joinColumns = @JoinColumn(name = "teacher_id"), inverseJoinColumns = @JoinColumn(name = "subject_id"))
-	private List<Subject> subjects;
+    @ManyToMany
+    @JoinTable(name = "teachers_subjects", schema = "university", joinColumns = @JoinColumn(name = "teacher_id"), inverseJoinColumns = @JoinColumn(name = "subject_id"))
+    private List<Subject> subjects;
 
-	@OneToMany(mappedBy = "teacher", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-	private List<ClassSession> classSessions;
+    @OneToMany(mappedBy = "teacher", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    private List<ClassSession> classSessions;
 
 }

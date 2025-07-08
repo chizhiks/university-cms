@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+    <title layout:title-pattern="$LAYOUT_TITLE - $CONTENT_TITLE">University
+        CMS</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css?family=Graduate"
+          rel="stylesheet">
+
+    <!-- Bootstrap CSS -->
+    <link th:href="@{/webjars/bootstrap/5.3.7/css/bootstrap.min.css}"
+          rel="stylesheet" media="screen"/>
+
+    <!-- Custom CSS -->
+    <link th:href="@{/css/core.css}" rel="stylesheet" media="screen"/>
+
+    <!-- Global font style -->
+    <style>
+        html, body, * {
+            font-family: 'Graduate', serif !important;
+        }
+
+        .navbar, .nav-link, .container, .btn, .form-control {
+            font-family: 'Graduate', serif !important;
+        }
+    </style>
+</head>
+<body>
+<!-- Header (navigation) -->
+<div th:replace="~{fragments/header :: header}">Header content
+    will be replaced
+</div>
+
+<!-- Main Content Container (БЕЗ SIDEBAR) -->
+<div class="container mt-4">
+    <div layout:fragment="content">
+        <h1>Default Content</h1>
+        <p>This content will be replaced by the page using this layout.</p>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer th:insert="~{fragments/footer :: footer}" class="footer mt-5">
+    Footer content will be inserted here
+</footer>
+
+<!-- Bootstrap JavaScript -->
+<script th:src="@{/webjars/bootstrap/5.3.7/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

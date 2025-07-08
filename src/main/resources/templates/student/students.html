@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/layout}">
+<head>
+    <title>Students List</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <h1>All Students</h1>
+
+    <div th:if="${students.empty}">
+        <p>No students found</p>
+    </div>
+
+    <div th:unless="${students.empty}">
+        <table class="table table-striped text-center align-middle">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>First Name</th>
+                <th>Last Name</th>
+                <th>Email</th>
+                <th>Grade Year</th>
+                <th>Group ID</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="student : ${students}">
+                <td th:text="${student.id}">1</td>
+                <td th:text="${student.person.firstName}">Name</td>
+                <td th:text="${student.person.lastName}">Surname</td>
+                <td th:text="${student.person.email}">email@example.com</td>
+                <td th:text="${student.gradeYear}">1</td>
+                <td th:text="${student.group.groupId}">1</td>
+                <td><a th:href="@{'/api/students/' + ${student.id}}"
+                       class="btn btn-primary btn-sm">View</a> <a
+                        th:href="@{'/api/students/' + ${student.id}}"
+                        class="btn btn-warning btn-sm">Update</a> <a
+                        th:href="@{'/api/students/' + ${student.id}}"
+                        class="btn btn-danger btn-sm">Delete</a></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

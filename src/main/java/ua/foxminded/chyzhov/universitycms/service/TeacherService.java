@@ -8,117 +8,119 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import lombok.AllArgsConstructor;
+import org.springframework.transaction.annotation.Transactional;
 import ua.foxminded.chyzhov.universitycms.entity.Teacher;
 import ua.foxminded.chyzhov.universitycms.repository.TeacherRepository;
 
 @Service
 @AllArgsConstructor
+@Transactional(readOnly = true)
 public class TeacherService {
 
-	private TeacherRepository teacherRepository;
+    private TeacherRepository teacherRepository;
 
-	private static final Logger logger = LoggerFactory.getLogger(TeacherService.class);
+    private static final Logger logger = LoggerFactory.getLogger(TeacherService.class);
 
-	public Teacher saveTeacher(Teacher teacher) {
+    public Teacher saveTeacher(Teacher teacher) {
 
-		Teacher savedTeacher = teacherRepository.save(teacher);
+        Teacher savedTeacher = teacherRepository.save(teacher);
 
-		logger.info("Teacher with id: {} was successfully saved", savedTeacher.getId());
+        logger.info("Teacher with id: {} was successfully saved", savedTeacher.getId());
 
-		return savedTeacher;
-	}
+        return savedTeacher;
+    }
 
-	public List<Teacher> getAllTeachers() {
+    public List<Teacher> getAllTeachers() {
 
-		List<Teacher> teachers = teacherRepository.findAll();
+        List<Teacher> teachers = teacherRepository.findAll();
 
-		logger.info("{} teachers were found", teachers.size());
+        logger.info("{} teachers were found", teachers.size());
 
-		return teachers;
-	}
+        return teachers;
+    }
 
-	public Optional<Teacher> getTeacherById(Long id) {
+    public Optional<Teacher> getTeacherById(Long id) {
 
-		Optional<Teacher> teacher = teacherRepository.findById(id);
+        Optional<Teacher> teacher = teacherRepository.findById(id);
 
-		if (teacher.isPresent()) {
-			logger.info("Teacher with id: {} was successfully found", id);
-		} else {
-			logger.warn("Teacher with id: {] not found", id);
-		}
+        if (teacher.isPresent()) {
+            logger.info("Teacher with id: {} was successfully found", id);
+        } else {
+            logger.warn("Teacher with id: {] not found", id);
+        }
 
-		return teacher;
-	}
+        return teacher;
+    }
 
-	public List<Teacher> getTeachersByLastName(String lastName) {
+    public List<Teacher> getTeachersByLastName(String lastName) {
 
-		List<Teacher> teachers = teacherRepository.findByLastName(lastName);
+        List<Teacher> teachers = teacherRepository.findByLastName(lastName);
 
-		logger.info("{} teachers were found by lastName: {}", teachers.size(), lastName);
+        logger.info("{} teachers were found by lastName: {}", teachers.size(), lastName);
 
-		return teachers;
-	}
+        return teachers;
+    }
 
-	public List<Teacher> getTeachersByDepartmentId(int departmentId) {
+    public List<Teacher> getTeachersByDepartmentId(int departmentId) {
 
-		List<Teacher> teachers = teacherRepository.findByDepartmentId(departmentId);
+        List<Teacher> teachers = teacherRepository.findByDepartmentId(departmentId);
 
-		logger.info("{} teachers were found by departmentId: {}", teachers.size(), departmentId);
+        logger.info("{} teachers were found by departmentId: {}", teachers.size(), departmentId);
 
-		return teachers;
-	}
+        return teachers;
+    }
 
-	public List<Teacher> getTeachersByPosition(String position) {
+    public List<Teacher> getTeachersByPosition(String position) {
 
-		List<Teacher> teachers = teacherRepository.findByPosition(position);
+        List<Teacher> teachers = teacherRepository.findByPosition(position);
 
-		logger.info("{} teachers were found by position: {}", teachers.size(), position);
+        logger.info("{} teachers were found by position: {}", teachers.size(), position);
 
-		return teachers;
-	}
+        return teachers;
+    }
 
-	public List<Teacher> getTeachersBySubjectId(int subjectId) {
+    public List<Teacher> getTeachersBySubjectId(int subjectId) {
 
-		List<Teacher> teachers = teacherRepository.findBySubjectId(subjectId);
+        List<Teacher> teachers = teacherRepository.findBySubjectId(subjectId);
 
-		logger.info("{} teachers were found by subjectId: {}", teachers.size(), subjectId);
+        logger.info("{} teachers were found by subjectId: {}", teachers.size(), subjectId);
 
-		return teachers;
-	}
+        return teachers;
+    }
 
-	public Teacher updateTeacher(Long id, Teacher teacherDetails) {
+    public Teacher updateTeacher(Long id, Teacher teacherDetails) {
 
-		Optional<Teacher> optionalTeacher = teacherRepository.findById(id);
+        Optional<Teacher> optionalTeacher = teacherRepository.findById(id);
 
-		if (optionalTeacher.isEmpty()) {
-			logger.error("Teacher with id: {} not found", id);
-			throw new RuntimeException("Teacher with id: " + id + " not found");
-		}
+        if (optionalTeacher.isEmpty()) {
+            logger.error("Teacher with id: {} not found", id);
+            throw new RuntimeException("Teacher with id: " + id + " not found");
+        }
 
-		Teacher teacher = optionalTeacher.get();
+        Teacher teacher = optionalTeacher.get();
 
-		logger.info("Teacher with id: {} was successfully found to update", teacher.getId());
+        logger.info("Teacher with id: {} was successfully found to update", teacher.getId());
 
-		teacher.setPosition(teacherDetails.getPosition());
-		teacher.setDepartment(teacherDetails.getDepartment());
-		teacher.setSubjects(teacherDetails.getSubjects());
+        teacher.setPosition(teacherDetails.getPosition());
+        teacher.setDepartment(teacherDetails.getDepartment());
+        teacher.setSubjects(teacherDetails.getSubjects());
 
-		Teacher updatedTeacher = teacherRepository.save(teacher);
+        Teacher updatedTeacher = teacherRepository.save(teacher);
 
-		logger.info("Teacher with id: {} was successfully updated", updatedTeacher.getId());
+        logger.info("Teacher with id: {} was successfully updated", updatedTeacher.getId());
 
-		return updatedTeacher;
-	}
+        return updatedTeacher;
+    }
 
-	public void deleteTeacherById(Long id) {
-		if (!teacherRepository.existsById(id)) {
-			logger.error("Teacher with id: {} not found", id);
-			throw new RuntimeException("Teacher with id: " + id + " not found");
-		}
+    public void deleteTeacherById(Long id) {
+        if (!teacherRepository.existsById(id)) {
+            logger.error("Teacher with id: {} not found", id);
+            throw new RuntimeException("Teacher with id: " + id + " not found");
+        }
 
-		teacherRepository.deleteById(id);
+        teacherRepository.deleteById(id);
 
-		logger.info("Teacher with id: {} was successfully deleted", id);
-	}
+        logger.info("Teacher with id: {} was successfully deleted", id);
+    }
 
 }

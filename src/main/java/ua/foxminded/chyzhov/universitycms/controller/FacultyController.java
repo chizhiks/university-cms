@@ -1,9 +1,11 @@
 package ua.foxminded.chyzhov.universitycms.controller;
 
 import lombok.AllArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 import ua.foxminded.chyzhov.universitycms.entity.Department;
 import ua.foxminded.chyzhov.universitycms.entity.Faculty;
 import ua.foxminded.chyzhov.universitycms.service.DepartmentService;
@@ -17,15 +19,15 @@ public class FacultyController {
     private FacultyService facultyService;
 
     @PostMapping
-    public String createFaculty(@RequestBody Faculty faculty) {
+    public String createFaculty(@ModelAttribute Faculty faculty) {
 
-        facultyService.saveFaculty(faculty);
+        Faculty savedFaculty = facultyService.saveFaculty(faculty);
 
-        return "redirect:/faculties/";
+        return "redirect:/faculties/" + savedFaculty.getFacultyId();
     }
 
     @PostMapping("/{id}/update")
-    public String updateFaculty(@PathVariable("id") int id, @RequestBody Faculty faculty) {
+    public String updateFaculty(@PathVariable("id") int id, @ModelAttribute Faculty faculty) {
 
         facultyService.updateFaculty(id, faculty);
 
@@ -43,15 +45,20 @@ public class FacultyController {
     @GetMapping("/{id}")
     public String getFacultyById(@PathVariable("id") int id, Model model) {
 
-        model.addAttribute("faculty", facultyService.getFacultyById(id));
-
-        return "faculty/faculty";
+        return facultyService.getFacultyById(id)
+                .map(faculty -> {
+                    model.addAttribute("faculty", faculty);
+                    return "faculty/faculty";
+                })
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
     }
 
     @DeleteMapping("/{id}")
-    public void deleteFaculty(@PathVariable("id") int id) {
-        
+    public String deleteFaculty(@PathVariable("id") int id) {
+
         facultyService.deleteFacultyById(id);
+
+        return "redirect:/faculties";
     }
 
 }

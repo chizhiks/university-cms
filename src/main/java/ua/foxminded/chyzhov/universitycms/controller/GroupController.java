@@ -1,9 +1,12 @@
 package ua.foxminded.chyzhov.universitycms.controller;
 
 import lombok.AllArgsConstructor;
+import org.apache.catalina.filters.ExpiresFilter;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 import ua.foxminded.chyzhov.universitycms.entity.Group;
 import ua.foxminded.chyzhov.universitycms.entity.Student;
 import ua.foxminded.chyzhov.universitycms.service.GroupService;
@@ -17,15 +20,15 @@ public class GroupController {
     private GroupService groupService;
 
     @PostMapping
-    public String createGroup(@RequestBody Group group) {
+    public String createGroup(@ModelAttribute Group group) {
 
-        groupService.saveGroup(group);
+        Group savedGroup = groupService.saveGroup(group);
 
-        return "redirect:/groups/";
+        return "redirect:/groups/" + savedGroup.getGroupId();
     }
 
     @PostMapping("/{id}/update")
-    public String updateGroup(@PathVariable("id") int id, @RequestBody Group group) {
+    public String updateGroup(@PathVariable("id") int id, @ModelAttribute Group group) {
 
         groupService.updateGroup(id, group);
 
@@ -43,15 +46,19 @@ public class GroupController {
     @GetMapping("/{id}")
     public String getGroupById(@PathVariable("id") int id, Model model) {
 
-        model.addAttribute("group", groupService.getGroupById(id));
-
-        return "student/student";
+        return groupService.getGroupById(id).map(group -> {
+                    model.addAttribute("group", group);
+                    return "group/group";
+                })
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
     }
 
     @DeleteMapping("/{id}")
-    public void deleteGroup(@PathVariable("id") int id) {
+    public String deleteGroup(@PathVariable("id") int id) {
 
         groupService.deleteGroupById(id);
+
+        return "redirect:/groups";
     }
 
 }

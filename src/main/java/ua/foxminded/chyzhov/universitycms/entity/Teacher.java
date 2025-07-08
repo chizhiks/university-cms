@@ -31,7 +31,7 @@ public class Teacher {
     @Column(name = "position")
     private String position;
 
-    @OneToOne(fetch = FetchType.LAZY)
+    @OneToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "id")
     @MapsId
     @OnDelete(action = OnDeleteAction.CASCADE)

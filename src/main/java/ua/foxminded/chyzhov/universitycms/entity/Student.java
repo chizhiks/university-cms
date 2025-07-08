@@ -33,7 +33,7 @@ public class Student {
 	@JoinColumn(name = "group_id", nullable = false)
 	private Group group;
 
-	@OneToOne(fetch = FetchType.LAZY)
+	@OneToOne(fetch = FetchType.EAGER)
 	@JoinColumn(name = "id")
 	@MapsId
 	@OnDelete(action = OnDeleteAction.CASCADE)

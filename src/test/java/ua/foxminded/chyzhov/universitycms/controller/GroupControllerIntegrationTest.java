@@ -73,7 +73,7 @@ public class GroupControllerIntegrationTest {
 
         given(groupService.updateGroup(any(Integer.class), any(Group.class))).willReturn(testGroup1);
 
-        mvc.perform(post("/api/groups/1/update")
+        mvc.perform(put("/api/groups/1")
                         .param("groupName", "Updated Group 1"))
                 .andExpectAll((status().is3xxRedirection()),
                         (redirectedUrl("/groups/" + (testGroup1.getGroupId() + 1))));

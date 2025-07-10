@@ -14,13 +14,13 @@ import ua.foxminded.chyzhov.universitycms.repository.PersonRepository;
 
 @Service
 @AllArgsConstructor
-@Transactional(readOnly = true)
 public class PersonService {
 
     private PersonRepository personRepository;
 
     private static final Logger logger = LoggerFactory.getLogger(PersonService.class);
 
+    @Transactional(readOnly = true)
     public Person savePerson(Person person) {
 
         if (personRepository.existsByEmail(person.getEmail())) {
@@ -70,6 +70,7 @@ public class PersonService {
         return person;
     }
 
+    @Transactional(readOnly = true)
     public Person updatePerson(Long id, Person personDetails) {
 
         Optional<Person> optionalPerson = personRepository.findById(id);
@@ -95,6 +96,7 @@ public class PersonService {
         return updatedPerson;
     }
 
+    @Transactional(readOnly = true)
     public void deletePersonById(Long id) {
 
         if (!personRepository.existsById(id)) {

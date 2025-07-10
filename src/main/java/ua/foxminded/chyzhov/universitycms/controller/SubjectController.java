@@ -26,7 +26,7 @@ public class SubjectController {
         return "redirect:/subjects/" + savedSubject.getSubjectId();
     }
 
-    @PostMapping("/{id}/update")
+    @PutMapping("/{id}")
     public String updateSubject(@PathVariable("id") int id, @ModelAttribute Subject subject) {
 
         subjectService.updateSubject(id, subject);

@@ -14,13 +14,13 @@ import ua.foxminded.chyzhov.universitycms.repository.FacultyRepository;
 
 @Service
 @AllArgsConstructor
-@Transactional(readOnly = true)
 public class FacultyService {
 
     private FacultyRepository facultyRepository;
 
     private static final Logger logger = LoggerFactory.getLogger(FacultyService.class);
 
+    @Transactional(readOnly = true)
     public Faculty saveFaculty(Faculty faculty) {
 
         if (facultyRepository.existsByFacultyName(faculty.getFacultyName())) {
@@ -70,6 +70,7 @@ public class FacultyService {
         return faculty;
     }
 
+    @Transactional(readOnly = true)
     public Faculty updateFaculty(int id, Faculty facultyDetails) {
 
         Optional<Faculty> optionalFaculty = facultyRepository.findById(id);
@@ -92,6 +93,7 @@ public class FacultyService {
         return updatedFaculty;
     }
 
+    @Transactional(readOnly = true)
     public void deleteFacultyById(int id) {
         if (!facultyRepository.existsById(id)) {
             logger.error("Faculty with id: {} not found", id);

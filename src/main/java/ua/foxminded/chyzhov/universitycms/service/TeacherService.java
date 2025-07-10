@@ -14,13 +14,13 @@ import ua.foxminded.chyzhov.universitycms.repository.TeacherRepository;
 
 @Service
 @AllArgsConstructor
-@Transactional(readOnly = true)
 public class TeacherService {
 
     private TeacherRepository teacherRepository;
 
     private static final Logger logger = LoggerFactory.getLogger(TeacherService.class);
 
+    @Transactional(readOnly = true)
     public Teacher saveTeacher(Teacher teacher) {
 
         Teacher savedTeacher = teacherRepository.save(teacher);
@@ -88,6 +88,7 @@ public class TeacherService {
         return teachers;
     }
 
+    @Transactional(readOnly = true)
     public Teacher updateTeacher(Long id, Teacher teacherDetails) {
 
         Optional<Teacher> optionalTeacher = teacherRepository.findById(id);
@@ -112,6 +113,7 @@ public class TeacherService {
         return updatedTeacher;
     }
 
+    @Transactional(readOnly = true)
     public void deleteTeacherById(Long id) {
         if (!teacherRepository.existsById(id)) {
             logger.error("Teacher with id: {} not found", id);

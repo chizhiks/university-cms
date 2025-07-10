@@ -14,13 +14,13 @@ import ua.foxminded.chyzhov.universitycms.repository.SubjectRepository;
 
 @Service
 @AllArgsConstructor
-@Transactional(readOnly = true)
 public class SubjectService {
 
     private SubjectRepository subjectRepository;
 
     private static final Logger logger = LoggerFactory.getLogger(SubjectService.class);
 
+    @Transactional(readOnly = true)
     public Subject saveSubject(Subject subject) {
 
         if (subjectRepository.existsBySubjectName(subject.getSubjectName())) {
@@ -98,6 +98,7 @@ public class SubjectService {
         return subjects;
     }
 
+    @Transactional(readOnly = true)
     public Subject updateSubject(int id, Subject subjectDetails) {
         Optional<Subject> optionalSubject = subjectRepository.findById(id);
 
@@ -120,6 +121,7 @@ public class SubjectService {
         return updatedSubject;
     }
 
+    @Transactional(readOnly = true)
     public void deleteSubjectById(int id) {
         if (!subjectRepository.existsById(id)) {
             logger.error("Subject with id: {} not found", id);

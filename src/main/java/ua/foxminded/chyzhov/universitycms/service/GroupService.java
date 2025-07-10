@@ -14,13 +14,13 @@ import ua.foxminded.chyzhov.universitycms.repository.GroupRepository;
 
 @Service
 @AllArgsConstructor
-@Transactional(readOnly = true)
 public class GroupService {
 
     private GroupRepository groupRepository;
 
     private static final Logger logger = LoggerFactory.getLogger(GroupService.class);
 
+    @Transactional(readOnly = true)
     public Group saveGroup(Group group) {
 
         Group savedGroup = groupRepository.save(group);
@@ -65,6 +65,7 @@ public class GroupService {
         return group;
     }
 
+    @Transactional(readOnly = true)
     public Group updateGroup(int id, Group groupDetails) {
 
         Optional<Group> optionalGroup = groupRepository.findById(id);
@@ -88,6 +89,7 @@ public class GroupService {
         return savedGroup;
     }
 
+    @Transactional(readOnly = true)
     public void deleteGroupById(int id) {
         if (!groupRepository.existsById(id)) {
             logger.error("Group with id: {} not found", id);

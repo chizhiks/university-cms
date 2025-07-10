@@ -106,7 +106,7 @@ public class TeacherControllerIntegrationTest {
 
         given(teacherService.updateTeacher(any(Long.class), any(Teacher.class))).willReturn(testTeacher1);
 
-        mvc.perform(post("/api/teachers/1/update")
+        mvc.perform(put("/api/teachers/1")
                         .param("position", "newposition"))
                 .andExpectAll((status().is3xxRedirection()),
                         (redirectedUrl("/teachers/" + testTeacher1.getId())));

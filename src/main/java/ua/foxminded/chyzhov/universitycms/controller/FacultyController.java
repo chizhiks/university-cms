@@ -26,7 +26,7 @@ public class FacultyController {
         return "redirect:/faculties/" + savedFaculty.getFacultyId();
     }
 
-    @PostMapping("/{id}/update")
+    @PutMapping("/{id}")
     public String updateFaculty(@PathVariable("id") int id, @ModelAttribute Faculty faculty) {
 
         facultyService.updateFaculty(id, faculty);

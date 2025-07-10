@@ -13,13 +13,13 @@ import java.util.Optional;
 
 @Service
 @AllArgsConstructor
-@Transactional(readOnly = true)
 public class DepartmentService {
 
     private DepartmentRepository departmentRepository;
 
     private static final Logger logger = LoggerFactory.getLogger(DepartmentService.class);
 
+    @Transactional(readOnly = true)
     public Department saveDepartment(Department department) {
 
         if (departmentRepository.existsByDepartmentName(department.getDepartmentName())) {
@@ -69,6 +69,7 @@ public class DepartmentService {
         return department;
     }
 
+    @Transactional(readOnly = true)
     public Department updateDepartment(int id, Department departmentDetails) {
 
         Optional<Department> optionalDepartment = departmentRepository.findById(id);
@@ -91,6 +92,7 @@ public class DepartmentService {
         return updatedDepartment;
     }
 
+    @Transactional(readOnly = true)
     public void deleteDepartmentById(int id) {
         if (!departmentRepository.existsById(id)) {
             logger.error("Department with id: {} not found", id);

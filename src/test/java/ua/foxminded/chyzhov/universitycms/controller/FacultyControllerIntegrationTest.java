@@ -65,7 +65,7 @@ public class FacultyControllerIntegrationTest {
 
         given(facultyService.updateFaculty(any(Integer.class), any(Faculty.class))).willReturn(testFaculty1);
 
-        mvc.perform(post("/api/faculties/1/update")
+        mvc.perform(put("/api/faculties/1")
                         .param("facultyName", "Updated Faculty 1"))
                 .andExpectAll((status().is3xxRedirection()),
                         (redirectedUrl("/faculties/" + (testFaculty1.getFacultyId() + 1))));

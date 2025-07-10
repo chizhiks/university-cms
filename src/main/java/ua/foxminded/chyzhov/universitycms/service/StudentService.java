@@ -14,13 +14,13 @@ import ua.foxminded.chyzhov.universitycms.repository.StudentRepository;
 
 @Service
 @AllArgsConstructor
-@Transactional(readOnly = true)
 public class StudentService {
 
     private StudentRepository studentRepository;
 
     private static final Logger logger = LoggerFactory.getLogger(StudentService.class);
 
+    @Transactional(readOnly = true)
     public Student saveStudent(Student student) {
 
         Student savedStudent = studentRepository.save(student);
@@ -98,6 +98,7 @@ public class StudentService {
 
     }
 
+    @Transactional(readOnly = true)
     public Student updateStudent(Long id, Student studentDetails) {
         Optional<Student> optionalStudent = studentRepository.findById(id);
 
@@ -121,6 +122,7 @@ public class StudentService {
         return updatedStudent;
     }
 
+    @Transactional(readOnly = true)
     public void deleteStudentById(Long id) {
         if (!studentRepository.existsById(id)) {
             logger.error("Student with id: {} not found", id);

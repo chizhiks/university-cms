@@ -80,7 +80,7 @@ public class PersonControllerIntegrationTest {
 
         given(personService.updatePerson(any(Long.class), any(Person.class))).willReturn(testPerson1);
 
-        mvc.perform(post("/api/persons/1/update")
+        mvc.perform(put("/api/persons/1")
                         .param("firstName", "Updated First Name 1")
                         .param("lastName", "Updated Last Name 1"))
                 .andExpectAll((status().is3xxRedirection()),

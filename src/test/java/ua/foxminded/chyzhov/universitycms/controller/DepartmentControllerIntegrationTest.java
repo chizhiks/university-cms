@@ -78,7 +78,7 @@ public class DepartmentControllerIntegrationTest {
 
         given(departmentService.updateDepartment(any(Integer.class), any(Department.class))).willReturn(testDepartment1);
 
-        mvc.perform(post("/api/departments/1/update")
+        mvc.perform(put("/api/departments/1")
                         .param("departmentName", "Updated Department")
                         .param("faculty.facultyId", "1"))
                 .andExpectAll((status().is3xxRedirection()),

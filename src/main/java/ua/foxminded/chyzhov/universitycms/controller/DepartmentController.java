@@ -24,7 +24,7 @@ public class DepartmentController {
         return "redirect:/departments/" + savedDepartment.getDepartmentId();
     }
 
-    @PostMapping("/{id}/update")
+    @PutMapping("/{id}")
     public String updateDepartment(@PathVariable("id") int id, @ModelAttribute Department department) {
 
         departmentService.updateDepartment(id, department);

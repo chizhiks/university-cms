@@ -24,7 +24,7 @@ public class StudentController {
         return "redirect:/students/" + savedStudent.getId();
     }
 
-    @PostMapping("/{id}/update")
+    @PutMapping("/{id}")
     public String updateStudent(@PathVariable("id") Long id, @ModelAttribute Student student) {
 
         studentService.updateStudent(id, student);

@@ -24,7 +24,7 @@ public class TeacherController {
         return "redirect:/teachers/" + savedTeacher.getId();
     }
 
-    @PostMapping("/{id}/update")
+    @PutMapping("/{id}")
     public String updateTeacher(@PathVariable("id") Long id, @ModelAttribute Teacher teacher) {
 
         teacherService.updateTeacher(id, teacher);

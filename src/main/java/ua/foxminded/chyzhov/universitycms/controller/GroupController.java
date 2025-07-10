@@ -27,7 +27,7 @@ public class GroupController {
         return "redirect:/groups/" + savedGroup.getGroupId();
     }
 
-    @PostMapping("/{id}/update")
+    @PutMapping("/{id}")
     public String updateGroup(@PathVariable("id") int id, @ModelAttribute Group group) {
 
         groupService.updateGroup(id, group);

@@ -69,7 +69,7 @@ public class SubjectControllerIntegrationTest {
 
         given(subjectService.updateSubject(any(Integer.class), any(Subject.class))).willReturn(testSubject1);
 
-        mvc.perform(post("/api/subjects/1/update")
+        mvc.perform(put("/api/subjects/1")
                         .param("subjectName", "Updated Subject 1"))
                 .andExpectAll((status().is3xxRedirection()),
                         (redirectedUrl("/subjects/" + (testSubject1.getSubjectId() + 1))));

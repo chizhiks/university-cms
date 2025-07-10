@@ -106,7 +106,7 @@ public class StudentControllerIntegrationTest {
 
         given(studentService.updateStudent(any(Long.class), any(Student.class))).willReturn(testStudent1);
 
-        mvc.perform(post("/api/students/1/update")
+        mvc.perform(put("/api/students/1")
                         .param("gradeYear", "5"))
                 .andExpectAll((status().is3xxRedirection()),
                         (redirectedUrl("/students/" + testStudent1.getId())));

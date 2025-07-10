@@ -14,13 +14,13 @@ import ua.foxminded.chyzhov.universitycms.repository.ClassSessionRepository;
 
 @Service
 @AllArgsConstructor
-@Transactional(readOnly = true)
 public class ClassSessionService {
 
     private ClassSessionRepository classSessionRepository;
 
     private static final Logger logger = LoggerFactory.getLogger(ClassSessionService.class);
 
+    @Transactional(readOnly = true)
     public ClassSession saveClassSession(ClassSession classSession) {
 
         ClassSession savedSession = classSessionRepository.save(classSession);
@@ -117,6 +117,7 @@ public class ClassSessionService {
         return classSessions;
     }
 
+    @Transactional(readOnly = true)
     public ClassSession updateClassSession(int classSessionId, ClassSession classSessionDetails) {
 
         Optional<ClassSession> optionalSession = classSessionRepository.findById(classSessionId);
@@ -144,6 +145,7 @@ public class ClassSessionService {
         return updatedSession;
     }
 
+    @Transactional(readOnly = true)
     public void deleteClassSessionById(int classSessionId) {
 
         if (!classSessionRepository.existsById(classSessionId)) {

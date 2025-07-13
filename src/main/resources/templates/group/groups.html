@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/layout}">
+<head>
+    <title>Groups List</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <h1>All Groups</h1>
+
+    <div th:if="${groups.empty}">
+        <p>No groups found</p>
+    </div>
+
+    <div th:unless="${groups.empty}">
+        <table class="table table-striped text-center align-middle">
+            <thead>
+            <tr>
+                <th>Group ID</th>
+                <th>Group Name</th>
+                <th>Faculty ID</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="group : ${groups}">
+                <td th:text="${group.groupId}">1</td>
+                <td th:text="${group.groupName}">AA-11</td>
+                <td th:text="${group.faculty.facultyId}">1</td>
+                <td><a th:href="@{'/api/groups/' + ${group.groupId}}"
+                       class="btn btn-primary btn-sm">View</a> <a
+                        th:href="@{'/api/groups/' + ${group.groupId}}"
+                        class="btn btn-warning btn-sm">Update</a> <a
+                        th:href="@{'/api/groups/' + ${group.groupId}}"
+                        class="btn btn-danger btn-sm">Delete</a></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

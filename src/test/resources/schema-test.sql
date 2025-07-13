@@ -1,6 +1,7 @@
 DROP SCHEMA IF EXISTS university CASCADE;
 CREATE SCHEMA university;
 
+-- Створення таблиць
 CREATE TABLE university.persons
 (
     id bigint NOT NULL,
@@ -55,8 +56,8 @@ CREATE TABLE university.students
         ON DELETE NO ACTION,
     CONSTRAINT student_id_fkey FOREIGN KEY (id)
         REFERENCES university.persons (id) MATCH SIMPLE
-        ON UPDATE NO ACTION
-        ON DELETE NO ACTION
+        ON UPDATE CASCADE
+        ON DELETE CASCADE
 );
 
 CREATE TABLE university.teachers
@@ -71,8 +72,8 @@ CREATE TABLE university.teachers
         ON DELETE NO ACTION,
     CONSTRAINT teacher_id_fkey FOREIGN KEY (id)
         REFERENCES university.persons (id) MATCH SIMPLE
-        ON UPDATE NO ACTION
-        ON DELETE NO ACTION
+        ON UPDATE CASCADE
+        ON DELETE CASCADE
 );
 
 CREATE TABLE university.rooms
@@ -142,8 +143,8 @@ CREATE TABLE university.class_sessions
         ON DELETE NO ACTION,
     CONSTRAINT class_session_teacher_id_fkey FOREIGN KEY (teacher_id)
         REFERENCES university.teachers (id) MATCH SIMPLE
-        ON UPDATE NO ACTION
-        ON DELETE NO ACTION,
+        ON UPDATE CASCADE
+        ON DELETE CASCADE,
     CONSTRAINT class_session_time_slot_id_fkey FOREIGN KEY (time_slot_id)
         REFERENCES university.time_slots (time_slot_id) MATCH SIMPLE
         ON UPDATE NO ACTION
@@ -170,8 +171,8 @@ CREATE TABLE university.students_subjects
     subject_id integer NOT NULL,
     CONSTRAINT students_subjects_student_id_fkey FOREIGN KEY (student_id)
         REFERENCES university.students (id) MATCH SIMPLE
-        ON UPDATE NO ACTION
-        ON DELETE NO ACTION,
+        ON UPDATE CASCADE
+        ON DELETE CASCADE,
     CONSTRAINT students_subjects_subject_id_fkey FOREIGN KEY (subject_id)
         REFERENCES university.subjects (subject_id) MATCH SIMPLE
         ON UPDATE NO ACTION
@@ -188,8 +189,8 @@ CREATE TABLE university.teachers_subjects
         ON DELETE NO ACTION,
     CONSTRAINT teachers_subjects_teacher_id_fkey FOREIGN KEY (teacher_id)
         REFERENCES university.teachers (id) MATCH SIMPLE
-        ON UPDATE NO ACTION
-        ON DELETE NO ACTION
+        ON UPDATE CASCADE
+        ON DELETE CASCADE
 );
 
 -- Встановлюємо власника таблиць

@@ -8,6 +8,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import lombok.AllArgsConstructor;
+import org.springframework.transaction.annotation.Transactional;
 import ua.foxminded.chyzhov.universitycms.entity.ClassSession;
 import ua.foxminded.chyzhov.universitycms.repository.ClassSessionRepository;
 
@@ -15,143 +16,146 @@ import ua.foxminded.chyzhov.universitycms.repository.ClassSessionRepository;
 @AllArgsConstructor
 public class ClassSessionService {
 
-	private ClassSessionRepository classSessionRepository;
+    private ClassSessionRepository classSessionRepository;
 
-	private static final Logger logger = LoggerFactory.getLogger(ClassSessionService.class);
+    private static final Logger logger = LoggerFactory.getLogger(ClassSessionService.class);
 
-	public ClassSession saveClassSession(ClassSession classSession) {
+    @Transactional(readOnly = true)
+    public ClassSession saveClassSession(ClassSession classSession) {
 
-		ClassSession savedSession = classSessionRepository.save(classSession);
+        ClassSession savedSession = classSessionRepository.save(classSession);
 
-		logger.info("Class session with id: {} was successfully saved", savedSession.getSessionId());
+        logger.info("Class session with id: {} was successfully saved", savedSession.getSessionId());
 
-		return savedSession;
-	}
+        return savedSession;
+    }
 
-	public List<ClassSession> getAllClassSessions() {
+    public List<ClassSession> getAllClassSessions() {
 
-		List<ClassSession> classSessions = classSessionRepository.findAll();
+        List<ClassSession> classSessions = classSessionRepository.findAll();
 
-		logger.info("{} class sessions were successfully found", classSessions.size());
+        logger.info("{} class sessions were successfully found", classSessions.size());
 
-		return classSessions;
-	}
+        return classSessions;
+    }
 
-	public Optional<ClassSession> getClassSessionById(int id) {
+    public Optional<ClassSession> getClassSessionById(int id) {
 
-		Optional<ClassSession> classSession = classSessionRepository.findById(id);
+        Optional<ClassSession> classSession = classSessionRepository.findById(id);
 
-		if (classSession.isPresent()) {
-			logger.info("Class session with id: {} was successfully found", id);
-		} else {
-			logger.warn("No class session with id: {} was found", id);
-		}
+        if (classSession.isPresent()) {
+            logger.info("Class session with id: {} was successfully found", id);
+        } else {
+            logger.warn("No class session with id: {} was found", id);
+        }
 
-		return classSession;
-	}
+        return classSession;
+    }
 
-	public List<ClassSession> getClassSessionsBySubjectId(int subjectId) {
+    public List<ClassSession> getClassSessionsBySubjectId(int subjectId) {
 
-		List<ClassSession> classSessions = classSessionRepository.findBySubjectId(subjectId);
+        List<ClassSession> classSessions = classSessionRepository.findBySubjectId(subjectId);
 
-		logger.info("{} class sessions were successfully found by subjectId: {}", classSessions, subjectId);
+        logger.info("{} class sessions were successfully found by subjectId: {}", classSessions, subjectId);
 
-		return classSessions;
-	}
+        return classSessions;
+    }
 
-	public List<ClassSession> getClassSessionsByTeacherId(Long teacherId) {
+    public List<ClassSession> getClassSessionsByTeacherId(Long teacherId) {
 
-		List<ClassSession> classSessions = classSessionRepository.findByTeacherId(teacherId);
+        List<ClassSession> classSessions = classSessionRepository.findByTeacherId(teacherId);
 
-		logger.info("{} class sessions were successfully found by teacherId: {}", classSessions, teacherId);
+        logger.info("{} class sessions were successfully found by teacherId: {}", classSessions, teacherId);
 
-		return classSessions;
-	}
+        return classSessions;
+    }
 
-	public List<ClassSession> getClassSessionByGroupId(int groupId) {
+    public List<ClassSession> getClassSessionByGroupId(int groupId) {
 
-		List<ClassSession> classSessions = classSessionRepository.findByGroupId(groupId);
+        List<ClassSession> classSessions = classSessionRepository.findByGroupId(groupId);
 
-		logger.info("{} class sessions were successfully found by groupId: {}", classSessions, groupId);
+        logger.info("{} class sessions were successfully found by groupId: {}", classSessions, groupId);
 
-		return classSessions;
-	}
+        return classSessions;
+    }
 
-	public List<ClassSession> getClassSessionByRoomId(int roomId) {
+    public List<ClassSession> getClassSessionByRoomId(int roomId) {
 
-		List<ClassSession> classSessions = classSessionRepository.findByRoomId(roomId);
+        List<ClassSession> classSessions = classSessionRepository.findByRoomId(roomId);
 
-		logger.info("{} class sessions were successfully found by roomId: {}", classSessions, roomId);
+        logger.info("{} class sessions were successfully found by roomId: {}", classSessions, roomId);
 
-		return classSessions;
-	}
+        return classSessions;
+    }
 
-	public List<ClassSession> getClassSessionsByTimeSlotId(int timeSlotId) {
+    public List<ClassSession> getClassSessionsByTimeSlotId(int timeSlotId) {
 
-		List<ClassSession> classSessions = classSessionRepository.findByTimeSlotId(timeSlotId);
+        List<ClassSession> classSessions = classSessionRepository.findByTimeSlotId(timeSlotId);
 
-		logger.info("{} class sessions were successfully found by timeSlotId: {}", classSessions, timeSlotId);
+        logger.info("{} class sessions were successfully found by timeSlotId: {}", classSessions, timeSlotId);
 
-		return classSessions;
-	}
+        return classSessions;
+    }
 
-	public List<ClassSession> getClassSessionsByTeacherAndDayOfWeek(Long teacherId, String dayOfWeek) {
+    public List<ClassSession> getClassSessionsByTeacherAndDayOfWeek(Long teacherId, String dayOfWeek) {
 
-		List<ClassSession> classSessions = classSessionRepository.findByTeacherAndDayOfWeek(teacherId, dayOfWeek);
+        List<ClassSession> classSessions = classSessionRepository.findByTeacherAndDayOfWeek(teacherId, dayOfWeek);
 
-		logger.info("{} class sessions were successfully found by teacherId: {} and dayOfWeek: {}", classSessions,
-				teacherId, dayOfWeek);
+        logger.info("{} class sessions were successfully found by teacherId: {} and dayOfWeek: {}", classSessions,
+                teacherId, dayOfWeek);
 
-		return classSessions;
-	}
+        return classSessions;
+    }
 
-	public List<ClassSession> getClassSessionsByGroupAndDayOfWeek(int groupId, String dayOfWeek) {
+    public List<ClassSession> getClassSessionsByGroupAndDayOfWeek(int groupId, String dayOfWeek) {
 
-		List<ClassSession> classSessions = classSessionRepository.findByGroupAndDayOfWeek(groupId, dayOfWeek);
+        List<ClassSession> classSessions = classSessionRepository.findByGroupAndDayOfWeek(groupId, dayOfWeek);
 
-		logger.info("{} class sessions were successfully found by groupId: {} and dayOfWeek: {}", classSessions,
-				groupId, dayOfWeek);
+        logger.info("{} class sessions were successfully found by groupId: {} and dayOfWeek: {}", classSessions,
+                groupId, dayOfWeek);
 
-		return classSessions;
-	}
+        return classSessions;
+    }
 
-	public ClassSession updateClassSession(int classSessionId, ClassSession classSessionDetails) {
+    @Transactional(readOnly = true)
+    public ClassSession updateClassSession(int classSessionId, ClassSession classSessionDetails) {
 
-		Optional<ClassSession> optionalSession = classSessionRepository.findById(classSessionId);
+        Optional<ClassSession> optionalSession = classSessionRepository.findById(classSessionId);
 
-		if (optionalSession.isEmpty()) {
-			logger.error("ClassSession with id: {} not found", classSessionId);
-			throw new RuntimeException("ClassSession with id: " + classSessionId + " not found");
-		}
+        if (optionalSession.isEmpty()) {
+            logger.error("ClassSession with id: {} not found", classSessionId);
+            throw new RuntimeException("ClassSession with id: " + classSessionId + " not found");
+        }
 
-		ClassSession classSession = optionalSession.get();
+        ClassSession classSession = optionalSession.get();
 
-		logger.info("Class session with id: {} was successfully found to update", classSession.getSessionId());
+        logger.info("Class session with id: {} was successfully found to update", classSession.getSessionId());
 
-		classSession.setSessionType(classSessionDetails.getSessionType());
-		classSession.setGroup(classSessionDetails.getGroup());
-		classSession.setTeacher(classSessionDetails.getTeacher());
-		classSession.setRoom(classSessionDetails.getRoom());
-		classSession.setSubject(classSessionDetails.getSubject());
-		classSession.setTimeSlot(classSessionDetails.getTimeSlot());
+        classSession.setSessionType(classSessionDetails.getSessionType());
+        classSession.setGroup(classSessionDetails.getGroup());
+        classSession.setTeacher(classSessionDetails.getTeacher());
+        classSession.setRoom(classSessionDetails.getRoom());
+        classSession.setSubject(classSessionDetails.getSubject());
+        classSession.setTimeSlot(classSessionDetails.getTimeSlot());
 
-		ClassSession updatedSession = classSessionRepository.save(classSession);
+        ClassSession updatedSession = classSessionRepository.save(classSession);
 
-		logger.info("Class session with id: {} was successfully updated", classSession.getSessionId());
+        logger.info("Class session with id: {} was successfully updated", classSession.getSessionId());
 
-		return updatedSession;
-	}
+        return updatedSession;
+    }
 
-	public void deleteClassSessionById(int classSessionId) {
+    @Transactional(readOnly = true)
+    public void deleteClassSessionById(int classSessionId) {
 
-		if (!classSessionRepository.existsById(classSessionId)) {
-			logger.error("ClassSession with id: {} not found", classSessionId);
-			throw new RuntimeException("ClassSession with id: " + classSessionId + " not found");
-		}
+        if (!classSessionRepository.existsById(classSessionId)) {
+            logger.error("ClassSession with id: {} not found", classSessionId);
+            throw new RuntimeException("ClassSession with id: " + classSessionId + " not found");
+        }
 
-		classSessionRepository.deleteById(classSessionId);
+        classSessionRepository.deleteById(classSessionId);
 
-		logger.info("Class session with id: {} was successfully deleted", classSessionId);
-	}
+        logger.info("Class session with id: {} was successfully deleted", classSessionId);
+    }
 
 }

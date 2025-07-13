@@ -89,7 +89,7 @@ INSERT INTO university.students_subjects (student_id, subject_id) VALUES
 (4, 1), (4, 2), (4, 3),
 (5, 1), (5, 3), (5, 4);
 
--- CLASS SESSIONS (виправлено відповідно до реальних зв'язків)
+-- CLASS SESSIONS
 INSERT INTO university.class_sessions (session_type, subject_id, teacher_id, group_id, room_id, time_slot_id) VALUES
 ('LECTURE', 1, 1, 1, 1, 1),   -- Mathematics, Teacher 1, Group 1, Room 1, Monday
 ('SEMINAR', 2, 2, 1, 2, 2),   -- Physics, Teacher 2, Group 1, Room 2, Tuesday  

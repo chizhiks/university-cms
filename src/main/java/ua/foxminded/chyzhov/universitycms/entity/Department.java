@@ -20,19 +20,19 @@ import lombok.Data;
 @Data
 public class Department {
 
-	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	@Column(name = "department_id")
-	private int departmentId;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "department_id")
+    private int departmentId;
 
-	@Column(name = "department_name", nullable = false)
-	private String departmentName;
+    @Column(name = "department_name", nullable = false)
+    private String departmentName;
 
-	@ManyToOne(fetch = FetchType.LAZY)
-	@JoinColumn(name = "faculty_id", nullable = false)
-	private Faculty faculty;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "faculty_id", nullable = false)
+    private Faculty faculty;
 
-	@OneToMany(mappedBy = "department", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-	private List<Teacher> teachers;
+    @OneToMany(mappedBy = "department", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    private List<Teacher> teachers;
 
 }

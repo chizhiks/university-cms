@@ -1,44 +1,61 @@
 package ua.foxminded.chyzhov.universitycms.controller;
 
-import java.util.Optional;
-
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.*;
 import lombok.AllArgsConstructor;
+import org.springframework.web.server.ResponseStatusException;
 import ua.foxminded.chyzhov.universitycms.entity.Person;
 import ua.foxminded.chyzhov.universitycms.service.PersonService;
 
-@RestController
+@Controller
 @RequestMapping("/api/persons")
 @AllArgsConstructor
 public class PersonController {
 
-	private PersonService personService;
+    private PersonService personService;
 
-	@PostMapping
-	public Person createPerson(@RequestBody Person person) {
-		return personService.savePerson(person);
-	}
+    @PostMapping
+    public String createPerson(@ModelAttribute Person person) {
 
-	@GetMapping
-	public Iterable<Person> getAllPersons() {
-		return personService.getAllPersons();
-	}
+        Person savedPerson = personService.savePerson(person);
 
-	@GetMapping("/{id}")
-	public Optional<Person> getPersonById(@PathVariable Long id) {
-		return personService.getPersonById(id);
-	}
+        return "redirect:/persons/" + savedPerson.getId();
+    }
 
-	@DeleteMapping("/{id}")
-	public void deletePerson(@PathVariable Long id) {
-		personService.deletePersonById(id);
-	}
+    @PutMapping("/{id}")
+    public String updatePerson(@PathVariable("id") Long id, @ModelAttribute Person person) {
+
+        personService.updatePerson(id, person);
+
+        return "redirect:/persons/{id}";
+    }
+
+    @GetMapping
+    public String getAllPersons(Model model) {
+
+        model.addAttribute("persons", personService.getAllPersons());
+
+        return "person/persons";
+    }
+
+    @GetMapping("/{id}")
+    public String getPersonById(@PathVariable("id") Long id, Model model) {
+
+        return personService.getPersonById(id).map(person -> {
+                    model.addAttribute("person", person);
+                    return "person/person";
+                })
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+    }
+
+    @DeleteMapping("/{id}")
+    public String deletePerson(@PathVariable("id") Long id) {
+
+        personService.deletePersonById(id);
+
+        return "redirect:/persons";
+    }
 
 }

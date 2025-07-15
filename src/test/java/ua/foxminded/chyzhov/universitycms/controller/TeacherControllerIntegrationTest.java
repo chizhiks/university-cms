@@ -5,11 +5,15 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+import org.springframework.context.annotation.Import;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.test.web.servlet.MockMvc;
+import ua.foxminded.chyzhov.universitycms.config.SecurityConfiguration;
 import ua.foxminded.chyzhov.universitycms.entity.Department;
-import ua.foxminded.chyzhov.universitycms.entity.Person;
+import ua.foxminded.chyzhov.universitycms.entity.User;
+import ua.foxminded.chyzhov.universitycms.entity.Role;
 import ua.foxminded.chyzhov.universitycms.entity.Teacher;
 import ua.foxminded.chyzhov.universitycms.service.TeacherService;
 
@@ -25,7 +29,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @ExtendWith(SpringExtension.class)
 @WebMvcTest(TeacherController.class)
-
+@Import(SecurityConfiguration.class)
+@WithMockUser(username = "test@university.ua", password = "test123", authorities = {"ADMIN"})
 public class TeacherControllerIntegrationTest {
 
     @Autowired
@@ -42,32 +47,34 @@ public class TeacherControllerIntegrationTest {
     @BeforeEach
     void setUp() {
 
-        Person testPerson1 = new Person();
-        testPerson1.setId(1L);
-        testPerson1.setEmail("testperson1@test.ua");
-        testPerson1.setFirstName("Firstname1");
-        testPerson1.setLastName("Lastname1");
-        testPerson1.setPassword("testpassword1");
+        User testUser1 = new User();
+        testUser1.setId(1L);
+        testUser1.setEmail("testuser1@test.ua");
+        testUser1.setFirstName("Firstname1");
+        testUser1.setLastName("Lastname1");
+        testUser1.setPassword("testpassword1");
+        testUser1.setRole(Role.TEACHER);
 
         Department testDepartment = new Department();
         testDepartment.setDepartmentName("testdepartment");
 
         testTeacher1 = new Teacher();
         testTeacher1.setId(1L);
-        testTeacher1.setPerson(testPerson1);
+        testTeacher1.setUser(testUser1);
         testTeacher1.setPosition("position1");
         testTeacher1.setDepartment(testDepartment);
 
-        Person testPerson2 = new Person();
-        testPerson2.setId(2L);
-        testPerson2.setEmail("testperson2@test.ua");
-        testPerson2.setFirstName("Firstname2");
-        testPerson2.setLastName("Lastname2");
-        testPerson2.setPassword("testpassword2");
+        User testUser2 = new User();
+        testUser2.setId(2L);
+        testUser2.setEmail("testuser2@test.ua");
+        testUser2.setFirstName("Firstname2");
+        testUser2.setLastName("Lastname2");
+        testUser2.setPassword("testpassword2");
+        testUser2.setRole(Role.TEACHER);
 
         testTeacher2 = new Teacher();
         testTeacher2.setId(2L);
-        testTeacher2.setPerson(testPerson2);
+        testTeacher2.setUser(testUser2);
         testTeacher2.setPosition("position2");
         testTeacher2.setDepartment(testDepartment);
     }
@@ -75,26 +82,28 @@ public class TeacherControllerIntegrationTest {
     @Test
     void createTeacher_shouldReturnRedirect_whenValidTeacherProvided() throws Exception {
 
-        Person testPerson3 = new Person();
-        testPerson3.setId(3L);
-        testPerson3.setEmail("newperson@test.ua");
-        testPerson3.setFirstName("NewFirstname");
-        testPerson3.setLastName("NewLastname");
-        testPerson3.setPassword("newpassword");
+        User testUser3 = new User();
+        testUser3.setId(3L);
+        testUser3.setEmail("newuser@test.ua");
+        testUser3.setFirstName("NewFirstname");
+        testUser3.setLastName("NewLastname");
+        testUser3.setPassword("newpassword");
+        testUser3.setRole(Role.TEACHER);
 
         Teacher savedTeacher = new Teacher();
-        savedTeacher.setPerson(testPerson3);
+        savedTeacher.setUser(testUser3);
         savedTeacher.setPosition("position3");
         savedTeacher.setDepartment(testDepartment);
 
         given(teacherService.saveTeacher(any(Teacher.class))).willReturn(savedTeacher);
 
         mvc.perform(post("/api/teachers")
-                        .param("person.email", "newperson@test.ua")
-                        .param("person.firstName", "NewFirstname")
-                        .param("person.lastName", "NewLastname")
-                        .param("person.password", "newpassword")
-                        .param("position", "position3"))
+                        .param("user.email", "newuser@test.ua")
+                        .param("user.firstName", "NewFirstname")
+                        .param("user.lastName", "NewLastname")
+                        .param("user.password", "newpassword")
+                        .param("position", "position3")
+                        .param("user.role", "TEACHER"))
                 .andExpectAll((status().is3xxRedirection()),
                         (redirectedUrlPattern("/teachers/{\\d+}")));
     }
@@ -133,7 +142,7 @@ public class TeacherControllerIntegrationTest {
                 .andExpect(status().is2xxSuccessful())
                 .andExpect(view().name("teacher/teacher"))
                 .andExpect(model().attributeExists("teacher"))
-                .andExpect(model().attribute("teacher", hasProperty("person", hasProperty("firstName", equalTo("Firstname1")))));
+                .andExpect(model().attribute("teacher", hasProperty("user", hasProperty("firstName", equalTo("Firstname1")))));
     }
 
     @Test

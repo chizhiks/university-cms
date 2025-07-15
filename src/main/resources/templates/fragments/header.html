@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
 </head>
 <body>
@@ -20,9 +21,9 @@
                 <li class="nav-item"
                     th:classappend="${module == 'home' ? 'active' : ''}"><a
                         class="nav-link" href="#" th:href="@{/}">Home</a></li>
-                <li class="nav-item"
-                    th:classappend="${module == 'persons' ? 'active' : ''}"><a
-                        class="nav-link" href="#" th:href="@{/api/persons}">Persons</a></li>
+                <li class="nav-item" sec:authorize="hasAuthority('ADMIN')"
+                    th:classappend="${module == 'users' ? 'active' : ''}"><a
+                        class="nav-link" href="#" th:href="@{/api/users}">Users</a></li>
                 <li class="nav-item"
                     th:classappend="${module == 'students' ? 'active' : ''}"><a
                         class="nav-link" href="#" th:href="@{/api/students}">Students</a></li>
@@ -45,11 +46,11 @@
 
             <ul class="navbar-nav">
                 <li class="nav-item"><a class="nav-link" href="/signin"
-                                        th:href="@{/signin}"> <i class="bi bi-box-arrow-in-right"></i>&nbsp;Sign
+                                        th:href="@{/login}"> <i class="bi bi-box-arrow-in-right"></i>&nbsp;Sign
                     in
                 </a></li>
                 <li class="nav-item"><a class="nav-link" href="/signout"
-                                        th:href="@{/signout}"> <i class="bi bi-box-arrow-in-right"></i>&nbsp;Sign
+                                        th:href="@{/logout}"> <i class="bi bi-box-arrow-in-right"></i>&nbsp;Sign
                     Out
                 </a></li>
             </ul>

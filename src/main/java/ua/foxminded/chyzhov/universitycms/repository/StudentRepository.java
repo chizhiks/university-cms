@@ -17,7 +17,7 @@ public interface StudentRepository extends JpaRepository<Student, Long> {
 	@Query("SELECT s FROM Student s WHERE s.group.groupId = :groupId")
 	List<Student> findByGroupId(@Param("groupId") int groupId);
 
-	@Query("SELECT s FROM Student s WHERE s.person.lastName = :lastName")
+	@Query("SELECT s FROM Student s WHERE s.user.lastName = :lastName")
 	List<Student> findByLastName(@Param("lastName") String lastName);
 
 	@Query("SELECT s FROM Student s JOIN s.subjects sub WHERE sub.subjectId = :subjectId")

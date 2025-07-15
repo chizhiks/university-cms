@@ -1,10 +1,24 @@
--- PERSONS
-INSERT INTO university.persons (id, first_name, last_name, email, password)
-VALUES (1, 'John', 'Doe', 'john.doe@university.ua', 'password123'),
-       (2, 'Jane', 'Smith', 'jane.smith@university.ua', 'password456'),
-       (3, 'Bob', 'Johnson', 'bob.johnson@university.ua', 'password789'),
-       (4, 'Alice', 'Brown', 'alice.brown@university.ua', 'passwordabc'),
-       (5, 'Charlie', 'Wilson', 'charlie.wilson@university.ua', 'passworddef');
+-- PERSONS (With BCrypt)
+INSERT INTO university.users (id, first_name, last_name, email, password, role)
+VALUES (1, 'John', 'Doe', 'john.doe@university.ua', '$2a$12$aHj0GI9q9nAtMJkMDRtBJuKrm7f/3Dk6Ef/s0qYhV4HAHBIXc3FMe',
+        'TEACHER'),
+       (2, 'Jane', 'Smith', 'jane.smith@university.ua', '$2a$12$25ljRhuinyIvR1u2MMs4KOqpbgYbPmcY5MlbZsW96NOpk9z0BZ3Wa',
+        'TEACHER'),
+       (3, 'Bob', 'Johnson', 'bob.johnson@university.ua',
+        '$2a$12$v1TAt34ukhrg7k9YCqtgg..iGOa7uu6Nn6XoHGDY475mW0y8bHW/G', 'TEACHER'),
+       (4, 'Alice', 'Brown', 'alice.brown@university.ua',
+        '$2a$12$AUkJheaeHxF6k.IWtg76YebAa6iiDwb12d7eEkm9D3aGd1YAjYM2W', 'STUDENT'),
+       (5, 'Charlie', 'Wilson', 'charlie.wilson@university.ua',
+        '$2a$12$AmVBaTQWJfgawR7niIReheKWBFqhWbm.PpRRwX8mC0TsHe7btsLbq', 'STUDENT'),
+       (6, 'Michael', 'Duglas', 'michael.duglas@university.ua',
+        '$2a$12$14a2bw5xuG9gv7aDyUKzBu/slyYs8lYDuKKLAskSx0dRY2H99/37i', 'ADMIN');
+
+-- password123
+-- password456
+-- password789
+-- passwordabc
+-- passworddef
+-- password000
 
 -- FACULTIES
 INSERT INTO university.faculties (faculty_name)

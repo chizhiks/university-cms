@@ -2,14 +2,15 @@ DROP SCHEMA IF EXISTS university CASCADE;
 CREATE SCHEMA university;
 
 -- Створення таблиць
-CREATE TABLE university.persons
+CREATE TABLE university.users
 (
     id         bigint                            NOT NULL,
     first_name text COLLATE pg_catalog."default" NOT NULL,
     last_name  text COLLATE pg_catalog."default" NOT NULL,
     email      text COLLATE pg_catalog."default" NOT NULL,
     password   text COLLATE pg_catalog."default" NOT NULL,
-    CONSTRAINT person_pkey PRIMARY KEY (id),
+    role       text COLLATE pg_catalog."default" NOT NULL,
+    CONSTRAINT user_pkey PRIMARY KEY (id),
     CONSTRAINT email_unique UNIQUE (email)
 );
 
@@ -55,7 +56,7 @@ CREATE TABLE university.students
         ON UPDATE NO ACTION
         ON DELETE NO ACTION,
     CONSTRAINT student_id_fkey FOREIGN KEY (id)
-        REFERENCES university.persons (id) MATCH SIMPLE
+        REFERENCES university.users (id) MATCH SIMPLE
         ON UPDATE CASCADE
         ON DELETE CASCADE
 );
@@ -71,7 +72,7 @@ CREATE TABLE university.teachers
         ON UPDATE NO ACTION
         ON DELETE NO ACTION,
     CONSTRAINT teacher_id_fkey FOREIGN KEY (id)
-        REFERENCES university.persons (id) MATCH SIMPLE
+        REFERENCES university.users (id) MATCH SIMPLE
         ON UPDATE CASCADE
         ON DELETE CASCADE
 );
@@ -194,7 +195,7 @@ CREATE TABLE university.teachers_subjects
 );
 
 -- Встановлюємо власника таблиць
-ALTER TABLE IF EXISTS university.persons OWNER to postgres;
+ALTER TABLE IF EXISTS university.users OWNER to postgres;
 ALTER TABLE IF EXISTS university.faculties OWNER to postgres;
 ALTER TABLE IF EXISTS university.groups OWNER to postgres;
 ALTER TABLE IF EXISTS university.departments OWNER to postgres;

@@ -37,7 +37,7 @@ public class Student {
 	@JoinColumn(name = "id")
 	@MapsId
 	@OnDelete(action = OnDeleteAction.CASCADE)
-	private Person person;
+	private User user;
 
 	@ManyToMany
 	@JoinTable(name = "students_subjects", schema = "university", joinColumns = @JoinColumn(name = "student_id"), inverseJoinColumns = @JoinColumn(name = "subject_id"))

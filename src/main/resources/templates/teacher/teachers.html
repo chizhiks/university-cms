@@ -29,9 +29,9 @@
 				<tbody>
 					<tr th:each="teacher : ${teachers}">
 						<td th:text="${teacher.id}">1</td>
-						<td th:text="${teacher.person.firstName}">Name</td>
-						<td th:text="${teacher.person.lastName}">Surname</td>
-						<td th:text="${teacher.person.email}">email@example.com</td>
+						<td th:text="${teacher.user.firstName}">Name</td>
+						<td th:text="${teacher.user.lastName}">Surname</td>
+						<td th:text="${teacher.user.email}">email@example.com</td>
 						<td th:text="${teacher.position}">Position</td>
 						<td th:text="${teacher.department.departmentId}">1</td>
 						<td><a th:href="@{'/api/teachers/' + ${teacher.id}}"

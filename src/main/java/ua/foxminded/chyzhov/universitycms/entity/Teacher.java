@@ -35,7 +35,7 @@ public class Teacher {
     @JoinColumn(name = "id")
     @MapsId
     @OnDelete(action = OnDeleteAction.CASCADE)
-    private Person person;
+    private User user;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "department_id")

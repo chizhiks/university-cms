@@ -152,39 +152,12 @@ public class SubjectService {
 
     private void assignRelationships(Subject subject, List<Integer> groupIds, List<Long> teacherIds, List<Long> studentIds) {
 
-        if (groupIds != null && !groupIds.isEmpty()) {
+        assignGroups(subject, groupIds);
+        assignTeachers(subject, teacherIds);
+        assignStudents(subject, studentIds);
+    }
 
-            List<Group> groups = groupRepository.findAllById(groupIds);
-
-            subject.setGroups(groups);
-
-            for (Group group : groups) {
-                if (group.getSubjects() == null) {
-                    group.setSubjects(new ArrayList<>());
-                }
-                if (!group.getSubjects().contains(subject)) {
-                    group.getSubjects().add(subject);
-                }
-            }
-            logger.info("Assigned {} groups to subject with id: {}", groups.size(), subject.getSubjectId());
-        }
-
-        if (teacherIds != null && !teacherIds.isEmpty()) {
-
-            List<Teacher> teachers = teacherRepository.findAllById(teacherIds);
-
-            subject.setTeachers(teachers);
-
-            for (Teacher teacher : teachers) {
-                if (teacher.getSubjects() == null) {
-                    teacher.setSubjects(new ArrayList<>());
-                }
-                if (!teacher.getSubjects().contains(subject)) {
-                    teacher.getSubjects().add(subject);
-                }
-            }
-            logger.info("Assigned {} teachers to subject with id: {}", teachers.size(), subject.getSubjectId());
-        }
+    private void assignStudents(Subject subject, List<Long> studentIds) {
 
         if (studentIds != null && !studentIds.isEmpty()) {
 
@@ -204,15 +177,66 @@ public class SubjectService {
         }
     }
 
-    private void clearRelationships(Subject subject) {
-        if (subject.getGroups() != null) {
-            for (Group group : subject.getGroups()) {
-                if (group.getSubjects() != null) {
-                    group.getSubjects().remove(subject);
+    private void assignTeachers(Subject subject, List<Long> teacherIds) {
+
+        if (teacherIds != null && !teacherIds.isEmpty()) {
+
+            List<Teacher> teachers = teacherRepository.findAllById(teacherIds);
+
+            subject.setTeachers(teachers);
+
+            for (Teacher teacher : teachers) {
+                if (teacher.getSubjects() == null) {
+                    teacher.setSubjects(new ArrayList<>());
+                }
+                if (!teacher.getSubjects().contains(subject)) {
+                    teacher.getSubjects().add(subject);
                 }
             }
-            subject.getGroups().clear();
+            logger.info("Assigned {} teachers to subject with id: {}", teachers.size(), subject.getSubjectId());
         }
+    }
+
+    private void assignGroups(Subject subject, List<Integer> groupIds) {
+
+        if (groupIds != null && !groupIds.isEmpty()) {
+
+            List<Group> groups = groupRepository.findAllById(groupIds);
+
+            subject.setGroups(groups);
+
+            for (Group group : groups) {
+                if (group.getSubjects() == null) {
+                    group.setSubjects(new ArrayList<>());
+                }
+                if (!group.getSubjects().contains(subject)) {
+                    group.getSubjects().add(subject);
+                }
+            }
+            logger.info("Assigned {} groups to subject with id: {}", groups.size(), subject.getSubjectId());
+        }
+    }
+
+    private void clearRelationships(Subject subject) {
+
+        clearGroups(subject);
+        clearTeachers(subject);
+        clearStudents(subject);
+    }
+
+    private void clearStudents(Subject subject) {
+
+        if (subject.getStudents() != null) {
+            for (Student student : subject.getStudents()) {
+                if (student.getSubjects() != null) {
+                    student.getSubjects().remove(subject);
+                }
+            }
+            subject.getStudents().clear();
+        }
+    }
+
+    private void clearTeachers(Subject subject) {
 
         if (subject.getTeachers() != null) {
             for (Teacher teacher : subject.getTeachers()) {
@@ -222,14 +246,17 @@ public class SubjectService {
             }
             subject.getTeachers().clear();
         }
+    }
 
-        if (subject.getStudents() != null) {
-            for (Student student : subject.getStudents()) {
-                if (student.getSubjects() != null) {
-                    student.getSubjects().remove(subject);
+    private void clearGroups(Subject subject) {
+
+        if (subject.getGroups() != null) {
+            for (Group group : subject.getGroups()) {
+                if (group.getSubjects() != null) {
+                    group.getSubjects().remove(subject);
                 }
             }
-            subject.getStudents().clear();
+            subject.getGroups().clear();
         }
     }
 

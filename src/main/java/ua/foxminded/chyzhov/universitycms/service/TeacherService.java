@@ -46,7 +46,7 @@ public class TeacherService {
         if (teacher.isPresent()) {
             logger.info("Teacher with id: {} was successfully found", id);
         } else {
-            logger.warn("Teacher with id: {] not found", id);
+            logger.warn("Teacher with id: {} not found", id);
         }
 
         return teacher;

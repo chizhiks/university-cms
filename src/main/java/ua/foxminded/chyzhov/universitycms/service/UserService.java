@@ -70,7 +70,7 @@ public class UserService implements UserDetailsService {
         Optional<User> user = userRepository.findByEmail(email);
 
         if (user.isPresent()) {
-            logger.info("User with id: {} was successfully found by email: ", user.get().getId(), email);
+            logger.info("User with id: {} was successfully found by email: {}", user.get().getId(), email);
         } else {
             logger.warn("User with email: {} not found", email);
         }

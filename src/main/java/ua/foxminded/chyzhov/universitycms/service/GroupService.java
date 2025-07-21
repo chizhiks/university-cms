@@ -46,7 +46,7 @@ public class GroupService {
         if (group.isPresent()) {
             logger.info("Group with id: {} was successfully found", id);
         } else {
-            logger.warn("Group with id: {] not found", id);
+            logger.warn("Group with id: {} not found", id);
         }
 
         return group;
@@ -59,7 +59,7 @@ public class GroupService {
         if (group.isPresent()) {
             logger.info("Group with id: {} was successfully found by name: {}", group.get().getGroupId(), name);
         } else {
-            logger.warn("Group with name: {] not found", name);
+            logger.warn("Group with name: {} not found", name);
         }
 
         return group;

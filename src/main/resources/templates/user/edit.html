@@ -20,6 +20,15 @@
                 <input type="hidden" name="_method" value="PUT">
 
                 <div class="mb-3">
+                    <label for="id" class="form-label">ID:</label>
+                    <input type="text"
+                           class="form-control"
+                           id="id"
+                           th:field="*{id}"
+                           required>
+                </div>
+
+                <div class="mb-3">
                     <label for="firstName" class="form-label">First Name:</label>
                     <input type="text"
                            class="form-control"

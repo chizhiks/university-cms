@@ -1,5 +1,6 @@
 package ua.foxminded.chyzhov.universitycms.service;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -9,19 +10,28 @@ import org.springframework.stereotype.Service;
 
 import lombok.AllArgsConstructor;
 import org.springframework.transaction.annotation.Transactional;
+import ua.foxminded.chyzhov.universitycms.entity.Student;
 import ua.foxminded.chyzhov.universitycms.entity.Subject;
+import ua.foxminded.chyzhov.universitycms.entity.Teacher;
+import ua.foxminded.chyzhov.universitycms.entity.Group;
+import ua.foxminded.chyzhov.universitycms.repository.GroupRepository;
+import ua.foxminded.chyzhov.universitycms.repository.StudentRepository;
 import ua.foxminded.chyzhov.universitycms.repository.SubjectRepository;
+import ua.foxminded.chyzhov.universitycms.repository.TeacherRepository;
 
 @Service
 @AllArgsConstructor
 public class SubjectService {
 
+    private final GroupRepository groupRepository;
+    private final StudentRepository studentRepository;
     private SubjectRepository subjectRepository;
+    private TeacherRepository teacherRepository;
 
     private static final Logger logger = LoggerFactory.getLogger(SubjectService.class);
 
-    @Transactional(readOnly = true)
-    public Subject saveSubject(Subject subject) {
+    @Transactional
+    public Subject saveSubject(Subject subject, List<Integer> groupIds, List<Long> teacherIds, List<Long> studentIds) {
 
         if (subjectRepository.existsBySubjectName(subject.getSubjectName())) {
             logger.error("Subject with name: {} already exists", subject.getSubjectName());
@@ -29,6 +39,8 @@ public class SubjectService {
         }
 
         Subject savedSubject = subjectRepository.save(subject);
+
+        assignRelationships(savedSubject, groupIds, teacherIds, studentIds);
 
         logger.info("Subject with id: {} was successfully saved", savedSubject.getSubjectId());
 
@@ -51,7 +63,7 @@ public class SubjectService {
         if (subject.isPresent()) {
             logger.info("Subject with id: {} was successfully found", subjectId);
         } else {
-            logger.warn("Subject with id: {] not found", subjectId);
+            logger.warn("Subject with id: {} not found", subjectId);
         }
 
         return subject;
@@ -65,7 +77,7 @@ public class SubjectService {
             logger.info("Subject with id: {} was successfully found by subjectName: {}", subject.get().getSubjectId(),
                     subjectName);
         } else {
-            logger.warn("Subject with subjectName: {] not found", subjectName);
+            logger.warn("Subject with subjectName: {} not found", subjectName);
         }
 
         return subject;
@@ -98,8 +110,9 @@ public class SubjectService {
         return subjects;
     }
 
-    @Transactional(readOnly = true)
-    public Subject updateSubject(int id, Subject subjectDetails) {
+    @Transactional
+    public Subject updateSubject(int id, Subject subjectDetails, List<Integer> groupIds, List<Long> teacherIds, List<Long> studentIds) {
+
         Optional<Subject> optionalSubject = subjectRepository.findById(id);
 
         if (optionalSubject.isEmpty()) {
@@ -114,6 +127,10 @@ public class SubjectService {
         subject.setSubjectName(subjectDetails.getSubjectName());
         subject.setCredits(subjectDetails.getCredits());
 
+        clearRelationships(subject);
+
+        assignRelationships(subject, groupIds, teacherIds, studentIds);
+
         Subject updatedSubject = subjectRepository.save(subject);
 
         logger.info("Subject with id: {} was successfully updated", updatedSubject.getSubjectId());
@@ -121,7 +138,7 @@ public class SubjectService {
         return updatedSubject;
     }
 
-    @Transactional(readOnly = true)
+    @Transactional
     public void deleteSubjectById(int id) {
         if (!subjectRepository.existsById(id)) {
             logger.error("Subject with id: {} not found", id);
@@ -131,6 +148,89 @@ public class SubjectService {
         subjectRepository.deleteById(id);
 
         logger.info("Subject with id: {} was successfully deleted", id);
+    }
+
+    private void assignRelationships(Subject subject, List<Integer> groupIds, List<Long> teacherIds, List<Long> studentIds) {
+
+        if (groupIds != null && !groupIds.isEmpty()) {
+
+            List<Group> groups = groupRepository.findAllById(groupIds);
+
+            subject.setGroups(groups);
+
+            for (Group group : groups) {
+                if (group.getSubjects() == null) {
+                    group.setSubjects(new ArrayList<>());
+                }
+                if (!group.getSubjects().contains(subject)) {
+                    group.getSubjects().add(subject);
+                }
+            }
+            logger.info("Assigned {} groups to subject with id: {}", groups.size(), subject.getSubjectId());
+        }
+
+        if (teacherIds != null && !teacherIds.isEmpty()) {
+
+            List<Teacher> teachers = teacherRepository.findAllById(teacherIds);
+
+            subject.setTeachers(teachers);
+
+            for (Teacher teacher : teachers) {
+                if (teacher.getSubjects() == null) {
+                    teacher.setSubjects(new ArrayList<>());
+                }
+                if (!teacher.getSubjects().contains(subject)) {
+                    teacher.getSubjects().add(subject);
+                }
+            }
+            logger.info("Assigned {} teachers to subject with id: {}", teachers.size(), subject.getSubjectId());
+        }
+
+        if (studentIds != null && !studentIds.isEmpty()) {
+
+            List<Student> students = studentRepository.findAllById(studentIds);
+
+            subject.setStudents(students);
+
+            for (Student student : students) {
+                if (student.getSubjects() == null) {
+                    student.setSubjects(new ArrayList<>());
+                }
+                if (!student.getSubjects().contains(subject)) {
+                    student.getSubjects().add(subject);
+                }
+            }
+            logger.info("Assigned {} students to subject with id: {}", students.size(), subject.getSubjectId());
+        }
+    }
+
+    private void clearRelationships(Subject subject) {
+        if (subject.getGroups() != null) {
+            for (Group group : subject.getGroups()) {
+                if (group.getSubjects() != null) {
+                    group.getSubjects().remove(subject);
+                }
+            }
+            subject.getGroups().clear();
+        }
+
+        if (subject.getTeachers() != null) {
+            for (Teacher teacher : subject.getTeachers()) {
+                if (teacher.getSubjects() != null) {
+                    teacher.getSubjects().remove(subject);
+                }
+            }
+            subject.getTeachers().clear();
+        }
+
+        if (subject.getStudents() != null) {
+            for (Student student : subject.getStudents()) {
+                if (student.getSubjects() != null) {
+                    student.getSubjects().remove(subject);
+                }
+            }
+            subject.getStudents().clear();
+        }
     }
 
 }

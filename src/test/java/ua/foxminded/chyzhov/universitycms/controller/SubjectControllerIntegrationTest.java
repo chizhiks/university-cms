@@ -12,9 +12,13 @@ import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.test.web.servlet.MockMvc;
 import ua.foxminded.chyzhov.universitycms.config.SecurityConfiguration;
 import ua.foxminded.chyzhov.universitycms.entity.Subject;
+import ua.foxminded.chyzhov.universitycms.service.GroupService;
+import ua.foxminded.chyzhov.universitycms.service.StudentService;
 import ua.foxminded.chyzhov.universitycms.service.SubjectService;
+import ua.foxminded.chyzhov.universitycms.service.TeacherService;
 
 import java.util.Arrays;
+import java.util.List;
 import java.util.Optional;
 
 import static org.hamcrest.Matchers.*;
@@ -35,6 +39,15 @@ public class SubjectControllerIntegrationTest {
 
     @MockitoBean
     private SubjectService subjectService;
+
+    @MockitoBean
+    private TeacherService teacherService;
+
+    @MockitoBean
+    private GroupService groupService;
+
+    @MockitoBean
+    private StudentService studentService;
 
     private Subject testSubject1;
     private Subject testSubject2;
@@ -58,13 +71,15 @@ public class SubjectControllerIntegrationTest {
         savedSubject.setSubjectName("New Subject");
         savedSubject.setCredits(30);
 
-        given(subjectService.saveSubject(any(Subject.class))).willReturn(savedSubject);
+        given(subjectService.saveSubject(any(Subject.class), eq(null), eq(null), eq(null)))
+                .willReturn(savedSubject);
 
         mvc.perform(post("/api/subjects")
                         .param("subjectName", "New Subject")
                         .param("credits", "30"))
-                .andExpectAll((status().is3xxRedirection()),
-                        (redirectedUrlPattern("/subjects/{\\d+}")));
+                .andExpectAll(
+                        status().is3xxRedirection(),
+                        redirectedUrl("/api/subjects/" + savedSubject.getSubjectId()));
     }
 
     @Test
@@ -72,12 +87,12 @@ public class SubjectControllerIntegrationTest {
 
         testSubject1.setSubjectName("Updated Subject 1");
 
-        given(subjectService.updateSubject(any(Integer.class), any(Subject.class))).willReturn(testSubject1);
+        given(subjectService.updateSubject(any(Integer.class), any(Subject.class), any(List.class), any(List.class), any(List.class))).willReturn(testSubject1);
 
         mvc.perform(put("/api/subjects/1")
                         .param("subjectName", "Updated Subject 1"))
                 .andExpectAll((status().is3xxRedirection()),
-                        (redirectedUrl("/subjects/" + (testSubject1.getSubjectId() + 1))));
+                        (redirectedUrl("/api/subjects/" + (testSubject1.getSubjectId() + 1))));
     }
 
     @Test
@@ -113,8 +128,8 @@ public class SubjectControllerIntegrationTest {
 
         mvc.perform(delete("/api/subjects/{id}", subjectId))
                 .andExpect(status().is3xxRedirection())
-                .andExpect(view().name("redirect:/subjects"))
-                .andExpect(redirectedUrl("/subjects"));
+                .andExpect(view().name("redirect:/api/subjects"))
+                .andExpect(redirectedUrl("/api/subjects"));
 
         verify(subjectService, times(1)).deleteSubjectById(subjectId);
     }

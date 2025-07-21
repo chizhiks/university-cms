@@ -46,7 +46,7 @@ public class StudentService {
         if (student.isPresent()) {
             logger.info("Student with id: {} was successfully found", id);
         } else {
-            logger.warn("Student with id: {] not found", id);
+            logger.warn("Student with id: {} not found", id);
         }
 
         return student;

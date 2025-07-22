@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      layout:decorate="~{layouts/layout}">
+<head>
+    <title>Subjects List</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+
+        <h1>All Subjects</h1>
+
+        <a sec:authorize="hasAuthority('ADMIN')"
+           th:href="@{/api/subjects/new}"
+           class="btn btn-success">
+            <i class="fas fa-plus"></i> Add Subject
+        </a>
+
+    </div>
+
+    <div th:if="${subjects.empty}">
+        <p>No subjects found</p>
+    </div>
+
+    <div th:unless="${subjects.empty}">
+        <table class="table table-striped text-center align-middle">
+            <thead>
+            <tr>
+                <th>Subject ID</th>
+                <th>Subject Name</th>
+                <th>Credits</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="subject : ${subjects}">
+                <td th:text="${subject.subjectId}">1</td>
+                <td th:text="${subject.subjectName}">Name</td>
+                <td th:text="${subject.credits}">10</td>
+                <td><a th:href="@{'/api/subjects/' + ${subject.subjectId}}"
+                       class="btn btn-primary btn-sm">View</a>
+                    <a sec:authorize="hasAuthority('ADMIN')"
+                       th:href="@{'/api/subjects/' + ${subject.subjectId} + '/edit'}"
+                       class="btn btn-warning btn-sm">Update
+                    </a>
+                    <a
+                            sec:authorize="hasAuthority('ADMIN')"
+                            th:href="@{'/api/subjects/' + ${subject.subjectId} + '/delete'}"
+                            class="btn btn-danger btn-sm">Delete
+                    </a></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

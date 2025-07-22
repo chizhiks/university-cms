@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/layout}">
+<head>
+    <title>Departments List</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <h1>All Departments</h1>
+
+    <div th:if="${departments.empty}">
+        <p>No departments found</p>
+    </div>
+
+    <div th:unless="${departments.empty}">
+        <table class="table table-striped text-center align-middle">
+            <thead>
+            <tr>
+                <th>Department ID</th>
+                <th>Department Name</th>
+                <th>Faculty ID</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="department : ${departments}">
+                <td th:text="${department.departmentId}">1</td>
+                <td th:text="${department.departmentName}">Name</td>
+                <td th:text="${department.faculty.facultyId}">1</td>
+                <td><a th:href="@{'/api/departments/' + ${department.departmentId}}"
+                       class="btn btn-primary btn-sm">View</a> <a
+                        th:href="@{'/api/departments/' + ${department.departmentId}}"
+                        class="btn btn-warning btn-sm">Update</a> <a
+                        th:href="@{'/api/departments/' + ${department.departmentId}}"
+                        class="btn btn-danger btn-sm">Delete</a></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

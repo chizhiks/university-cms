@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/layout}">
+<head>
+    <title>Faculties List</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <h1>All Faculties</h1>
+
+    <div th:if="${faculties.empty}">
+        <p>No faculties found</p>
+    </div>
+
+    <div th:unless="${faculties.empty}">
+        <table class="table table-striped text-center align-middle">
+            <thead>
+            <tr>
+                <th>Faculty ID</th>
+                <th>Faculty Name</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="faculty : ${faculties}">
+                <td th:text="${faculty.facultyId}">1</td>
+                <td th:text="${faculty.facultyName}">Name</td>
+                <td><a th:href="@{'/api/faculties/' + ${faculty.facultyId}}"
+                       class="btn btn-primary btn-sm">View</a> <a
+                        th:href="@{'/api/faculties/' + ${faculty.facultyId}}"
+                        class="btn btn-warning btn-sm">Update</a> <a
+                        th:href="@{'/api/faculties/' + ${faculty.facultyId}}"
+                        class="btn btn-danger btn-sm">Delete</a></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

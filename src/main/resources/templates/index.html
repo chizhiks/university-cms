@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layouts/layout}" xmlns:th="http://www.thymeleaf.org">
+<head>
+<title>Home Page</title>
+<meta name="viewport"
+	content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link th:href="@{/css/core.css}" rel="stylesheet" media="screen" />
+</head>
+<body>
+	<div layout:fragment="content">
+		<div class="text-center">
+			<h1>Welcome to the University CMS</h1>
+			<img th:src="@{/images/welcome_page_clear_1.png}"
+				class="img-fluid mt-3" style="max-width: 100%; height: auto;"
+				alt="Something went wrong... University CMS welcome image should be here.">
+		</div>
+	</div>
+</body>
+</html>

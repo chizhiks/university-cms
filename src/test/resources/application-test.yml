@@ -4,17 +4,19 @@ spring:
     username: postgres
     password: 1234
     driver-class-name: org.postgresql.Driver
+    platform: test
   jpa:
     hibernate:
-      ddl-auto: create-drop
+      ddl-auto: none
+    generate-ddl: false
     database: postgresql
     show-sql: true
     defer-datasource-initialization: true
   sql:
     init:
       mode: always
-      schema-locations: classpath:schema.sql
-      data-locations: classpath:data.sql
+      schema-locations: classpath:schema-test.sql
+      data-locations: classpath:data-test.sql
       continue-on-error: false
   flyway:
     enabled: false

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      layout:decorate="~{layouts/layout}">
+<head>
+    <title>Edit Subject</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <h1>Edit Subject</h1>
+
+    <div class="card">
+        <div class="card-body">
+            <form th:action="@{'/api/subjects/' + ${subject.subjectId}}"
+                  th:object="${subject}"
+                  method="post">
+
+                <!-- Hidden field для PUT методу -->
+                <input type="hidden" name="_method" value="PUT">
+
+                <div class="mb-3">
+                    <label for="subjectName" class="form-label">Subject Name:</label>
+                    <input type="text"
+                           class="form-control"
+                           id="subjectName"
+                           th:field="*{subjectName}"
+                           required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="credits" class="form-label">Credits:</label>
+                    <input type="text"
+                           class="form-control"
+                           id="credits"
+                           th:field="*{credits}"
+                           required>
+                </div>
+
+                <!-- Groups Selection -->
+                <div class="mb-3">
+                    <label for="groups" class="form-label">Assign Groups:</label>
+                    <select class="form-select"
+                            id="groups"
+                            name="groupIds"
+                            multiple
+                            size="5">
+                        <option th:each="group : ${allGroups}"
+                                th:value="${group.groupId}"
+                                th:text="${group.groupName}"
+                                th:selected="${subject.groups != null and #lists.contains(subject.groups.![groupId], group.groupId)}">
+                        </option>
+                    </select>
+                    <small class="form-text text-muted">Hold Ctrl/Cmd to select multiple groups</small>
+                </div>
+
+                <!-- Teachers Selection -->
+                <div class="mb-3">
+                    <label for="teachers" class="form-label">Assign Teachers:</label>
+                    <select class="form-select"
+                            id="teachers"
+                            name="teacherIds"
+                            multiple
+                            size="5">
+                        <option th:each="teacher : ${allTeachers}"
+                                th:value="${teacher.id}"
+                                th:text="${teacher.user.firstName} + ' ' + ${teacher.user.lastName}"
+                                th:selected="${subject.teachers != null and #lists.contains(subject.teachers.![id], teacher.id)}">
+                        </option>
+                    </select>
+                    <small class="form-text text-muted">Hold Ctrl/Cmd to select multiple teachers</small>
+                </div>
+
+                <!-- Students Selection -->
+                <div class="mb-3">
+                    <label for="students" class="form-label">Assign Students:</label>
+                    <select class="form-select"
+                            id="students"
+                            name="studentIds"
+                            multiple
+                            size="5">
+                        <option th:each="student : ${allStudents}"
+                                th:value="${student.id}"
+                                th:text="${student.user.firstName} + ' ' + ${student.user.lastName}"
+                                th:selected="${subject.students != null and #lists.contains(subject.students.![id], student.id)}">
+                        </option>
+                    </select>
+                    <small class="form-text text-muted">Hold Ctrl/Cmd to select multiple students</small>
+                </div>
+
+                <div class="mt-3">
+                    <button type="submit" class="btn btn-primary">Update Subject</button>
+                    <a th:href="@{'/api/subjects/' + ${subject.subjectId}}" class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>

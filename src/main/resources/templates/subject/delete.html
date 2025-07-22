@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      layout:decorate="~{layouts/layout}">
+<head>
+    <title>Delete Subject</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <h1>Delete Subject</h1>
+
+    <div class="card">
+        <div class="card-body">
+            <div class="alert alert-warning" role="alert">
+                <h4 class="alert-heading">Warning!</h4>
+                <p>Are you sure you want to delete this subject? This action cannot be undone.</p>
+            </div>
+
+            <h5 class="card-title" th:text="${subject.subjectName}">Programming</h5>
+
+            <table class="table">
+                <tr>
+                    <th>Subject ID:</th>
+                    <td th:text="${subject.subjectId}">1</td>
+                </tr>
+                <tr>
+                    <th>Subject Name:</th>
+                    <td th:text="${subject.subjectName}">Programming</td>
+                </tr>
+                <tr>
+                    <th>Groups:</th>
+                    <td>
+                        <span th:each="group, iterStat : ${subject.groups}"
+                              th:text="${group.groupName + (iterStat.last ? '' : ', ')}">Group A</span>
+                    </td>
+                </tr>
+                <tr>
+                    <th>Teachers:</th>
+                    <td>
+                        <span th:each="teacher, iterStat : ${subject.teachers}"
+                              th:text="${teacher.user.firstName + ' ' + teacher.user.lastName + (iterStat.last ? '' : ', ')}">John Doe</span>
+                    </td>
+                </tr>
+                <tr>
+                    <th>Students:</th>
+                    <td>
+                        <span th:each="student, iterStat : ${subject.students}"
+                              th:text="${student.user.firstName + ' ' + student.user.lastName + (iterStat.last ? '' : ', ')}">John Doe</span>
+                    </td>
+                </tr>
+            </table>
+
+            <div class="mt-3">
+                <form th:action="@{'/api/subjects/' + ${subject.subjectId}}"
+                      method="post"
+                      style="display: inline;">
+
+                    <!-- Hidden field для DELETE методу -->
+                    <input type="hidden" name="_method" value="DELETE">
+
+                    <button type="submit" class="btn btn-danger">Yes, Delete Subject</button>
+                </form>
+                <a th:href="@{'/api/subjects/' + ${subject.subjectId}}" class="btn btn-secondary">Cancel</a>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

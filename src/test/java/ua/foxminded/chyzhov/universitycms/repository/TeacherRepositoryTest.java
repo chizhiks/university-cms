@@ -18,67 +18,67 @@ import ua.foxminded.chyzhov.universitycms.entity.Teacher;
 @AutoConfigureTestDatabase(replace = Replace.NONE)
 class TeacherRepositoryTest {
 
-	@Autowired
-	private TeacherRepository teacherRepository;
+    @Autowired
+    private TeacherRepository teacherRepository;
 
-	@Test
-	void findByLastName_shouldReturnTeachers_whenTeacherWithLastNameExists() {
+    @Test
+    void findByLastName_shouldReturnTeachers_whenTeacherWithLastNameExists() {
 
-		List<Teacher> result = teacherRepository.findByLastName("Smith");
+        List<Teacher> result = teacherRepository.findByLastName("Smith");
 
-		assertFalse(result.isEmpty());
-		assertEquals(1, result.size());
+        assertFalse(result.isEmpty());
+        assertEquals(1, result.size());
 
-		assertEquals("jane.smith@university.ua", result.get(0).getPerson().getEmail());
-	}
+        assertEquals("jane.smith@university.ua", result.get(0).getUser().getEmail());
+    }
 
-	@Test
-	void findByLastName_shouldReturnEmptyList_whenTeacherWithLastNameDoesNotExist() {
+    @Test
+    void findByLastName_shouldReturnEmptyList_whenTeacherWithLastNameDoesNotExist() {
 
-		List<Teacher> result = teacherRepository.findByLastName("Chyzhov");
+        List<Teacher> result = teacherRepository.findByLastName("Chyzhov");
 
-		assertTrue(result.isEmpty());
-	}
+        assertTrue(result.isEmpty());
+    }
 
-	@Test
-	void findByDepartmentId_shouldReturnTeachers_whenDepartmentIdExists() {
+    @Test
+    void findByDepartmentId_shouldReturnTeachers_whenDepartmentIdExists() {
 
-		List<Teacher> result = teacherRepository.findByDepartmentId(1);
+        List<Teacher> result = teacherRepository.findByDepartmentId(1);
 
-		assertFalse(result.isEmpty());
-		assertEquals(2, result.size());
+        assertFalse(result.isEmpty());
+        assertEquals(2, result.size());
 
-		boolean containsDoe = result.stream().anyMatch(t -> t.getPerson().getLastName().equals("Doe"));
-		boolean containsSmith = result.stream().anyMatch(t -> t.getPerson().getLastName().equals("Smith"));
+        boolean containsDoe = result.stream().anyMatch(t -> t.getUser().getLastName().equals("Doe"));
+        boolean containsSmith = result.stream().anyMatch(t -> t.getUser().getLastName().equals("Smith"));
 
-		assertTrue(containsDoe && containsSmith);
-	}
+        assertTrue(containsDoe && containsSmith);
+    }
 
-	@Test
-	void findByDepartmentId_shouldReturnEmptyList_whenDepartmentIdDoesNotExist() {
+    @Test
+    void findByDepartmentId_shouldReturnEmptyList_whenDepartmentIdDoesNotExist() {
 
-		List<Teacher> result = teacherRepository.findByDepartmentId(99);
+        List<Teacher> result = teacherRepository.findByDepartmentId(99);
 
-		assertTrue(result.isEmpty());
-	}
+        assertTrue(result.isEmpty());
+    }
 
-	@Test
-	void findBySubjectId_shouldReturnTeachers_whenSubjectIdExists() {
+    @Test
+    void findBySubjectId_shouldReturnTeachers_whenSubjectIdExists() {
 
-		List<Teacher> result = teacherRepository.findBySubjectId(1);
+        List<Teacher> result = teacherRepository.findBySubjectId(1);
 
-		assertFalse(result.isEmpty());
-		assertEquals(1, result.size());
+        assertFalse(result.isEmpty());
+        assertEquals(1, result.size());
 
-		assertEquals("john.doe@university.ua", result.get(0).getPerson().getEmail());
-	}
+        assertEquals("john.doe@university.ua", result.get(0).getUser().getEmail());
+    }
 
-	@Test
-	void findBySubjectId_shouldReturnEmptyList_whenSubjectIdDoesNotExist() {
+    @Test
+    void findBySubjectId_shouldReturnEmptyList_whenSubjectIdDoesNotExist() {
 
-		List<Teacher> result = teacherRepository.findBySubjectId(99);
+        List<Teacher> result = teacherRepository.findBySubjectId(99);
 
-		assertTrue(result.isEmpty());
-	}
+        assertTrue(result.isEmpty());
+    }
 
 }

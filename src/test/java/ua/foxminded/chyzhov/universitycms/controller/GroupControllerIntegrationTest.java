@@ -13,9 +13,10 @@ import org.springframework.test.web.servlet.MockMvc;
 import ua.foxminded.chyzhov.universitycms.config.SecurityConfiguration;
 import ua.foxminded.chyzhov.universitycms.entity.Faculty;
 import ua.foxminded.chyzhov.universitycms.entity.Group;
-import ua.foxminded.chyzhov.universitycms.service.GroupService;
+import ua.foxminded.chyzhov.universitycms.service.*;
 
 import java.util.Arrays;
+import java.util.List;
 import java.util.Optional;
 
 import static org.hamcrest.Matchers.*;
@@ -37,6 +38,15 @@ public class GroupControllerIntegrationTest {
     @MockitoBean
     private GroupService groupService;
 
+    @MockitoBean
+    private SubjectService subjectService;
+
+    @MockitoBean
+    private FacultyService facultyService;
+
+    @MockitoBean
+    private StudentService studentService;
+
     private Group testGroup1;
     private Group testGroup2;
     private Faculty testFaculty;
@@ -45,13 +55,16 @@ public class GroupControllerIntegrationTest {
     void setUp() {
 
         testFaculty = new Faculty();
+        testFaculty.setFacultyId(1);
         testFaculty.setFacultyName("Test Faculty");
 
         testGroup1 = new Group();
+        testGroup1.setGroupId(1);
         testGroup1.setGroupName("Test Group 1");
         testGroup1.setFaculty(testFaculty);
 
         testGroup2 = new Group();
+        testGroup2.setGroupId(2);
         testGroup2.setGroupName("Test Group 2");
         testGroup2.setFaculty(testFaculty);
     }
@@ -63,12 +76,13 @@ public class GroupControllerIntegrationTest {
         savedGroup.setGroupName("New Group");
         savedGroup.setFaculty(testFaculty);
 
-        given(groupService.saveGroup(any(Group.class))).willReturn(savedGroup);
+        given(groupService.saveGroup(any(Group.class), any(Integer.class), eq(null), eq(null))).willReturn(savedGroup);
 
         mvc.perform(post("/api/groups")
-                        .param("groupName", "New Group"))
+                        .param("groupName", "New Group")
+                        .param("facultyId", "1"))
                 .andExpectAll((status().is3xxRedirection()),
-                        (redirectedUrlPattern("/groups/{\\d+}")));
+                        (redirectedUrl("/api/groups/" + savedGroup.getGroupId())));
     }
 
     @Test
@@ -76,12 +90,13 @@ public class GroupControllerIntegrationTest {
 
         testGroup1.setGroupName("Updated Group 1");
 
-        given(groupService.updateGroup(any(Integer.class), any(Group.class))).willReturn(testGroup1);
+        given(groupService.updateGroup(any(Integer.class), any(Group.class), any(Integer.class), eq(null), eq(null))).willReturn(testGroup1);
 
         mvc.perform(put("/api/groups/1")
-                        .param("groupName", "Updated Group 1"))
+                        .param("groupName", "Updated Group 1")
+                        .param("facultyId", "1"))
                 .andExpectAll((status().is3xxRedirection()),
-                        (redirectedUrl("/groups/" + (testGroup1.getGroupId() + 1))));
+                        (redirectedUrl("/api/groups/" + (testGroup1.getGroupId()))));
     }
 
     @Test
@@ -117,8 +132,8 @@ public class GroupControllerIntegrationTest {
 
         mvc.perform(delete("/api/groups/{id}", groupId))
                 .andExpect(status().is3xxRedirection())
-                .andExpect(view().name("redirect:/groups"))
-                .andExpect(redirectedUrl("/groups"));
+                .andExpect(view().name("redirect:/api/groups"))
+                .andExpect(redirectedUrl("/api/groups"));
 
         verify(groupService, times(1)).deleteGroupById(groupId);
     }

@@ -49,7 +49,7 @@ CREATE TABLE university.students
 (
     id         bigint  NOT NULL,
     grade_year integer NOT NULL,
-    group_id   integer NOT NULL,
+    group_id   integer,
     CONSTRAINT student_pkey PRIMARY KEY (id),
     CONSTRAINT student_group_id_fkey FOREIGN KEY (group_id)
         REFERENCES university.groups (group_id) MATCH SIMPLE

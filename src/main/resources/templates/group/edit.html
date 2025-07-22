@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      layout:decorate="~{layouts/layout}">
+<head>
+    <title>Edit Subject</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <h1>Edit Group</h1>
+
+    <div class="card">
+        <div class="card-body">
+            <form th:action="@{'/api/groups/' + ${group.groupId}}"
+                  th:object="${group}"
+                  method="post">
+
+                <!-- Hidden field для PUT методу -->
+                <input type="hidden" name="_method" value="PUT">
+
+                <div class="mb-3">
+                    <label for="groupName" class="form-label">Group Name:</label>
+                    <input type="text"
+                           class="form-control"
+                           id="groupName"
+                           th:field="*{groupName}"
+                           required>
+                </div>
+
+                <!-- Faculty Selection -->
+                <div class="mb-3">
+                    <label for="faculty" class="form-label">Assign Faculty:</label>
+                    <select class="form-select"
+                            id="faculty"
+                            name="facultyId"
+                            required>
+                        <option th:each="faculty : ${allFaculties}"
+                                th:value="${faculty.facultyId}"
+                                th:text="${faculty.facultyName}"
+                                th:selected="${group.faculty != null and group.faculty.facultyId == faculty.facultyId}">
+                        </option>
+                    </select>
+                    <small class="form-text text-muted">Select one faculty for this group</small>
+                </div>
+
+                <!-- Students Selection -->
+                <div class="mb-3">
+                    <label for="students" class="form-label">Assign Students:</label>
+                    <select class="form-select"
+                            id="students"
+                            name="studentIds"
+                            multiple
+                            size="5">
+                        <option th:each="student : ${allStudents}"
+                                th:value="${student.id}"
+                                th:text="${student.user.firstName} + ' ' + ${student.user.lastName}"
+                                th:selected="${group.students != null and #lists.contains(group.students.![id], student.id)}">
+                        </option>
+                    </select>
+                    <small class="form-text text-muted">Hold Ctrl/Cmd to select multiple students</small>
+                </div>
+
+                <!-- Subjects Selection -->
+                <div class="mb-3">
+                    <label for="subjects" class="form-label">Assign Subjects:</label>
+                    <select class="form-select"
+                            id="subjects"
+                            name="subjectIds"
+                            multiple
+                            size="5">
+                        <option th:each="subject : ${allSubjects}"
+                                th:value="${subject.subjectId}"
+                                th:text="${subject.subjectName}"
+                                th:selected="${group.subjects != null and #lists.contains(group.subjects.![subjectId], subject.subjectId)}">
+                        </option>
+                    </select>
+                    <small class="form-text text-muted">Hold Ctrl/Cmd to select multiple subjects</small>
+                </div>
+
+                <div class="mt-3">
+                    <button type="submit" class="btn btn-primary">Update Group</button>
+                    <a th:href="@{'/api/groups/' + ${group.groupId}}" class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      layout:decorate="~{layouts/layout}">
+<head>
+    <title>Add Group</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <h1>Add New Group</h1>
+
+    <div class="card">
+        <div class="card-body">
+            <form th:action="@{/api/groups}"
+                  th:object="${group}"
+                  method="post">
+
+                <div class="mb-3">
+                    <label for="groupName" class="form-label">Group Name:</label>
+                    <input type="text"
+                           class="form-control"
+                           id="groupName"
+                           th:field="*{groupName}"
+                           required>
+                </div>
+
+                <!-- Faculty Selection -->
+                <div class="mb-3">
+                    <label for="faculty" class="form-label">Assign Faculty:</label>
+                    <select class="form-select"
+                            id="faculty"
+                            name="facultyId"
+                            required>
+                        <option th:each="faculty : ${allFaculties}"
+                                th:value="${faculty.facultyId}"
+                                th:text="${faculty.facultyName}">
+                        </option>
+                    </select>
+                    <small class="form-text text-muted">Select one faculty for this group</small>
+                </div>
+
+                <!-- Students Selection -->
+                <div class="mb-3">
+                    <label for="students" class="form-label">Assign Students:</label>
+                    <select class="form-select"
+                            id="students"
+                            name="studentIds"
+                            multiple
+                            size="5">
+                        <option th:each="student : ${allStudents}"
+                                th:value="${student.id}"
+                                th:text="${student.user.firstName} + ' ' + ${student.user.lastName}">
+                        </option>
+                    </select>
+                    <small class="form-text text-muted">Hold Ctrl/Cmd to select multiple students</small>
+                </div>
+
+                <!-- Subjects Selection -->
+                <div class="mb-3">
+                    <label for="subjects" class="form-label">Assign Subjects:</label>
+                    <select class="form-select"
+                            id="subjects"
+                            name="subjectIds"
+                            multiple
+                            size="5">
+                        <option th:each="subject : ${allSubjects}"
+                                th:value="${subject.subjectId}"
+                                th:text="${subject.subjectName}">
+                        </option>
+                    </select>
+                    <small class="form-text text-muted">Hold Ctrl/Cmd to select multiple subjects</small>
+                </div>
+
+                <div class="mt-3">
+                    <button type="submit" class="btn btn-success">Add Group</button>
+                    <a th:href="@{/api/groups}" class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>

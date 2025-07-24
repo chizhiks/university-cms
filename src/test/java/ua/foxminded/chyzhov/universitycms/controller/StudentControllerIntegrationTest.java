@@ -12,10 +12,13 @@ import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.test.web.servlet.MockMvc;
 import ua.foxminded.chyzhov.universitycms.config.SecurityConfiguration;
 import ua.foxminded.chyzhov.universitycms.entity.Group;
-import ua.foxminded.chyzhov.universitycms.entity.User;
 import ua.foxminded.chyzhov.universitycms.entity.Role;
 import ua.foxminded.chyzhov.universitycms.entity.Student;
+import ua.foxminded.chyzhov.universitycms.entity.User;
+import ua.foxminded.chyzhov.universitycms.service.GroupService;
 import ua.foxminded.chyzhov.universitycms.service.StudentService;
+import ua.foxminded.chyzhov.universitycms.service.SubjectService;
+import ua.foxminded.chyzhov.universitycms.service.UserService;
 
 import java.util.Arrays;
 import java.util.Optional;
@@ -38,6 +41,15 @@ public class StudentControllerIntegrationTest {
 
     @MockitoBean
     private StudentService studentService;
+
+    @MockitoBean
+    private UserService userService;
+
+    @MockitoBean
+    private GroupService groupService;
+
+    @MockitoBean
+    private SubjectService subjectService;
 
     private Student testStudent1;
     private Student testStudent2;
@@ -91,21 +103,24 @@ public class StudentControllerIntegrationTest {
         testUser3.setRole(Role.STUDENT);
 
         Student savedStudent = new Student();
+        savedStudent.setId(3L);
         savedStudent.setUser(testUser3);
         savedStudent.setGradeYear(2);
         savedStudent.setGroup(testGroup);
 
-        given(studentService.saveStudent(any(Student.class))).willReturn(savedStudent);
+        given(studentService.saveStudent(any(Student.class), any(Long.class), any(Integer.class), eq(null))).willReturn(savedStudent);
 
         mvc.perform(post("/api/students")
                         .param("user.email", "newuser@test.ua")
                         .param("user.firstName", "NewFirstname")
                         .param("user.lastName", "NewLastname")
                         .param("user.password", "newpassword")
+                        .param("userId", "3")
+                        .param("groupId", "1")
                         .param("gradeYear", "2")
                         .param("user.role", "STUDENT"))
                 .andExpectAll((status().is3xxRedirection()),
-                        (redirectedUrlPattern("/students/{\\d+}")));
+                        (redirectedUrlPattern("/api/students/{\\d+}")));
     }
 
     @Test
@@ -113,12 +128,12 @@ public class StudentControllerIntegrationTest {
 
         testStudent1.setGradeYear(5);
 
-        given(studentService.updateStudent(any(Long.class), any(Student.class))).willReturn(testStudent1);
+        given(studentService.updateStudent(any(Long.class), any(Student.class), any(Integer.class), eq(null))).willReturn(testStudent1);
 
         mvc.perform(put("/api/students/1")
                         .param("gradeYear", "5"))
                 .andExpectAll((status().is3xxRedirection()),
-                        (redirectedUrl("/students/" + testStudent1.getId())));
+                        (redirectedUrl("/api/students/" + testStudent1.getId())));
     }
 
     @Test
@@ -154,8 +169,8 @@ public class StudentControllerIntegrationTest {
 
         mvc.perform(delete("/api/students/{id}", studentId))
                 .andExpect(status().is3xxRedirection())
-                .andExpect(view().name("redirect:/students"))
-                .andExpect(redirectedUrl("/students"));
+                .andExpect(view().name("redirect:/api/students"))
+                .andExpect(redirectedUrl("/api/students"));
 
         verify(studentService, times(1)).deleteStudentById(studentId);
     }

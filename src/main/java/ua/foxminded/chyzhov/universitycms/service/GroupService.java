@@ -119,7 +119,7 @@ public class GroupService {
             throw new RuntimeException("Group with id: " + id + " not found");
         }
 
-        clearRelationships(groupRepository.getById(id));
+        clearRelationships(groupRepository.findById(id).get());
 
         groupRepository.deleteById(id);
         logger.info("Group with id: {} was successfully deleted", id);

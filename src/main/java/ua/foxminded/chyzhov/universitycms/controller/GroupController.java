@@ -9,30 +9,44 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 import ua.foxminded.chyzhov.universitycms.entity.Group;
 import ua.foxminded.chyzhov.universitycms.entity.Student;
+import ua.foxminded.chyzhov.universitycms.entity.Subject;
+import ua.foxminded.chyzhov.universitycms.service.FacultyService;
 import ua.foxminded.chyzhov.universitycms.service.GroupService;
 import ua.foxminded.chyzhov.universitycms.service.StudentService;
+import ua.foxminded.chyzhov.universitycms.service.SubjectService;
+
+import java.util.List;
 
 @Controller
 @RequestMapping("/api/groups")
 @AllArgsConstructor
 public class GroupController {
 
+    private final FacultyService facultyService;
+    private final StudentService studentService;
+    private final SubjectService subjectService;
     private GroupService groupService;
 
     @PostMapping
-    public String createGroup(@ModelAttribute Group group) {
+    public String createGroup(@ModelAttribute Group group,
+                              @RequestParam(value = "facultyId") int facultyId,
+                              @RequestParam(value = "studentIds", required = false) List<Long> studentIds,
+                              @RequestParam(value = "subjectIds", required = false) List<Integer> subjectIds) {
 
-        Group savedGroup = groupService.saveGroup(group);
+        Group savedGroup = groupService.saveGroup(group, facultyId, studentIds, subjectIds);
 
-        return "redirect:/groups/" + savedGroup.getGroupId();
+        return "redirect:/api/groups/" + savedGroup.getGroupId();
     }
 
     @PutMapping("/{id}")
-    public String updateGroup(@PathVariable("id") int id, @ModelAttribute Group group) {
+    public String updateGroup(@PathVariable("id") int id, @ModelAttribute Group group,
+                              @RequestParam(value = "facultyId") int facultyId,
+                              @RequestParam(value = "studentIds", required = false) List<Long> studentIds,
+                              @RequestParam(value = "subjectIds", required = false) List<Integer> subjectIds) {
 
-        groupService.updateGroup(id, group);
+        groupService.updateGroup(id, group, facultyId, studentIds, subjectIds);
 
-        return "redirect:/groups/{id}";
+        return "redirect:/api/groups/{id}";
     }
 
     @GetMapping
@@ -58,7 +72,37 @@ public class GroupController {
 
         groupService.deleteGroupById(id);
 
-        return "redirect:/groups";
+        return "redirect:/api/groups";
+    }
+
+    @GetMapping("/new")
+    public String getCreateGroupForm(Model model) {
+        model.addAttribute("group", new Group());
+        model.addAttribute("allFaculties", facultyService.getAllFaculties());
+        model.addAttribute("allStudents", studentService.getAllStudents());
+        model.addAttribute("allSubjects", subjectService.getAllSubjects());
+        return "group/create";
+    }
+
+    @GetMapping("/{id}/edit")
+    public String getEditGroupForm(@PathVariable("id") int id, Model model) {
+        return groupService.getGroupById(id).map(group -> {
+                    model.addAttribute("group", group);
+                    model.addAttribute("allFaculties", facultyService.getAllFaculties());
+                    model.addAttribute("allStudents", studentService.getAllStudents());
+                    model.addAttribute("allSubjects", subjectService.getAllSubjects());
+                    return "group/edit";
+                })
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+    }
+
+    @GetMapping("/{id}/delete")
+    public String getDeleteGroupForm(@PathVariable("id") int id, Model model) {
+        return groupService.getGroupById(id).map(group -> {
+                    model.addAttribute("group", group);
+                    return "group/delete";
+                })
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
     }
 
 }

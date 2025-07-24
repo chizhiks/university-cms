@@ -21,25 +21,25 @@ import lombok.Data;
 @Data
 public class Group {
 
-	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	@Column(name = "group_id")
-	private int groupId;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "group_id")
+    private int groupId;
 
-	@Column(name = "group_name", nullable = false)
-	private String groupName;
+    @Column(name = "group_name", nullable = false)
+    private String groupName;
 
-	@ManyToOne(fetch = FetchType.LAZY)
-	@JoinColumn(name = "faculty_id", nullable = false)
-	private Faculty faculty;
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "faculty_id", nullable = false)
+    private Faculty faculty;
 
-	@OneToMany(mappedBy = "group", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-	private List<Student> students;
+    @OneToMany(mappedBy = "group", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
+    private List<Student> students;
 
-	@OneToMany(mappedBy = "group", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-	private List<ClassSession> classSessions;
+    @OneToMany(mappedBy = "group", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
+    private List<ClassSession> classSessions;
 
-	@ManyToMany(mappedBy = "groups")
-	private List<Subject> subjects;
+    @ManyToMany(mappedBy = "groups", fetch = FetchType.EAGER)
+    private List<Subject> subjects;
 
 }

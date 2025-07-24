@@ -23,24 +23,24 @@ import lombok.Data;
 @Data
 public class Student {
 
-	@Id
-	private Long id;
+    @Id
+    private Long id;
 
-	@Column(name = "grade_year", nullable = false)
-	private int gradeYear;
+    @Column(name = "grade_year", nullable = false)
+    private int gradeYear;
 
-	@ManyToOne(fetch = FetchType.LAZY)
-	@JoinColumn(name = "group_id", nullable = false)
-	private Group group;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "group_id")
+    private Group group;
 
-	@OneToOne(fetch = FetchType.EAGER)
-	@JoinColumn(name = "id")
-	@MapsId
-	@OnDelete(action = OnDeleteAction.CASCADE)
-	private User user;
+    @OneToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "id")
+    @MapsId
+    @OnDelete(action = OnDeleteAction.CASCADE)
+    private User user;
 
-	@ManyToMany
-	@JoinTable(name = "students_subjects", schema = "university", joinColumns = @JoinColumn(name = "student_id"), inverseJoinColumns = @JoinColumn(name = "subject_id"))
-	private List<Subject> subjects;
+    @ManyToMany
+    @JoinTable(name = "students_subjects", schema = "university", joinColumns = @JoinColumn(name = "student_id"), inverseJoinColumns = @JoinColumn(name = "subject_id"))
+    private List<Subject> subjects;
 
 }

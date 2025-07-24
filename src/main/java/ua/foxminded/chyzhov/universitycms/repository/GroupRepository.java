@@ -10,6 +10,8 @@ import ua.foxminded.chyzhov.universitycms.entity.Group;
 @Repository
 public interface GroupRepository extends JpaRepository<Group, Integer> {
 
-	Optional<Group> findByGroupName(String name);
+    Optional<Group> findByGroupName(String groupName);
+
+    boolean existsByGroupName(String groupName);
 
 }

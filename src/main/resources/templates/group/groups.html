@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
       layout:decorate="~{layouts/layout}">
 <head>
@@ -7,7 +8,18 @@
 </head>
 <body>
 <div layout:fragment="content">
-    <h1>All Groups</h1>
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+
+        <h1>All Groups</h1>
+
+        <a sec:authorize="hasAuthority('ADMIN')"
+           th:href="@{/api/groups/new}"
+           class="btn btn-success">
+            <i class="fas fa-plus"></i> Add Group
+        </a>
+
+    </div>
 
     <div th:if="${groups.empty}">
         <p>No groups found</p>
@@ -29,11 +41,13 @@
                 <td th:text="${group.groupName}">AA-11</td>
                 <td th:text="${group.faculty.facultyId}">1</td>
                 <td><a th:href="@{'/api/groups/' + ${group.groupId}}"
-                       class="btn btn-primary btn-sm">View</a> <a
-                        th:href="@{'/api/groups/' + ${group.groupId}}"
-                        class="btn btn-warning btn-sm">Update</a> <a
-                        th:href="@{'/api/groups/' + ${group.groupId}}"
-                        class="btn btn-danger btn-sm">Delete</a></td>
+                       class="btn btn-primary btn-sm">View</a>
+                    <a sec:authorize="hasAuthority('ADMIN')"
+                       th:href="@{'/api/groups/' + ${group.groupId}}"
+                       class="btn btn-warning btn-sm">Update</a>
+                    <a sec:authorize="hasAuthority('ADMIN')"
+                       th:href="@{'/api/groups/' + ${group.groupId}}"
+                       class="btn btn-danger btn-sm">Delete</a></td>
             </tr>
             </tbody>
         </table>

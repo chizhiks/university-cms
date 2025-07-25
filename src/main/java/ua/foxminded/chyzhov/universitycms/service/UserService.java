@@ -1,8 +1,6 @@
 package ua.foxminded.chyzhov.universitycms.service;
 
-import java.util.Collections;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -14,13 +12,19 @@ import org.springframework.stereotype.Service;
 
 import lombok.*;
 import org.springframework.transaction.annotation.Transactional;
+import ua.foxminded.chyzhov.universitycms.entity.Student;
+import ua.foxminded.chyzhov.universitycms.entity.Teacher;
 import ua.foxminded.chyzhov.universitycms.entity.User;
+import ua.foxminded.chyzhov.universitycms.repository.StudentRepository;
+import ua.foxminded.chyzhov.universitycms.repository.TeacherRepository;
 import ua.foxminded.chyzhov.universitycms.repository.UserRepository;
 
 @Service
 @AllArgsConstructor
 public class UserService implements UserDetailsService {
 
+    private final TeacherRepository teacherRepository;
+    private final StudentRepository studentRepository;
     private PasswordEncoder passwordEncoder;
     private UserRepository userRepository;
 
@@ -50,6 +54,24 @@ public class UserService implements UserDetailsService {
         logger.info("{} users were found", users.size());
 
         return users;
+    }
+
+    public List<User> getFreeUsers() {
+
+        List<User> allUsers = userRepository.findAll();
+        List<Teacher> teachers = teacherRepository.findAll();
+        List<Student> students = studentRepository.findAll();
+
+        Set<User> usedUsers = new HashSet<>();
+
+        teachers.forEach(teacher -> usedUsers.add(teacher.getUser()));
+        students.forEach(student -> usedUsers.add(student.getUser()));
+
+        List<User> freeUsers = allUsers.stream().filter(user -> !usedUsers.contains(user)).toList();
+
+        logger.info("{} free users were found", freeUsers.size());
+
+        return freeUsers;
     }
 
     public Optional<User> getUserById(Long id) {

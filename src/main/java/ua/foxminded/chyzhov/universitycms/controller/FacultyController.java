@@ -16,7 +16,7 @@ import ua.foxminded.chyzhov.universitycms.service.FacultyService;
 @AllArgsConstructor
 public class FacultyController {
 
-    private FacultyService facultyService;
+    private final FacultyService facultyService;
 
     @PostMapping
     public String createFaculty(@ModelAttribute Faculty faculty) {

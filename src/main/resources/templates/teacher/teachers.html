@@ -1,49 +1,63 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org"
-	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
-	layout:decorate="~{layouts/layout}">
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" \
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      layout:decorate="~{layouts/layout}">
 <head>
-<title>Teachers List</title>
+    <title>Teachers List</title>
 </head>
 <body>
-	<div layout:fragment="content">
-		<h1>All Teachers</h1>
+<div layout:fragment="content">
 
-		<div th:if="${teachers.empty}">
-			<p>No teachers found</p>
-		</div>
+    <div class="d-flex justify-content-between align-items-center mb-3">
 
-		<div th:unless="${teachers.empty}">
-			<table class="table table-striped text-center align-middle">
-				<thead>
-					<tr>
-						<th>ID</th>
-						<th>First Name</th>
-						<th>Last Name</th>
-						<th>Email</th>
-						<th>Position</th>
-						<th>Department ID</th>
-						<th>Actions</th>
-					</tr>
-				</thead>
-				<tbody>
-					<tr th:each="teacher : ${teachers}">
-						<td th:text="${teacher.id}">1</td>
-						<td th:text="${teacher.user.firstName}">Name</td>
-						<td th:text="${teacher.user.lastName}">Surname</td>
-						<td th:text="${teacher.user.email}">email@example.com</td>
-						<td th:text="${teacher.position}">Position</td>
-						<td th:text="${teacher.department.departmentId}">1</td>
-						<td><a th:href="@{'/api/teachers/' + ${teacher.id}}"
-							class="btn btn-primary btn-sm">View</a> <a
-							th:href="@{'/api/teachers/' + ${teacher.id}}"
-							class="btn btn-warning btn-sm">Update</a> <a
-							th:href="@{'/api/teachers/' + ${teacher.id}}"
-							class="btn btn-danger btn-sm">Delete</a></td>
-					</tr>
-				</tbody>
-			</table>
-		</div>
-	</div>
+        <h1>All Teachers</h1>
+
+        <a sec:authorize="hasAuthority('ADMIN')"
+           th:href="@{/api/teachers/new}"
+           class="btn btn-success">
+            <i class="fas fa-plus"></i> Add Teacher
+        </a>
+
+    </div>
+
+    <div th:if="${teachers.empty}">
+        <p>No teachers found</p>
+    </div>
+
+    <div th:unless="${teachers.empty}">
+        <table class="table table-striped text-center align-middle">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>First Name</th>
+                <th>Last Name</th>
+                <th>Email</th>
+                <th>Position</th>
+                <th>Department ID</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="teacher : ${teachers}">
+                <td th:text="${teacher.id}">1</td>
+                <td th:text="${teacher.user.firstName}">Name</td>
+                <td th:text="${teacher.user.lastName}">Surname</td>
+                <td th:text="${teacher.user.email}">email@example.com</td>
+                <td th:text="${teacher.position}">Position</td>
+                <td th:text="${teacher.department.departmentId}">1</td>
+                <td><a th:href="@{'/api/teachers/' + ${teacher.id}}"
+                       class="btn btn-primary btn-sm">View</a>
+                    <a sec:authorize="hasAuthority('ADMIN')"
+                       th:href="@{'/api/teachers/' + ${teacher.id}}"
+                       class="btn btn-warning btn-sm">Update</a>
+                    <a sec:authorize="hasAuthority('ADMIN')"
+                       th:href="@{'/api/teachers/' + ${teacher.id}}"
+                       class="btn btn-danger btn-sm">Delete</a></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
 </body>
 </html>

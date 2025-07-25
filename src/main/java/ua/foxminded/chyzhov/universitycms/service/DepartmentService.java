@@ -15,7 +15,7 @@ import java.util.Optional;
 @AllArgsConstructor
 public class DepartmentService {
 
-    private DepartmentRepository departmentRepository;
+    private final DepartmentRepository departmentRepository;
 
     private static final Logger logger = LoggerFactory.getLogger(DepartmentService.class);
 

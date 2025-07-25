@@ -27,9 +27,9 @@ public class UserController {
     @PutMapping("/{id}")
     public String updateUser(@PathVariable("id") Long id, @ModelAttribute User user) {
 
-        userService.updateUser(id, user);
+        String redirectUrl = userService.updateUser(id, user);
 
-        return "redirect:/api/users/{id}";
+        return "redirect:" + redirectUrl;
     }
 
     @GetMapping

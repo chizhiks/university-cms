@@ -21,7 +21,7 @@ public class SubjectController {
     private final TeacherService teacherService;
     private final GroupService groupService;
     private final StudentService studentService;
-    private SubjectService subjectService;
+    private final SubjectService subjectService;
 
     @PostMapping
     public String createSubject(@ModelAttribute Subject subject,

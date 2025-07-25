@@ -6,30 +6,44 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import lombok.AllArgsConstructor;
 import org.springframework.web.server.ResponseStatusException;
+import ua.foxminded.chyzhov.universitycms.entity.Student;
 import ua.foxminded.chyzhov.universitycms.entity.Teacher;
+import ua.foxminded.chyzhov.universitycms.service.DepartmentService;
+import ua.foxminded.chyzhov.universitycms.service.SubjectService;
 import ua.foxminded.chyzhov.universitycms.service.TeacherService;
+import ua.foxminded.chyzhov.universitycms.service.UserService;
+
+import java.util.List;
 
 @Controller
 @RequestMapping("/api/teachers")
 @AllArgsConstructor
 public class TeacherController {
 
-    private TeacherService teacherService;
+    private final DepartmentService departmentService;
+    private final TeacherService teacherService;
+    private final UserService userService;
+    private final SubjectService subjectService;
 
     @PostMapping
-    public String createTeacher(@ModelAttribute Teacher teacher) {
+    public String createTeacher(@ModelAttribute Teacher teacher,
+                                @RequestParam(value = "userId") Long userId,
+                                @RequestParam(value = "departmentId", required = false) Integer departmentId,
+                                @RequestParam(value = "subjectIds", required = false) List<Integer> subjectIds) {
 
-        Teacher savedTeacher = teacherService.saveTeacher(teacher);
+        Teacher savedTeacher = teacherService.saveTeacher(teacher, userId, departmentId, subjectIds);
 
-        return "redirect:/teachers/" + savedTeacher.getId();
+        return "redirect:/api/teachers/" + savedTeacher.getId();
     }
 
     @PutMapping("/{id}")
-    public String updateTeacher(@PathVariable("id") Long id, @ModelAttribute Teacher teacher) {
+    public String updateTeacher(@PathVariable("id") Long id, @ModelAttribute Teacher teacher,
+                                @RequestParam(value = "departmentId", required = false) Integer departmentId,
+                                @RequestParam(value = "subjectIds", required = false) List<Integer> subjectIds) {
 
-        teacherService.updateTeacher(id, teacher);
+        teacherService.updateTeacher(id, teacher, departmentId, subjectIds);
 
-        return "redirect:/teachers/{id}";
+        return "redirect:/api/teachers/{id}";
     }
 
     @GetMapping
@@ -54,7 +68,43 @@ public class TeacherController {
 
         teacherService.deleteTeacherById(id);
 
-        return "redirect:/teachers";
+        return "redirect:/api/teachers";
+    }
+
+    @GetMapping("/new")
+    public String getCreateTeacherForm(@RequestParam(value = "userId", required = false) Long userId, Model model) {
+        model.addAttribute("teacher", new Teacher());
+
+        if (userId != null) {
+            model.addAttribute("selectedUserId", userId);
+            model.addAttribute("freeUsers", List.of(userService.getUserById(userId).orElse(null)));
+        } else {
+            model.addAttribute("freeUsers", userService.getFreeUsers());
+        }
+
+        model.addAttribute("allDepartments", departmentService.getAllDepartments());
+        model.addAttribute("allSubjects", subjectService.getAllSubjects());
+        return "teacher/create";
+    }
+
+    @GetMapping("/{id}/edit")
+    public String getEditTeacherForm(@PathVariable("id") Long id, Model model) {
+        return teacherService.getTeacherById(id).map(teacher -> {
+                    model.addAttribute("teacher", teacher);
+                    model.addAttribute("allDepartments", departmentService.getAllDepartments());
+                    model.addAttribute("allSubjects", subjectService.getAllSubjects());
+                    return "teacher/edit";
+                })
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+    }
+
+    @GetMapping("/{id}/delete")
+    public String getDeleteTeacherForm(@PathVariable("id") Long id, Model model) {
+        return teacherService.getTeacherById(id).map(teacher -> {
+                    model.addAttribute("teacher", teacher);
+                    return "teacher/delete";
+                })
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
     }
 
 }

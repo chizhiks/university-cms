@@ -25,7 +25,7 @@ public class GroupController {
     private final FacultyService facultyService;
     private final StudentService studentService;
     private final SubjectService subjectService;
-    private GroupService groupService;
+    private final GroupService groupService;
 
     @PostMapping
     public String createGroup(@ModelAttribute Group group,

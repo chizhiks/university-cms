@@ -12,6 +12,7 @@ import org.springframework.stereotype.Service;
 
 import lombok.*;
 import org.springframework.transaction.annotation.Transactional;
+import ua.foxminded.chyzhov.universitycms.entity.Role;
 import ua.foxminded.chyzhov.universitycms.entity.Student;
 import ua.foxminded.chyzhov.universitycms.entity.Teacher;
 import ua.foxminded.chyzhov.universitycms.entity.User;
@@ -25,8 +26,11 @@ public class UserService implements UserDetailsService {
 
     private final TeacherRepository teacherRepository;
     private final StudentRepository studentRepository;
-    private PasswordEncoder passwordEncoder;
-    private UserRepository userRepository;
+    private final StudentService studentService;
+    private final TeacherService teacherService;
+    private final PasswordEncoder passwordEncoder;
+    private final UserRepository userRepository;
+    private final RoleManagementService roleManagementService;
 
     private static final Logger logger = LoggerFactory.getLogger(UserService.class);
 
@@ -101,7 +105,7 @@ public class UserService implements UserDetailsService {
     }
 
     @Transactional
-    public User updateUser(Long id, User userDetails) {
+    public String updateUser(Long id, User userDetails) {
 
         Optional<User> optionalUser = userRepository.findById(id);
 
@@ -114,6 +118,9 @@ public class UserService implements UserDetailsService {
 
         logger.info("User with id: {} was successfully found to update", user.getId());
 
+        Role oldRole = user.getRole();
+        Role newRole = userDetails.getRole();
+
         user.setFirstName(userDetails.getFirstName());
         user.setLastName(userDetails.getLastName());
         user.setEmail(userDetails.getEmail());
@@ -124,7 +131,11 @@ public class UserService implements UserDetailsService {
 
         logger.info("User with id: {} was successfully updated", updatedUser.getId());
 
-        return updatedUser;
+        if (oldRole.equals(newRole)) {
+            return "/api/users/" + updatedUser.getId();
+        }
+
+        return roleManagementService.handleRoleUpdate(user, oldRole, newRole);
     }
 
     @Transactional

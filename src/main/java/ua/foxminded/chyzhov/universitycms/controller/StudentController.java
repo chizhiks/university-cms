@@ -21,8 +21,8 @@ public class StudentController {
 
     private final UserService userService;
     private final GroupService groupService;
-    private StudentService studentService;
-    private SubjectService subjectService;
+    private final StudentService studentService;
+    private final SubjectService subjectService;
 
     @PostMapping
     public String createStudent(@ModelAttribute Student student,
@@ -71,9 +71,16 @@ public class StudentController {
     }
 
     @GetMapping("/new")
-    public String getCreateStudentForm(Model model) {
+    public String getCreateStudentForm(@RequestParam(value = "userId", required = false) Long userId, Model model) {
         model.addAttribute("student", new Student());
-        model.addAttribute("freeUsers", userService.getFreeUsers());
+
+        if (userId != null) {
+            model.addAttribute("selectedUserId", userId);
+            model.addAttribute("freeUsers", List.of(userService.getUserById(userId).orElse(null)));
+        } else {
+            model.addAttribute("freeUsers", userService.getFreeUsers());
+        }
+
         model.addAttribute("allGroups", groupService.getAllGroups());
         model.addAttribute("allSubjects", subjectService.getAllSubjects());
         return "student/create";

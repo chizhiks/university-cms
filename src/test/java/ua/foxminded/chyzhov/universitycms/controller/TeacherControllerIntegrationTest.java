@@ -15,7 +15,10 @@ import ua.foxminded.chyzhov.universitycms.entity.Department;
 import ua.foxminded.chyzhov.universitycms.entity.User;
 import ua.foxminded.chyzhov.universitycms.entity.Role;
 import ua.foxminded.chyzhov.universitycms.entity.Teacher;
+import ua.foxminded.chyzhov.universitycms.service.DepartmentService;
+import ua.foxminded.chyzhov.universitycms.service.SubjectService;
 import ua.foxminded.chyzhov.universitycms.service.TeacherService;
+import ua.foxminded.chyzhov.universitycms.service.UserService;
 
 import java.util.Arrays;
 import java.util.Optional;
@@ -38,6 +41,15 @@ public class TeacherControllerIntegrationTest {
 
     @MockitoBean
     private TeacherService teacherService;
+
+    @MockitoBean
+    private DepartmentService departmentService;
+
+    @MockitoBean
+    private UserService userService;
+
+    @MockitoBean
+    private SubjectService subjectService;
 
     private Teacher testTeacher1;
     private Teacher testTeacher2;
@@ -95,17 +107,21 @@ public class TeacherControllerIntegrationTest {
         savedTeacher.setPosition("position3");
         savedTeacher.setDepartment(testDepartment);
 
-        given(teacherService.saveTeacher(any(Teacher.class))).willReturn(savedTeacher);
+        given(teacherService.saveTeacher(any(Teacher.class), any(Long.class), any(Integer.class), eq(null))).willReturn(savedTeacher);
 
         mvc.perform(post("/api/teachers")
+                        .param("position", "position3")
+                        .param("userId", "3")
+                        .param("departmentId", "1")
                         .param("user.email", "newuser@test.ua")
                         .param("user.firstName", "NewFirstname")
                         .param("user.lastName", "NewLastname")
                         .param("user.password", "newpassword")
-                        .param("position", "position3")
                         .param("user.role", "TEACHER"))
-                .andExpectAll((status().is3xxRedirection()),
-                        (redirectedUrlPattern("/teachers/{\\d+}")));
+                .andExpectAll(
+                        status().is3xxRedirection(),
+                        redirectedUrlPattern("/api/teachers/{\\d+}")
+                );
     }
 
     @Test
@@ -113,12 +129,12 @@ public class TeacherControllerIntegrationTest {
 
         testTeacher1.setPosition("newposition");
 
-        given(teacherService.updateTeacher(any(Long.class), any(Teacher.class))).willReturn(testTeacher1);
+        given(teacherService.updateTeacher(any(Long.class), any(Teacher.class), any(Integer.class), eq(null))).willReturn(testTeacher1);
 
         mvc.perform(put("/api/teachers/1")
                         .param("position", "newposition"))
                 .andExpectAll((status().is3xxRedirection()),
-                        (redirectedUrl("/teachers/" + testTeacher1.getId())));
+                        (redirectedUrl("/api/teachers/" + testTeacher1.getId())));
     }
 
     @Test
@@ -154,8 +170,8 @@ public class TeacherControllerIntegrationTest {
 
         mvc.perform(delete("/api/teachers/{id}", teacherId))
                 .andExpect(status().is3xxRedirection())
-                .andExpect(view().name("redirect:/teachers"))
-                .andExpect(redirectedUrl("/teachers"));
+                .andExpect(view().name("redirect:/api/teachers"))
+                .andExpect(redirectedUrl("/api/teachers"));
 
         verify(teacherService, times(1)).deleteTeacherById(teacherId);
     }

@@ -124,7 +124,7 @@ CREATE TABLE university.class_sessions
 (
     session_id   integer                           NOT NULL GENERATED ALWAYS AS IDENTITY ( INCREMENT 1 START 1 MINVALUE 1 MAXVALUE 2147483647 CACHE 1 ),
     subject_id   integer                           NOT NULL,
-    teacher_id   bigint                            NOT NULL,
+    teacher_id   bigint,
     group_id     integer                           NOT NULL,
     room_id      integer                           NOT NULL,
     time_slot_id integer                           NOT NULL,

@@ -16,7 +16,7 @@ import ua.foxminded.chyzhov.universitycms.repository.ClassSessionRepository;
 @AllArgsConstructor
 public class ClassSessionService {
 
-    private ClassSessionRepository classSessionRepository;
+    private final ClassSessionRepository classSessionRepository;
 
     private static final Logger logger = LoggerFactory.getLogger(ClassSessionService.class);
 

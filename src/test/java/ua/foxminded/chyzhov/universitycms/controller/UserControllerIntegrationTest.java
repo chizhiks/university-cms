@@ -89,7 +89,7 @@ public class UserControllerIntegrationTest {
         testUser1.setFirstName("Updated First Name 1");
         testUser1.setLastName("Updated Last Name 1");
 
-        given(userService.updateUser(any(Long.class), any(User.class))).willReturn(testUser1);
+        given(userService.updateUser(any(Long.class), any(User.class))).willReturn("/api/users/" + testUser1.getId());
 
         mvc.perform(put("/api/users/1")
                         .param("firstName", "Updated First Name 1")

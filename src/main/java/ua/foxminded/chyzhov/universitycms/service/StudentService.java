@@ -5,10 +5,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import ua.foxminded.chyzhov.universitycms.entity.Group;
-import ua.foxminded.chyzhov.universitycms.entity.Student;
-import ua.foxminded.chyzhov.universitycms.entity.Subject;
-import ua.foxminded.chyzhov.universitycms.entity.User;
+import ua.foxminded.chyzhov.universitycms.entity.*;
 import ua.foxminded.chyzhov.universitycms.repository.GroupRepository;
 import ua.foxminded.chyzhov.universitycms.repository.StudentRepository;
 import ua.foxminded.chyzhov.universitycms.repository.SubjectRepository;
@@ -25,7 +22,8 @@ public class StudentService {
     private final UserRepository userRepository;
     private final GroupRepository groupRepository;
     private final SubjectRepository subjectRepository;
-    private StudentRepository studentRepository;
+    private final StudentRepository studentRepository;
+    private final RoleManagementService roleManagementService;
 
     private static final Logger logger = LoggerFactory.getLogger(StudentService.class);
 
@@ -35,6 +33,8 @@ public class StudentService {
         assignUser(student, userId);
 
         Student savedStudent = studentRepository.save(student);
+
+        roleManagementService.updateUserRole(userId, Role.STUDENT);
 
         assignRelationships(student, groupId, subjectIds);
 

@@ -14,7 +14,7 @@ import ua.foxminded.chyzhov.universitycms.service.DepartmentService;
 @AllArgsConstructor
 public class DepartmentController {
 
-    private DepartmentService departmentService;
+    private final DepartmentService departmentService;
 
     @PostMapping
     public String createDepartment(@ModelAttribute Department department) {

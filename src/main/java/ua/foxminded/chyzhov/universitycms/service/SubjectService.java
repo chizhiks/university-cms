@@ -25,8 +25,8 @@ public class SubjectService {
 
     private final GroupRepository groupRepository;
     private final StudentRepository studentRepository;
-    private SubjectRepository subjectRepository;
-    private TeacherRepository teacherRepository;
+    private final SubjectRepository subjectRepository;
+    private final TeacherRepository teacherRepository;
 
     private static final Logger logger = LoggerFactory.getLogger(SubjectService.class);
 

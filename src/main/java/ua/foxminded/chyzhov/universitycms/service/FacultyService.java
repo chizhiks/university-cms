@@ -16,7 +16,7 @@ import ua.foxminded.chyzhov.universitycms.repository.FacultyRepository;
 @AllArgsConstructor
 public class FacultyService {
 
-    private FacultyRepository facultyRepository;
+    private final FacultyRepository facultyRepository;
 
     private static final Logger logger = LoggerFactory.getLogger(FacultyService.class);
 

@@ -51,11 +51,11 @@ public class TimeSlot {
 	@Column(name = "end_date", nullable = false)
 	private LocalDate endDate;
 
-	@ManyToOne(fetch = FetchType.LAZY)
+	@ManyToOne(fetch = FetchType.EAGER)
 	@JoinColumn(name = "schedule_id", nullable = false)
 	private Schedule schedule;
 
-	@OneToMany(mappedBy = "timeSlot", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+	@OneToMany(mappedBy = "timeSlot", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
 	private List<ClassSession> classSessions;
 
 }

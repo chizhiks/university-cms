@@ -1,15 +1,12 @@
 package ua.foxminded.chyzhov.universitycms.controller;
 
 import lombok.AllArgsConstructor;
-import org.apache.catalina.filters.ExpiresFilter;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 import ua.foxminded.chyzhov.universitycms.entity.Group;
-import ua.foxminded.chyzhov.universitycms.entity.Student;
-import ua.foxminded.chyzhov.universitycms.entity.Subject;
 import ua.foxminded.chyzhov.universitycms.service.FacultyService;
 import ua.foxminded.chyzhov.universitycms.service.GroupService;
 import ua.foxminded.chyzhov.universitycms.service.StudentService;

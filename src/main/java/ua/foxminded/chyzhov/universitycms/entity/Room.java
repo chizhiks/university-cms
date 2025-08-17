@@ -29,7 +29,7 @@ public class Room {
 	@Column(name = "capacity", nullable = false)
 	private int capacity;
 
-	@OneToMany(mappedBy = "room", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+	@OneToMany(mappedBy = "room", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
 	private List<ClassSession> classSessions;
 
 }

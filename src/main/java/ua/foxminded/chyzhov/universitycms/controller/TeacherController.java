@@ -6,7 +6,6 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import lombok.AllArgsConstructor;
 import org.springframework.web.server.ResponseStatusException;
-import ua.foxminded.chyzhov.universitycms.entity.Student;
 import ua.foxminded.chyzhov.universitycms.entity.Teacher;
 import ua.foxminded.chyzhov.universitycms.service.DepartmentService;
 import ua.foxminded.chyzhov.universitycms.service.SubjectService;

@@ -11,6 +11,9 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import lombok.Data;
 
+import java.time.LocalDate;
+import java.time.LocalTime;
+
 @Entity
 @Table(name = "class_sessions", schema = "university")
 @Data
@@ -40,8 +43,25 @@ public class ClassSession {
     @JoinColumn(name = "room_id", nullable = false)
     private Room room;
 
-    @ManyToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "time_slot_id", nullable = false)
-    private TimeSlot timeSlot;
+    @Column(name = "start_time", nullable = false)
+    private LocalTime startTime;
+
+    @Column(name = "end_time", nullable = false)
+    private LocalTime endTime;
+
+    @Column(name = "date", nullable = false)
+    private LocalDate date;
+
+    @Column(name = "is_recurring", nullable = false)
+    private boolean isRecurring;
+
+    @Column(name = "recurrence_type")
+    private String recurrenceType;
+
+    @Column(name = "recurrence_interval")
+    private Integer recurrenceInterval;
+
+    @Column(name = "end_date")
+    private LocalDate endDate;
 
 }

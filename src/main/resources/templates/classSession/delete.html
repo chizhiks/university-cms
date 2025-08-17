@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      layout:decorate="~{layouts/layout}">
+<head>
+    <title>Delete ClassSession</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <h1>Delete ClassSession</h1>
+
+    <div class="card">
+        <div class="card-body">
+            <div class="alert alert-warning" role="alert">
+                <h4 class="alert-heading">Warning!</h4>
+                <p>Are you sure you want to delete this classSession? This action cannot be undone.</p>
+            </div>
+
+            <h5 class="card-title" th:text="${classSession.subject.subjectName + ' (' + classSession.sessionType + ')'}">Programming (LECTURE)</h5>
+
+            <table class="table">
+                <tr>
+                    <th>ClassSession ID:</th>
+                    <td th:text="${classSession.sessionId}">1</td>
+                </tr>
+                <tr>
+                    <th>ClassSession Name:</th>
+                    <td th:text="${classSession.sessionType}">LECTURE</td>
+                </tr>
+                <tr>
+                    <th>Subject:</th>
+                    <td>
+                        <a th:href="@{'/api/subjects/' + ${classSession.subject.subjectId}}" th:text="${classSession.subject.subjectName}"
+                           class="text-decoration-none text-dark">Programming</a>
+                    </td>
+                </tr>
+                <tr>
+                    <th>Teacher:</th>
+                    <td>
+                        <a th:href="@{'/api/teachers/' + ${classSession.teacher.id}}" th:text="${classSession.teacher.user.firstName + ' ' + classSession.teacher.user.lastName}"
+                           class="text-decoration-none text-dark">John Doe</a>
+                    </td>
+                </tr>
+                <tr>
+                    <th>Group:</th>
+                    <td>
+                        <a th:href="@{'/api/groups/' + ${classSession.group.groupId}}" th:text="${classSession.group.groupName}"
+                           class="text-decoration-none text-dark">AA-111</a>
+                    </td>
+                </tr>
+                <tr>
+                    <th>Room:</th>
+                    <td>
+                        <a th:href="@{'/api/rooms/' + ${classSession.room.roomId}}" th:text="${classSession.room.roomNumber}"
+                           class="text-decoration-none text-dark">111</a>
+                    </td>
+                </tr>
+                <tr>
+                    <th>StartTime:</th>
+                    <td th:text="${classSession.startTime}">09:00</td>
+                </tr>
+                <tr>
+                    <th>EndTime:</th>
+                    <td th:text="${classSession.endTime}">10:00</td>
+                </tr>
+                <tr>
+                    <th>Date:</th>
+                    <td th:text="${classSession.date}">2025-05-25</td>
+                </tr>
+                <tr>
+                    <th>EndDate:</th>
+                    <td th:text="${classSession.endDate}">2026-06-26</td>
+                </tr>
+                <tr>
+                    <th>Recurring:</th>
+                    <td th:text="${classSession.isRecurring()}">true</td>
+                </tr>
+                <tr>
+                    <th>Recurrence Type:</th>
+                    <td th:text="${classSession.recurrenceType}">WEEKLY</td>
+                </tr>
+                <tr>
+                    <th>Recurrence Interval:</th>
+                    <td th:text="${classSession.recurrenceInterval}">1</td>
+                </tr>
+            </table>
+
+            <div class="mt-3">
+                <form th:action="@{'/api/classsessions/' + ${classSession.sessionId}}"
+                      method="post"
+                      style="display: inline;">
+
+                    <!-- Hidden field для DELETE методу -->
+                    <input type="hidden" name="_method" value="DELETE">
+
+                    <button type="submit" class="btn btn-danger">Yes, Delete ClassSession</button>
+                </form>
+                <a th:href="@{'/api/classsessions/' + ${classSession.sessionId}}" class="btn btn-secondary">Cancel</a>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

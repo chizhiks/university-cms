@@ -26,8 +26,6 @@ public class UserService implements UserDetailsService {
 
     private final TeacherRepository teacherRepository;
     private final StudentRepository studentRepository;
-    private final StudentService studentService;
-    private final TeacherService teacherService;
     private final PasswordEncoder passwordEncoder;
     private final UserRepository userRepository;
     private final RoleManagementService roleManagementService;

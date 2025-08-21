@@ -9,8 +9,8 @@ import org.springframework.stereotype.Service;
 
 import lombok.AllArgsConstructor;
 import org.springframework.transaction.annotation.Transactional;
-import ua.foxminded.chyzhov.universitycms.entity.ClassSession;
-import ua.foxminded.chyzhov.universitycms.repository.ClassSessionRepository;
+import ua.foxminded.chyzhov.universitycms.entity.*;
+import ua.foxminded.chyzhov.universitycms.repository.*;
 
 @Service
 @AllArgsConstructor
@@ -19,9 +19,21 @@ public class ClassSessionService {
     private final ClassSessionRepository classSessionRepository;
 
     private static final Logger logger = LoggerFactory.getLogger(ClassSessionService.class);
+    private final RoomRepository roomRepository;
+    private final GroupRepository groupRepository;
+    private final TeacherRepository teacherRepository;
+    private final SubjectRepository subjectRepository;
 
-    @Transactional(readOnly = true)
-    public ClassSession saveClassSession(ClassSession classSession) {
+    @Transactional
+    public ClassSession saveClassSession(ClassSession classSession, int subjectId, Long teacherId, int groupId, int roomId) {
+
+        if (!classSession.isRecurring()) {
+            classSession.setRecurrenceType(null);
+            classSession.setRecurrenceInterval(0);
+            classSession.setEndDate(null);
+        }
+
+        assignRelationships(classSession, subjectId, teacherId, groupId, roomId);
 
         ClassSession savedSession = classSessionRepository.save(classSession);
 
@@ -88,37 +100,8 @@ public class ClassSessionService {
         return classSessions;
     }
 
-    public List<ClassSession> getClassSessionsByTimeSlotId(int timeSlotId) {
-
-        List<ClassSession> classSessions = classSessionRepository.findByTimeSlotId(timeSlotId);
-
-        logger.info("{} class sessions were successfully found by timeSlotId: {}", classSessions, timeSlotId);
-
-        return classSessions;
-    }
-
-    public List<ClassSession> getClassSessionsByTeacherAndDayOfWeek(Long teacherId, String dayOfWeek) {
-
-        List<ClassSession> classSessions = classSessionRepository.findByTeacherAndDayOfWeek(teacherId, dayOfWeek);
-
-        logger.info("{} class sessions were successfully found by teacherId: {} and dayOfWeek: {}", classSessions,
-                teacherId, dayOfWeek);
-
-        return classSessions;
-    }
-
-    public List<ClassSession> getClassSessionsByGroupAndDayOfWeek(int groupId, String dayOfWeek) {
-
-        List<ClassSession> classSessions = classSessionRepository.findByGroupAndDayOfWeek(groupId, dayOfWeek);
-
-        logger.info("{} class sessions were successfully found by groupId: {} and dayOfWeek: {}", classSessions,
-                groupId, dayOfWeek);
-
-        return classSessions;
-    }
-
-    @Transactional(readOnly = true)
-    public ClassSession updateClassSession(int classSessionId, ClassSession classSessionDetails) {
+    @Transactional
+    public ClassSession updateClassSession(int classSessionId, ClassSession classSessionDetails, int subjectId, Long teacherId, int groupId, int roomId) {
 
         Optional<ClassSession> optionalSession = classSessionRepository.findById(classSessionId);
 
@@ -132,11 +115,23 @@ public class ClassSessionService {
         logger.info("Class session with id: {} was successfully found to update", classSession.getSessionId());
 
         classSession.setSessionType(classSessionDetails.getSessionType());
-        classSession.setGroup(classSessionDetails.getGroup());
-        classSession.setTeacher(classSessionDetails.getTeacher());
-        classSession.setRoom(classSessionDetails.getRoom());
-        classSession.setSubject(classSessionDetails.getSubject());
-        classSession.setTimeSlot(classSessionDetails.getTimeSlot());
+        classSession.setStartTime(classSessionDetails.getStartTime());
+        classSession.setEndTime(classSessionDetails.getEndTime());
+        classSession.setDate(classSessionDetails.getDate());
+        classSession.setRecurring(classSessionDetails.isRecurring());
+
+        if (!classSessionDetails.isRecurring()) {
+            classSession.setRecurrenceType(null);
+            classSession.setRecurrenceInterval(0);
+            classSession.setEndDate(null);
+            logger.info("Cleared recurrence fields for non-recurring session with id: {}", classSessionId);
+        } else {
+            classSession.setRecurrenceType(classSessionDetails.getRecurrenceType());
+            classSession.setRecurrenceInterval(classSessionDetails.getRecurrenceInterval());
+            classSession.setEndDate(classSessionDetails.getEndDate());
+        }
+
+        assignRelationships(classSession, subjectId, teacherId, groupId, roomId);
 
         ClassSession updatedSession = classSessionRepository.save(classSession);
 
@@ -145,17 +140,115 @@ public class ClassSessionService {
         return updatedSession;
     }
 
-    @Transactional(readOnly = true)
+    @Transactional
     public void deleteClassSessionById(int classSessionId) {
+        Optional<ClassSession> classSessionOptional = classSessionRepository.findById(classSessionId);
 
-        if (!classSessionRepository.existsById(classSessionId)) {
+        if (classSessionOptional.isEmpty()) {
             logger.error("ClassSession with id: {} not found", classSessionId);
             throw new RuntimeException("ClassSession with id: " + classSessionId + " not found");
         }
 
+        ClassSession classSession = classSessionOptional.get();
+
+        clearRelationships(classSession);
+
         classSessionRepository.deleteById(classSessionId);
+        classSessionRepository.flush();
 
         logger.info("Class session with id: {} was successfully deleted", classSessionId);
+    }
+
+    private void clearRelationships(ClassSession classSession) {
+
+        if (classSession.getSubject() != null) {
+            classSession.getSubject().getClassSessions().remove(classSession);
+        }
+        if (classSession.getTeacher() != null) {
+            classSession.getTeacher().getClassSessions().remove(classSession);
+        }
+        if (classSession.getGroup() != null) {
+            classSession.getGroup().getClassSessions().remove(classSession);
+        }
+        if (classSession.getRoom() != null) {
+            classSession.getRoom().getClassSessions().remove(classSession);
+        }
+    }
+
+    private void assignRelationships(ClassSession classSession, int subjectId, Long teacherId, int groupId, int roomId) {
+
+        assignSubject(classSession, subjectId);
+        assignTeacher(classSession, teacherId);
+        assignGroup(classSession, groupId);
+        assignRoom(classSession, roomId);
+    }
+
+    private void assignSubject(ClassSession classSession, int subjectId) {
+
+        Optional<Subject> subjectOptional = subjectRepository.findById(subjectId);
+
+        if (subjectOptional.isPresent()) {
+
+            Subject subject = subjectOptional.get();
+
+            classSession.setSubject(subject);
+
+            if (!subject.getClassSessions().contains(classSession)) {
+                subject.getClassSessions().add(classSession);
+            }
+            logger.info("Assigned subject with id: {} to classSession with id: {}", subject.getSubjectId(), classSession.getSessionId());
+        }
+    }
+
+    private void assignTeacher(ClassSession classSession, Long teacherId) {
+
+        Optional<Teacher> teacherOptional = teacherRepository.findById(teacherId);
+
+        if (teacherOptional.isPresent()) {
+
+            Teacher teacher = teacherOptional.get();
+
+            classSession.setTeacher(teacher);
+
+            if (!teacher.getClassSessions().contains(classSession)) {
+                teacher.getClassSessions().add(classSession);
+            }
+            logger.info("Assigned teacher with id: {} to classSession with id: {}", teacher.getId(), classSession.getSessionId());
+        }
+    }
+
+    private void assignGroup(ClassSession classSession, int groupId) {
+
+        Optional<Group> groupOptional = groupRepository.findById(groupId);
+
+        if (groupOptional.isPresent()) {
+
+            Group group = groupOptional.get();
+
+            classSession.setGroup(group);
+
+            if (!group.getClassSessions().contains(classSession)) {
+                group.getClassSessions().add(classSession);
+            }
+            logger.info("Assigned group with id: {} to classSession with id: {}", group.getGroupId(), classSession.getSessionId());
+        }
+    }
+
+    private void assignRoom(ClassSession classSession, int roomId) {
+
+        Optional<Room> roomOptional = roomRepository.findById(roomId);
+
+        if (roomOptional.isPresent()) {
+
+            Room room = roomOptional.get();
+
+            classSession.setRoom(room);
+
+            if (!room.getClassSessions().contains(classSession)) {
+                room.getClassSessions().add(classSession);
+            }
+            logger.info("Assigned room with id: {} to classSession with id: {}", room.getRoomId(), classSession.getSessionId());
+        }
     }
 
 }

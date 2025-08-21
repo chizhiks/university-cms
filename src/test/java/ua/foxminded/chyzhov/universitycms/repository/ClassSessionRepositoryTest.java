@@ -76,46 +76,6 @@ class ClassSessionRepositoryTest {
 	}
 
 	@Test
-	void findByTeacherAndDayOfWeek_shouldReturnClassSessions_whenTeacherAndDayExist() {
-
-		List<ClassSession> result = classSessionRepository.findByTeacherAndDayOfWeek(1L, "MONDAY");
-
-		assertFalse(result.isEmpty());
-		assertEquals(1, result.size());
-
-		assertEquals("MONDAY", result.get(0).getTimeSlot().getDayOfWeek());
-		assertEquals(1L, result.get(0).getTeacher().getId());
-	}
-
-	@Test
-	void findByTeacherAndDayOfWeek_shouldReturnEmptyList_whenTeacherExistsButDayDoesNot() {
-
-		List<ClassSession> result = classSessionRepository.findByTeacherAndDayOfWeek(1L, "SATURDAY");
-
-		assertTrue(result.isEmpty());
-	}
-
-	@Test
-	void findByGroupAndDayOfWeek_shouldReturnClassSessions_whenGroupAndDayExist() {
-
-		List<ClassSession> result = classSessionRepository.findByGroupAndDayOfWeek(1, "MONDAY");
-
-		assertFalse(result.isEmpty());
-		assertEquals(1, result.size());
-
-		assertEquals("MONDAY", result.get(0).getTimeSlot().getDayOfWeek());
-		assertEquals(1, result.get(0).getGroup().getGroupId());
-	}
-
-	@Test
-	void findByGroupAndDayOfWeek_shouldReturnEmptyList_whenGroupExistsButDayDoesNot() {
-
-		List<ClassSession> result = classSessionRepository.findByGroupAndDayOfWeek(1, "SATURDAY");
-
-		assertTrue(result.isEmpty());
-	}
-
-	@Test
 	void findByRoomId_shouldReturnClassSessions_whenRoomExists() {
 
 		List<ClassSession> result = classSessionRepository.findByRoomId(1);
@@ -124,16 +84,5 @@ class ClassSessionRepositoryTest {
 		assertEquals(1, result.size());
 
 		assertEquals(1, result.get(0).getRoom().getRoomId());
-	}
-
-	@Test
-	void findByTimeSlotId_shouldReturnClassSessions_whenTimeSlotExists() {
-
-		List<ClassSession> result = classSessionRepository.findByTimeSlotId(1);
-
-		assertFalse(result.isEmpty());
-		assertEquals(1, result.size());
-
-		assertEquals(1, result.get(0).getTimeSlot().getTimeSlotId());
 	}
 }

@@ -23,14 +23,4 @@ public interface ClassSessionRepository extends JpaRepository<ClassSession, Inte
 
 	@Query("SELECT cs FROM ClassSession cs WHERE cs.room.roomId = :roomId")
 	List<ClassSession> findByRoomId(@Param("roomId") int roomId);
-
-	@Query("SELECT cs FROM ClassSession cs WHERE cs.timeSlot.timeSlotId = :timeSlotId")
-	List<ClassSession> findByTimeSlotId(@Param("timeSlotId") int timeSlotId);
-
-	@Query("SELECT cs FROM ClassSession cs WHERE cs.teacher.id = :teacherId AND cs.timeSlot.dayOfWeek = :dayOfWeek")
-	List<ClassSession> findByTeacherAndDayOfWeek(@Param("teacherId") Long teacherId,
-			@Param("dayOfWeek") String dayOfWeek);
-
-	@Query("SELECT cs FROM ClassSession cs WHERE cs.group.groupId = :groupId AND cs.timeSlot.dayOfWeek = :dayOfWeek")
-	List<ClassSession> findByGroupAndDayOfWeek(@Param("groupId") int groupId, @Param("dayOfWeek") String dayOfWeek);
 }

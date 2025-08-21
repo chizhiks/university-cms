@@ -26,10 +26,10 @@ public class Faculty {
 	@Column(name = "faculty_name", nullable = false)
 	private String facultyName;
 
-	@OneToMany(mappedBy = "faculty", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+	@OneToMany(mappedBy = "faculty", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
 	private List<Department> departments;
 
-	@OneToMany(mappedBy = "faculty", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+	@OneToMany(mappedBy = "faculty", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
 	private List<Group> groups;
 
 }

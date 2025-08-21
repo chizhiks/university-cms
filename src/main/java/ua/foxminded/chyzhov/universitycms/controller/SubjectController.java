@@ -6,9 +6,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
-import ua.foxminded.chyzhov.universitycms.entity.Faculty;
 import ua.foxminded.chyzhov.universitycms.entity.Subject;
-import ua.foxminded.chyzhov.universitycms.entity.User;
 import ua.foxminded.chyzhov.universitycms.service.*;
 
 import java.util.List;

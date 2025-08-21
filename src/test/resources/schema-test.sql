@@ -1,7 +1,7 @@
 DROP SCHEMA IF EXISTS university CASCADE;
 CREATE SCHEMA university;
 
--- Створення таблиць
+-- TABLES CREATING
 CREATE TABLE university.users
 (
     id         bigint                            NOT NULL,
@@ -85,33 +85,6 @@ CREATE TABLE university.rooms
     CONSTRAINT room_pkey PRIMARY KEY (room_id)
 );
 
-CREATE TABLE university.schedules
-(
-    schedule_id   integer NOT NULL GENERATED ALWAYS AS IDENTITY ( INCREMENT 1 START 1 MINVALUE 1 MAXVALUE 2147483647 CACHE 1 ),
-    semester      integer NOT NULL,
-    academic_year integer NOT NULL,
-    CONSTRAINT schedule_pkey PRIMARY KEY (schedule_id)
-);
-
-CREATE TABLE university.time_slots
-(
-    time_slot_id        integer                           NOT NULL GENERATED ALWAYS AS IDENTITY ( INCREMENT 1 START 1 MINVALUE 1 MAXVALUE 2147483647 CACHE 1 ),
-    day_of_week         text COLLATE pg_catalog."default" NOT NULL,
-    start_time          time without time zone NOT NULL,
-    end_time            time without time zone NOT NULL,
-    schedule_id         integer                           NOT NULL,
-    date                date                              NOT NULL,
-    is_recurring        boolean                           NOT NULL,
-    recurrence_type     text COLLATE pg_catalog."default" NOT NULL,
-    recurrence_interval integer                           NOT NULL,
-    end_date            date                              NOT NULL,
-    CONSTRAINT time_slot_pkey PRIMARY KEY (time_slot_id),
-    CONSTRAINT time_slot_schedule_id_fkey FOREIGN KEY (schedule_id)
-        REFERENCES university.schedules (schedule_id) MATCH SIMPLE
-        ON UPDATE NO ACTION
-        ON DELETE NO ACTION
-);
-
 CREATE TABLE university.subjects
 (
     subject_id   integer                           NOT NULL GENERATED ALWAYS AS IDENTITY ( INCREMENT 1 START 1 MINVALUE 1 MAXVALUE 2147483647 CACHE 1 ),
@@ -123,12 +96,18 @@ CREATE TABLE university.subjects
 CREATE TABLE university.class_sessions
 (
     session_id   integer                           NOT NULL GENERATED ALWAYS AS IDENTITY ( INCREMENT 1 START 1 MINVALUE 1 MAXVALUE 2147483647 CACHE 1 ),
+    session_type text COLLATE pg_catalog."default" NOT NULL,
     subject_id   integer                           NOT NULL,
-    teacher_id   bigint                            NOT NULL,
+    teacher_id   bigint,
     group_id     integer                           NOT NULL,
     room_id      integer                           NOT NULL,
-    time_slot_id integer                           NOT NULL,
-    session_type text COLLATE pg_catalog."default" NOT NULL,
+    start_time          time without time zone NOT NULL,
+    end_time            time without time zone NOT NULL,
+    date                date                              NOT NULL,
+    is_recurring        boolean                           NOT NULL,
+    recurrence_type     text COLLATE pg_catalog."default" NOT NULL,
+    recurrence_interval integer                           NOT NULL,
+    end_date            date                              NOT NULL,
     CONSTRAINT class_session_pkey PRIMARY KEY (session_id),
     CONSTRAINT class_session_group_id_fkey FOREIGN KEY (group_id)
         REFERENCES university.groups (group_id) MATCH SIMPLE
@@ -145,11 +124,7 @@ CREATE TABLE university.class_sessions
     CONSTRAINT class_session_teacher_id_fkey FOREIGN KEY (teacher_id)
         REFERENCES university.teachers (id) MATCH SIMPLE
         ON UPDATE CASCADE
-        ON DELETE CASCADE,
-    CONSTRAINT class_session_time_slot_id_fkey FOREIGN KEY (time_slot_id)
-        REFERENCES university.time_slots (time_slot_id) MATCH SIMPLE
-        ON UPDATE NO ACTION
-        ON DELETE NO ACTION
+        ON DELETE CASCADE
 );
 
 CREATE TABLE university.groups_subjects
@@ -194,7 +169,7 @@ CREATE TABLE university.teachers_subjects
         ON DELETE CASCADE
 );
 
--- Встановлюємо власника таблиць
+-- THE TABLE OWNER SETTING
 ALTER TABLE IF EXISTS university.users OWNER to postgres;
 ALTER TABLE IF EXISTS university.faculties OWNER to postgres;
 ALTER TABLE IF EXISTS university.groups OWNER to postgres;
@@ -202,8 +177,6 @@ ALTER TABLE IF EXISTS university.departments OWNER to postgres;
 ALTER TABLE IF EXISTS university.students OWNER to postgres;
 ALTER TABLE IF EXISTS university.teachers OWNER to postgres;
 ALTER TABLE IF EXISTS university.rooms OWNER to postgres;
-ALTER TABLE IF EXISTS university.schedules OWNER to postgres;
-ALTER TABLE IF EXISTS university.time_slots OWNER to postgres;
 ALTER TABLE IF EXISTS university.subjects OWNER to postgres;
 ALTER TABLE IF EXISTS university.class_sessions OWNER to postgres;
 ALTER TABLE IF EXISTS university.groups_subjects OWNER to postgres;

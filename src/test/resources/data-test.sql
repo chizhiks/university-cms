@@ -57,20 +57,6 @@ VALUES (101, 30),
        (202, 35),
        (301, 50);
 
--- SCHEDULES
-INSERT INTO university.schedules (semester, academic_year)
-VALUES (1, 2025),
-       (2, 2025);
-
--- TIME SLOTS
-INSERT INTO university.time_slots (day_of_week, start_time, end_time, date, is_recurring, recurrence_type,
-                                   recurrence_interval, end_date, schedule_id)
-VALUES ('MONDAY', '09:00:00', '10:30:00', '2025-06-25', true, 'WEEKLY', 1, '2025-12-25', 1),
-       ('TUESDAY', '10:45:00', '12:15:00', '2025-06-26', true, 'WEEKLY', 1, '2025-12-26', 1),
-       ('WEDNESDAY', '14:00:00', '15:30:00', '2025-06-27', true, 'WEEKLY', 1, '2025-12-27', 1),
-       ('THURSDAY', '09:00:00', '10:30:00', '2025-06-28', true, 'WEEKLY', 1, '2025-12-28', 1),
-       ('FRIDAY', '15:45:00', '17:15:00', '2025-06-29', true, 'WEEKLY', 1, '2025-12-29', 1);
-
 -- MANY-TO-MANY RELATIONSHIPS
 
 -- GROUPS-SUBJECTS
@@ -104,9 +90,9 @@ VALUES (4, 1),
        (5, 4);
 
 -- CLASS SESSIONS
-INSERT INTO university.class_sessions (session_type, subject_id, teacher_id, group_id, room_id, time_slot_id)
-VALUES ('LECTURE', 1, 1, 1, 1, 1), -- Mathematics, Teacher 1, Group 1, Room 1, Monday
-       ('SEMINAR', 2, 2, 1, 2, 2), -- Physics, Teacher 2, Group 1, Room 2, Tuesday
-       ('LAB', 3, 1, 1, 3, 3),     -- Programming, Teacher 1, Group 1, Room 3, Wednesday
-       ('LECTURE', 3, 1, 2, 4, 4), -- Programming, Teacher 1, Group 2, Room 4, Thursday
-       ('LECTURE', 4, 2, 3, 5, 5); -- Database Systems, Teacher 2, Group 3, Room 5, Friday
+INSERT INTO university.class_sessions (session_type, subject_id, teacher_id, group_id, room_id, start_time, end_time, date, is_recurring, recurrence_type, recurrence_interval, end_date)
+VALUES ('LECTURE', 1, 1, 1, 1, '09:00:00', '10:30:00', '2025-06-25', true, 'WEEKLY', 1, '2025-12-25'), -- Mathematics, Teacher 1, Group 1, Room 1, Monday
+       ('SEMINAR', 2, 2, 1, 2, '10:45:00', '12:15:00', '2025-06-26', true, 'WEEKLY', 1, '2025-12-26'), -- Physics, Teacher 2, Group 1, Room 2, Tuesday
+       ('LAB', 3, 1, 1, 3, '14:00:00', '15:30:00', '2025-06-27', true, 'WEEKLY', 1, '2025-12-27'),     -- Programming, Teacher 1, Group 1, Room 3, Wednesday
+       ('LECTURE', 3, 1, 2, 4, '09:00:00', '10:30:00', '2025-06-28', true, 'WEEKLY', 1, '2025-12-28'), -- Programming, Teacher 1, Group 2, Room 4, Thursday
+       ('LECTURE', 4, 2, 3, 5, '15:45:00', '17:15:00', '2025-06-29', true, 'WEEKLY', 1, '2025-12-29'); -- Database Systems, Teacher 2, Group 3, Room 5, Friday

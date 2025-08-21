@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      layout:decorate="~{layouts/layout}">
+<head>
+    <title>Add ClassSession</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <h1>Add New ClassSession</h1>
+
+    <div class="card">
+        <div class="card-body">
+            <form th:action="@{/api/classsessions}"
+                  th:object="${classSession}"
+                  method="post">
+
+                <!-- SessionType Selection -->
+                <div class="mb-3">
+                    <label for="sessionType" class="form-label">Session Type:</label>
+                    <select class="form-select"
+                            id="sessionType"
+                            th:field="*{sessionType}"
+                            required>
+                        <option value="">Select a Session Type</option>
+                        <option value="LECTURE">LECTURE</option>
+                        <option value="SEMINAR">SEMINAR</option>
+                        <option value="LAB">LAB</option>
+                        <option value="EXAM">EXAM</option>
+                    </select>
+                    <small class="form-text text-muted">Select one sessionType for this classSession</small>
+                </div>
+
+                <!-- Subject Selection -->
+                <div class="mb-3">
+                    <label for="subject" class="form-label">Assign Subject:</label>
+                    <select class="form-select"
+                            id="subject"
+                            name="subjectId"
+                            required>
+                        <option value="">Select a Subject</option>
+                        <option th:each="subject : ${allSubjects}"
+                                th:value="${subject.subjectId}"
+                                th:text="${subject.subjectName}"
+                                th:selected="${classSession.subject != null and classSession.subject.subjectId == subject.subjectId}">
+                        </option>
+                    </select>
+                    <small class="form-text text-muted">Select one subject for this classSession</small>
+                </div>
+
+                <!-- Teacher Selection -->
+                <div class="mb-3">
+                    <label for="teacher" class="form-label">Assign Teacher:</label>
+                    <select class="form-select"
+                            id="teacher"
+                            name="teacherId"
+                            required>
+                        <option value="">Select a Teacher</option>
+                        <option th:each="teacher : ${allTeachers}"
+                                th:value="${teacher.id}"
+                                th:text="${teacher.user.firstName} + ' ' + ${teacher.user.lastName}"
+                                th:selected="${classSession.teacher != null and classSession.teacher.id == teacher.id}">
+                        </option>
+                    </select>
+                    <small class="form-text text-muted">Select one teacher for this classSession</small>
+                </div>
+
+                <!-- Group Selection -->
+                <div class="mb-3">
+                    <label for="group" class="form-label">Assign Group:</label>
+                    <select class="form-select"
+                            id="group"
+                            name="groupId"
+                            required>
+                        <option value="">Select a Group</option>
+                        <option th:each="group : ${allGroups}"
+                                th:value="${group.groupId}"
+                                th:text="${group.groupName}"
+                                th:selected="${classSession.group != null and classSession.group.groupId == group.groupId}">
+                        </option>
+                    </select>
+                    <small class="form-text text-muted">Select one group for this classSession</small>
+                </div>
+
+                <!-- Room Selection -->
+                <div class="mb-3">
+                    <label for="room" class="form-label">Assign Room:</label>
+                    <select class="form-select"
+                            id="room"
+                            name="roomId"
+                            required>
+                        <option value="">Select a Room</option>
+                        <option th:each="room : ${allRooms}"
+                                th:value="${room.roomId}"
+                                th:text="${room.roomNumber}"
+                                th:selected="${classSession.room != null and classSession.room.roomId == room.roomId}">
+                        </option>
+                    </select>
+                    <small class="form-text text-muted">Select one room for this classSession</small>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label for="startTime" class="form-label">StartTime:</label>
+                            <input type="time"
+                                   class="form-control"
+                                   id="startTime"
+                                   th:field="*{startTime}"
+                                   required>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label for="endTime" class="form-label">EndTime:</label>
+                            <input type="time"
+                                   class="form-control"
+                                   id="endTime"
+                                   th:field="*{endTime}"
+                                   required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="date" class="form-label">Date:</label>
+                    <input type="date"
+                           class="form-control"
+                           id="date"
+                           th:field="*{date}"
+                           required>
+                </div>
+
+                <div class="form-check form-switch mb-3">
+                    <input class="form-check-input"
+                           type="checkbox"
+                           id="isRecurring"
+                           th:field="*{recurring}"
+                           onchange="toggleRecurrenceFields()">
+                    <label class="form-check-label" for="isRecurring">
+                        Is Recurring?
+                    </label>
+                </div>
+
+                <!-- Recurrence Fields (is shown while isRecurring = true) -->
+                <div id="recurrenceFields" style="display: none;">
+
+                    <div class="mb-3">
+                        <label for="endDate" class="form-label">EndDate:</label>
+                        <input type="date"
+                               class="form-control"
+                               id="endDate"
+                               th:field="*{endDate}">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="recurrenceType" class="form-label">RecurrenceType:</label>
+                        <select class="form-select"
+                                id="recurrenceType"
+                                th:field="*{recurrenceType}">
+                            <option value="">Select a Recurrence Type</option>
+                            <option value="DAILY">DAILY</option>
+                            <option value="WEEKLY">WEEKLY</option>
+                            <option value="MONTHLY">MONTHLY</option>
+                            <option value="YEARLY">YEARLY</option>
+                        </select>
+                        <small class="form-text text-muted">Select one recurrenceType for this classSession</small>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="recurrenceInterval" class="form-label">Recurrence Interval:</label>
+                        <input type="number"
+                               class="form-control"
+                               id="recurrenceInterval"
+                               th:field="*{recurrenceInterval}"
+                               min="1"
+                               placeholder="e.g., 1 for every week, 2 for every 2 weeks">
+                        <small class="form-text text-muted">How often the event repeats (1 = every period, 2 = every 2 periods, etc.)</small>
+                    </div>
+                </div>
+
+                <div class="mt-3">
+                    <button type="submit" class="btn btn-success">Add ClassSession</button>
+                    <a th:href="@{/api/schedule}" class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+
+        function toggleRecurrenceFields() {
+
+            const isRecurringCheckBox = document.getElementById('isRecurring');
+            const recurrenceFields = document.getElementById('recurrenceFields');
+
+            if(isRecurringCheckBox.checked) {
+                recurrenceFields.style.display = 'block';
+
+                document.getElementById('endDate').required = true;
+                document.getElementById('recurrenceType').required = true;
+                document.getElementById('recurrenceInterval').required = true;
+            } else {
+                recurrenceFields.style.display = 'none';
+
+                document.getElementById('endDate').value = '';
+                document.getElementById('recurrenceType').value = '';
+                document.getElementById('recurrenceInterval').value = '';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            toggleRecurrenceFields();
+        });
+
+    </script>
+</div>
+</body>
+</html>

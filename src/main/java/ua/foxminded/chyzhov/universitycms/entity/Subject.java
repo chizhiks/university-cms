@@ -31,7 +31,7 @@ public class Subject {
     @ManyToMany(mappedBy = "subjects", fetch = FetchType.EAGER)
     private List<Student> students;
 
-    @OneToMany(mappedBy = "subject", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "subject", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
     private List<ClassSession> classSessions;
 
     @PreRemove

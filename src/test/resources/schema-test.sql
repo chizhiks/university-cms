@@ -25,7 +25,7 @@ CREATE TABLE university.groups
 (
     group_id   integer                           NOT NULL GENERATED ALWAYS AS IDENTITY ( INCREMENT 1 START 1 MINVALUE 1 MAXVALUE 2147483647 CACHE 1 ),
     group_name text COLLATE pg_catalog."default" NOT NULL,
-    faculty_id integer                           NOT NULL,
+    faculty_id integer,
     CONSTRAINT group_pkey PRIMARY KEY (group_id),
     CONSTRAINT faculty_id FOREIGN KEY (faculty_id)
         REFERENCES university.faculties (faculty_id) MATCH SIMPLE
@@ -37,7 +37,7 @@ CREATE TABLE university.departments
 (
     department_id   integer                           NOT NULL GENERATED ALWAYS AS IDENTITY ( INCREMENT 1 START 1 MINVALUE 1 MAXVALUE 2147483647 CACHE 1 ),
     department_name text COLLATE pg_catalog."default" NOT NULL,
-    faculty_id      integer                           NOT NULL,
+    faculty_id      integer,
     CONSTRAINT department_pkey PRIMARY KEY (department_id),
     CONSTRAINT department_faculty_id_fkey FOREIGN KEY (faculty_id)
         REFERENCES university.faculties (faculty_id) MATCH SIMPLE
@@ -95,12 +95,12 @@ CREATE TABLE university.subjects
 
 CREATE TABLE university.class_sessions
 (
-    session_id   integer                           NOT NULL GENERATED ALWAYS AS IDENTITY ( INCREMENT 1 START 1 MINVALUE 1 MAXVALUE 2147483647 CACHE 1 ),
-    session_type text COLLATE pg_catalog."default" NOT NULL,
-    subject_id   integer                           NOT NULL,
-    teacher_id   bigint,
-    group_id     integer                           NOT NULL,
-    room_id      integer                           NOT NULL,
+    session_id          integer                           NOT NULL GENERATED ALWAYS AS IDENTITY ( INCREMENT 1 START 1 MINVALUE 1 MAXVALUE 2147483647 CACHE 1 ),
+    session_type        text COLLATE pg_catalog."default" NOT NULL,
+    subject_id          integer,
+    teacher_id          bigint,
+    group_id            integer,
+    room_id             integer,
     start_time          time without time zone NOT NULL,
     end_time            time without time zone NOT NULL,
     date                date                              NOT NULL,

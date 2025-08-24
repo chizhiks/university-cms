@@ -8,4 +8,5 @@ import ua.foxminded.chyzhov.universitycms.entity.Room;
 @Repository
 public interface RoomRepository extends JpaRepository<Room, Integer> {
 
+    boolean existsByRoomNumber(int roomNumber);
 }

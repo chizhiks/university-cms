@@ -14,6 +14,8 @@ import ua.foxminded.chyzhov.universitycms.config.SecurityConfiguration;
 import ua.foxminded.chyzhov.universitycms.entity.Department;
 import ua.foxminded.chyzhov.universitycms.entity.Faculty;
 import ua.foxminded.chyzhov.universitycms.service.DepartmentService;
+import ua.foxminded.chyzhov.universitycms.service.FacultyService;
+import ua.foxminded.chyzhov.universitycms.service.TeacherService;
 
 import java.util.Arrays;
 import java.util.Optional;
@@ -36,6 +38,12 @@ public class DepartmentControllerIntegrationTest {
 
     @MockitoBean
     private DepartmentService departmentService;
+
+    @MockitoBean
+    private FacultyService facultyService;
+
+    @MockitoBean
+    private TeacherService teacherService;
 
     private Department testDepartment1;
     private Department testDepartment2;
@@ -64,13 +72,14 @@ public class DepartmentControllerIntegrationTest {
         savedDepartment.setDepartmentName("New Department");
         savedDepartment.setFaculty(testFaculty);
 
-        given(departmentService.saveDepartment(any(Department.class))).willReturn(savedDepartment);
+        given(departmentService.saveDepartment(any(Department.class), any(Integer.class), eq(null))).willReturn(savedDepartment);
 
         mvc.perform(post("/api/departments")
+                        .param("departmentId", "1")
                         .param("departmentName", "New Department")
-                        .param("faculty.facultyId", "1"))
+                        .param("facultyId", "1"))
                 .andExpectAll((status().is3xxRedirection()),
-                        (redirectedUrlPattern("/departments/{\\d+}")));
+                        (redirectedUrlPattern("/api/departments/{\\d+}")));
     }
 
     @Test
@@ -78,13 +87,14 @@ public class DepartmentControllerIntegrationTest {
 
         testDepartment1.setDepartmentName("Updated Department");
 
-        given(departmentService.updateDepartment(any(Integer.class), any(Department.class))).willReturn(testDepartment1);
+        given(departmentService.updateDepartment(any(Integer.class), any(Department.class), any(Integer.class), eq(null))).willReturn(testDepartment1);
 
         mvc.perform(put("/api/departments/1")
+                        .param("departmentId", "1")
                         .param("departmentName", "Updated Department")
-                        .param("faculty.facultyId", "1"))
+                        .param("facultyId", "1"))
                 .andExpectAll((status().is3xxRedirection()),
-                        (redirectedUrl("/departments/" + (testDepartment1.getDepartmentId() + 1))));
+                        (redirectedUrl("/api/departments/" + (testDepartment1.getDepartmentId() + 1))));
     }
 
     @Test
@@ -120,8 +130,8 @@ public class DepartmentControllerIntegrationTest {
 
         mvc.perform(delete("/api/departments/{id}", departmentId))
                 .andExpect(status().is3xxRedirection())
-                .andExpect(view().name("redirect:/departments"))
-                .andExpect(redirectedUrl("/departments"));
+                .andExpect(view().name("redirect:/api/departments"))
+                .andExpect(redirectedUrl("/api/departments"));
 
         verify(departmentService, times(1)).deleteDepartmentById(departmentId);
     }

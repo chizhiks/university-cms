@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      layout:decorate="~{layouts/layout}">
+<head>
+    <title>Add Department</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <h1>Add New Department</h1>
+
+    <div class="card">
+        <div class="card-body">
+            <form th:action="@{/api/departments}"
+                  th:object="${department}"
+                  method="post">
+
+                <div class="mb-3">
+                    <label for="departmentName" class="form-label">Department Name:</label>
+                    <input type="text"
+                           class="form-control"
+                           id="departmentName"
+                           th:field="*{departmentName}"
+                           required>
+                </div>
+
+                <!-- Faculty Selection -->
+                <div class="mb-3">
+                    <label for="faculty" class="form-label">Assign Faculty:</label>
+                    <select class="form-select"
+                            id="faculty"
+                            name="facultyId"
+                            required>
+                        <option value="">Select a Faculty</option>
+                        <option th:each="faculty : ${allFaculties}"
+                                th:value="${faculty.facultyId}"
+                                th:text="${faculty.facultyName}"
+                                th:selected="${department.faculty != null and department.faculty.facultyId == faculty.facultyId}">
+                        </option>
+                    </select>
+                    <small class="form-text text-muted">Select one faculty for this department</small>
+                </div>
+
+                <!-- Teachers Selection -->
+                <div class="mb-3">
+                    <label for="teachers" class="form-label">Assign Teachers:</label>
+                    <select class="form-select"
+                            id="teachers"
+                            name="teacherIds"
+                            multiple
+                            size="5">
+                        <option th:each="teacher : ${allTeachers}"
+                                th:value="${teacher.id}"
+                                th:text="${teacher.user.firstName} + ' ' + ${teacher.user.lastName}">
+                        </option>
+                    </select>
+                    <small class="form-text text-muted">Hold Ctrl/Cmd to select multiple teachers</small>
+                </div>
+
+                <div class="mt-3">
+                    <button type="submit" class="btn btn-success">Add Department</button>
+                    <a th:href="@{/api/departments}" class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>

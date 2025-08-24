@@ -30,7 +30,7 @@ public class Group {
     private String groupName;
 
     @ManyToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "faculty_id", nullable = false)
+    @JoinColumn(name = "faculty_id")
     private Faculty faculty;
 
     @OneToMany(mappedBy = "group", cascade = CascadeType.ALL, fetch = FetchType.EAGER)

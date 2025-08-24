@@ -43,13 +43,11 @@
                        class="btn btn-primary btn-sm">View</a>
                     <a sec:authorize="hasAuthority('ADMIN')"
                        th:href="@{'/api/subjects/' + ${subject.subjectId} + '/edit'}"
-                       class="btn btn-warning btn-sm">Update
-                    </a>
-                    <a
-                            sec:authorize="hasAuthority('ADMIN')"
-                            th:href="@{'/api/subjects/' + ${subject.subjectId} + '/delete'}"
-                            class="btn btn-danger btn-sm">Delete
-                    </a></td>
+                       class="btn btn-warning btn-sm">Update</a>
+                    <a sec:authorize="hasAuthority('ADMIN')"
+                       th:href="@{'/api/subjects/' + ${subject.subjectId} + '/delete'}"
+                       class="btn btn-danger btn-sm">Delete</a>
+                </td>
             </tr>
             </tbody>
         </table>

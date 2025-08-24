@@ -29,7 +29,7 @@ public class Department {
     private String departmentName;
 
     @ManyToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "faculty_id", nullable = false)
+    @JoinColumn(name = "faculty_id")
     private Faculty faculty;
 
     @OneToMany(mappedBy = "department", cascade = CascadeType.ALL, fetch = FetchType.EAGER)

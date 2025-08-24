@@ -12,7 +12,9 @@ import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.test.web.servlet.MockMvc;
 import ua.foxminded.chyzhov.universitycms.config.SecurityConfiguration;
 import ua.foxminded.chyzhov.universitycms.entity.Faculty;
+import ua.foxminded.chyzhov.universitycms.service.DepartmentService;
 import ua.foxminded.chyzhov.universitycms.service.FacultyService;
+import ua.foxminded.chyzhov.universitycms.service.GroupService;
 
 import java.util.Arrays;
 import java.util.Optional;
@@ -36,6 +38,12 @@ public class FacultyControllerIntegrationTest {
     @MockitoBean
     private FacultyService facultyService;
 
+    @MockitoBean
+    private DepartmentService departmentService;
+
+    @MockitoBean
+    private GroupService groupService;
+
     private Faculty testFaculty1;
     private Faculty testFaculty2;
 
@@ -55,12 +63,12 @@ public class FacultyControllerIntegrationTest {
         Faculty savedFaculty = new Faculty();
         savedFaculty.setFacultyName("New Faculty");
 
-        given(facultyService.saveFaculty(any(Faculty.class))).willReturn(savedFaculty);
+        given(facultyService.saveFaculty(any(Faculty.class), eq(null), eq(null))).willReturn(savedFaculty);
 
         mvc.perform(post("/api/faculties")
                         .param("facultyName", "New Faculty"))
                 .andExpectAll((status().is3xxRedirection()),
-                        (redirectedUrlPattern("/faculties/{\\d+}")));
+                        (redirectedUrlPattern("/api/faculties/{\\d+}")));
     }
 
     @Test
@@ -68,12 +76,12 @@ public class FacultyControllerIntegrationTest {
 
         testFaculty1.setFacultyName("Updated Faculty 1");
 
-        given(facultyService.updateFaculty(any(Integer.class), any(Faculty.class))).willReturn(testFaculty1);
+        given(facultyService.updateFaculty(any(Integer.class), any(Faculty.class), eq(null), eq(null))).willReturn(testFaculty1);
 
         mvc.perform(put("/api/faculties/1")
                         .param("facultyName", "Updated Faculty 1"))
                 .andExpectAll((status().is3xxRedirection()),
-                        (redirectedUrl("/faculties/" + (testFaculty1.getFacultyId() + 1))));
+                        (redirectedUrl("/api/faculties/" + (testFaculty1.getFacultyId() + 1))));
     }
 
     @Test
@@ -109,8 +117,8 @@ public class FacultyControllerIntegrationTest {
 
         mvc.perform(delete("/api/faculties/{id}", facultyId))
                 .andExpect(status().is3xxRedirection())
-                .andExpect(view().name("redirect:/faculties"))
-                .andExpect(redirectedUrl("/faculties"));
+                .andExpect(view().name("redirect:/api/faculties"))
+                .andExpect(redirectedUrl("/api/faculties"));
 
         verify(facultyService, times(1)).deleteFacultyById(facultyId);
     }

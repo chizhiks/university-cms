@@ -54,11 +54,9 @@
                 </tr>
                 <tr>
                     <th>Department:</th>
-                    <td>
-                        <a th:href="@{'/api/departments/' + ${teacher.department.departmentId}}"
-                           th:text="${teacher.department.departmentId}"
-                           class="text-decoration-none text-dark">AA-111</a>
-                    </td>
+                    <a th:href="${teacher.department != null ? '/api/departments/' + teacher.department.departmentId : '#'}"
+                       th:text="${teacher.department != null ? teacher.department.departmentName : 'null'}"
+                       class="text-decoration-none text-dark">Department</a>
                 </tr>
                 <tr>
                     <th>Subjects:</th>

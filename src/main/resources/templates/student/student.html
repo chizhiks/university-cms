@@ -50,7 +50,8 @@
                 <tr>
                     <th>Group:</th>
                     <td>
-                        <a th:href="@{'/api/groups/' + ${student.group.groupId}}" th:text="${student.group.groupName}"
+                        <a th:href="${student.group != null ? '/api/groups/' + student.group.groupId : '#'}"
+                           th:text="${student.group != null ? student.group.groupName : 'null'}"
                            class="text-decoration-none text-dark">AA-111</a>
                     </td>
                 </tr>

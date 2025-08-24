@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
       layout:decorate="~{layouts/layout}">
 <head>
@@ -7,7 +8,17 @@
 </head>
 <body>
 <div layout:fragment="content">
-    <h1>All Faculties</h1>
+    <div class="d-flex justify-content-between align-items-center mb-3">
+
+        <h1>All Faculties</h1>
+
+        <a sec:authorize="hasAuthority('ADMIN')"
+           th:href="@{/api/faculties/new}"
+           class="btn btn-success">
+            <i class="fas fa-plus"></i> Add Faculty
+        </a>
+
+    </div>
 
     <div th:if="${faculties.empty}">
         <p>No faculties found</p>
@@ -27,11 +38,14 @@
                 <td th:text="${faculty.facultyId}">1</td>
                 <td th:text="${faculty.facultyName}">Name</td>
                 <td><a th:href="@{'/api/faculties/' + ${faculty.facultyId}}"
-                       class="btn btn-primary btn-sm">View</a> <a
-                        th:href="@{'/api/faculties/' + ${faculty.facultyId}}"
-                        class="btn btn-warning btn-sm">Update</a> <a
-                        th:href="@{'/api/faculties/' + ${faculty.facultyId}}"
-                        class="btn btn-danger btn-sm">Delete</a></td>
+                       class="btn btn-primary btn-sm">View</a>
+                    <a sec:authorize="hasAuthority('ADMIN')"
+                       th:href="@{'/api/faculties/' + ${faculty.facultyId} + '/edit'}"
+                       class="btn btn-warning btn-sm">Update</a>
+                    <a sec:authorize="hasAuthority('ADMIN')"
+                       th:href="@{'/api/faculties/' + ${faculty.facultyId} + '/delete'}"
+                       class="btn btn-danger btn-sm">Delete</a>
+                </td>
             </tr>
             </tbody>
         </table>

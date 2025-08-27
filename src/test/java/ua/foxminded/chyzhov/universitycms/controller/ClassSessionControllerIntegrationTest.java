@@ -233,7 +233,7 @@ public class ClassSessionControllerIntegrationTest {
                 .andExpect(jsonPath("$[0].sessionType", equalTo("TestType")))
                 .andExpect(jsonPath("$[0].teacher", containsString("Firstname1")))
                 .andExpect(jsonPath("$[0].group", equalTo("Test Group 1")))
-                .andExpect(jsonPath("$[0].room", equalTo(111)));
+                .andExpect(jsonPath("$[0].room", equalTo("111")));
     }
 
 }

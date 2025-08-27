@@ -6,7 +6,11 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ua.foxminded.chyzhov.universitycms.entity.Department;
+import ua.foxminded.chyzhov.universitycms.entity.Faculty;
+import ua.foxminded.chyzhov.universitycms.entity.Teacher;
 import ua.foxminded.chyzhov.universitycms.repository.DepartmentRepository;
+import ua.foxminded.chyzhov.universitycms.repository.FacultyRepository;
+import ua.foxminded.chyzhov.universitycms.repository.TeacherRepository;
 
 import java.util.List;
 import java.util.Optional;
@@ -18,20 +22,60 @@ public class DepartmentService {
     private final DepartmentRepository departmentRepository;
 
     private static final Logger logger = LoggerFactory.getLogger(DepartmentService.class);
+    private final FacultyRepository facultyRepository;
+    private final TeacherRepository teacherRepository;
 
-    @Transactional(readOnly = true)
-    public Department saveDepartment(Department department) {
+    @Transactional
+    public Department saveDepartment(Department department, int facultyId, List<Long> teacherIds) {
 
         if (departmentRepository.existsByDepartmentName(department.getDepartmentName())) {
             logger.error("Department with name: " + department.getDepartmentName() + " already exists");
             throw new RuntimeException("Department with name: " + department.getDepartmentName() + " already exists");
         }
+        
+        assignFaculty(department, facultyId);
 
         Department savedDepartment = departmentRepository.save(department);
+
+        assignTeachers(savedDepartment, teacherIds);
 
         logger.info("Department with id: {} was successfully saved", savedDepartment.getDepartmentId());
 
         return savedDepartment;
+    }
+
+    private void assignFaculty(Department department, int facultyId) {
+
+        Optional<Faculty> facultyOptional = facultyRepository.findById(facultyId);
+
+        if (facultyOptional.isPresent()) {
+
+            Faculty faculty = facultyOptional.get();
+
+            department.setFaculty(faculty);
+
+            if (!faculty.getDepartments().contains(department)) {
+                faculty.getDepartments().add(department);
+            }
+            logger.info("Assigned faculty with id: {} to department with id: {}", faculty.getFacultyId(), department.getDepartmentId());
+        }
+    }
+
+    private void assignTeachers(Department department, List<Long> teacherIds) {
+
+        if (teacherIds != null && !teacherIds.isEmpty()) {
+
+            List<Teacher> teachers = teacherRepository.findAllById(teacherIds);
+
+            department.setTeachers(teachers);
+
+            for (Teacher teacher : teachers) {
+                if (teacher.getDepartment() == null || teacher.getDepartment() != department) {
+                    teacher.setDepartment(department);
+                }
+            }
+            logger.info("Assigned {} teachers to department with id: {}", teachers.size(), department.getDepartmentId());
+        }
     }
 
     public List<Department> getAllDepartments() {
@@ -69,8 +113,8 @@ public class DepartmentService {
         return department;
     }
 
-    @Transactional(readOnly = true)
-    public Department updateDepartment(int id, Department departmentDetails) {
+    @Transactional
+    public Department updateDepartment(int id, Department departmentDetails, int facultyId, List<Long> teacherIds) {
 
         Optional<Department> optionalDepartment = departmentRepository.findById(id);
 
@@ -85,6 +129,8 @@ public class DepartmentService {
 
         department.setDepartmentName(departmentDetails.getDepartmentName());
 
+        assignRelationships(department, facultyId, teacherIds);
+
         Department updatedDepartment = departmentRepository.save(department);
 
         logger.info("Department with id: {} was successfully updated", department.getDepartmentId());
@@ -92,12 +138,52 @@ public class DepartmentService {
         return updatedDepartment;
     }
 
-    @Transactional(readOnly = true)
+    private void clearRelationships(Department department) {
+
+        clearFaculty(department);
+        clearTeachers(department);
+    }
+
+    private void clearTeachers (Department department) {
+
+        if (department.getTeachers() != null && !department.getTeachers().isEmpty()) {
+            for (Teacher teacher : department.getTeachers()) {
+                teacher.setDepartment(null);
+            }
+
+            department.getTeachers().clear();
+        }
+    }
+
+    private void clearFaculty (Department department) {
+
+        if (department.getFaculty() != null) {
+
+            department.getFaculty().getDepartments().remove(department);
+
+            department.setFaculty(null);
+        }
+    }
+
+    private void assignRelationships(Department department, int facultyId, List<Long> teacherIds) {
+
+        assignFaculty(department, facultyId);
+        assignTeachers(department, teacherIds);
+    }
+
+    @Transactional
     public void deleteDepartmentById(int id) {
+
+        Optional<Department> departmentOptional = departmentRepository.findById(id);
+
         if (!departmentRepository.existsById(id)) {
             logger.error("Department with id: {} not found", id);
             throw new RuntimeException("Department with id: " + id + " not found");
         }
+
+        Department department = departmentOptional.get();
+
+        clearRelationships(department);
 
         departmentRepository.deleteById(id);
 

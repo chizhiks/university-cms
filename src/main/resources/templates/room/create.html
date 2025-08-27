@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      layout:decorate="~{layouts/layout}">
+<head>
+    <title>Add Room</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <h1>Add New Room</h1>
+
+    <div class="card">
+        <div class="card-body">
+            <form th:action="@{/api/rooms}"
+                  th:object="${room}"
+                  method="post">
+
+                <div class="mb-3">
+                    <label for="roomNumber" class="form-label">Room Number:</label>
+                    <input type="number"
+                           class="form-control"
+                           id="roomNumber"
+                           th:field="*{roomNumber}"
+                           required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="capacity" class="form-label">Capacity:</label>
+                    <input type="number"
+                           class="form-control"
+                           id="capacity"
+                           th:field="*{capacity}"
+                           required>
+                </div>
+
+                <div class="mt-3">
+                    <button type="submit" class="btn btn-success">Add Room</button>
+                    <a th:href="@{/api/rooms}" class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>

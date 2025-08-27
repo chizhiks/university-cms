@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      layout:decorate="~{layouts/layout}">
+<head>
+    <title>Edit Room</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <h1>Edit Room</h1>
+
+    <div class="card">
+        <div class="card-body">
+            <form th:action="@{'/api/rooms/' + ${room.roomId}}"
+                  th:object="${room}"
+                  method="post">
+
+                <!-- Hidden field для PUT методу -->
+                <input type="hidden" name="_method" value="PUT">
+
+                <div class="mb-3">
+                    <label for="roomNumber" class="form-label">Room Number:</label>
+                    <input type="number"
+                           class="form-control"
+                           id="roomNumber"
+                           th:field="*{roomNumber}"
+                           required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="capacity" class="form-label">Capacity:</label>
+                    <input type="number"
+                           class="form-control"
+                           id="capacity"
+                           th:field="*{capacity}"
+                           required>
+                </div>
+
+                <div class="mt-3">
+                    <button type="submit" class="btn btn-primary">Update Room</button>
+                    <a th:href="@{'/api/rooms/' + ${room.roomId}}"
+                       class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>

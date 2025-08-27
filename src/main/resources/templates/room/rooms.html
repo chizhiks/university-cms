@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/layout}">
+<head>
+    <title>Rooms List</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+
+        <h1>All Rooms</h1>
+
+        <a sec:authorize="hasAuthority('ADMIN')"
+           th:href="@{/api/rooms/new}"
+           class="btn btn-success">
+            <i class="fas fa-plus"></i> Add Room
+        </a>
+
+    </div>
+
+    <div th:if="${rooms.empty}">
+        <p>No rooms found</p>
+    </div>
+
+    <div th:unless="${rooms.empty}">
+        <table class="table table-striped text-center align-middle">
+            <thead>
+            <tr>
+                <th>Room ID</th>
+                <th>Room Number</th>
+                <th>Capacity</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="room : ${rooms}">
+                <td th:text="${room.roomId}">1</td>
+                <td th:text="${room.roomNumber}">111</td>
+                <td th:text="${room.capacity}">111</td>
+                <td><a th:href="@{'/api/rooms/' + ${room.roomId}}"
+                       class="btn btn-primary btn-sm">View</a>
+                    <a sec:authorize="hasAuthority('ADMIN')"
+                       th:href="@{'/api/rooms/' + ${room.roomId} + '/edit'}"
+                       class="btn btn-warning btn-sm">Update</a>
+                    <a sec:authorize="hasAuthority('ADMIN')"
+                       th:href="@{'/api/rooms/' + ${room.roomId} + '/delete'}"
+                       class="btn btn-danger btn-sm">Delete</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

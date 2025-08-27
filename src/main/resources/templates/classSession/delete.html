@@ -31,28 +31,32 @@
                 <tr>
                     <th>Subject:</th>
                     <td>
-                        <a th:href="@{'/api/subjects/' + ${classSession.subject.subjectId}}" th:text="${classSession.subject.subjectName}"
+                        <a th:href="${classSession.subject != null ? '/api/subjects/' + classSession.subject.subjectId : '#'}"
+                           th:text="${classSession.subject != null ? classSession.subject.subjectName : 'null'}"
                            class="text-decoration-none text-dark">Programming</a>
                     </td>
                 </tr>
                 <tr>
                     <th>Teacher:</th>
                     <td>
-                        <a th:href="@{'/api/teachers/' + ${classSession.teacher.id}}" th:text="${classSession.teacher.user.firstName + ' ' + classSession.teacher.user.lastName}"
+                        <a th:href="${classSession.teacher != null ? '/api/teachers/' + classSession.teacher.id : '#'}"
+                           th:text="${classSession.teacher != null ? classSession.teacher.user.firstName + ' ' + classSession.teacher.user.lastName : 'null'}"
                            class="text-decoration-none text-dark">John Doe</a>
                     </td>
                 </tr>
                 <tr>
                     <th>Group:</th>
                     <td>
-                        <a th:href="@{'/api/groups/' + ${classSession.group.groupId}}" th:text="${classSession.group.groupName}"
+                        <a th:href="${classSession.group != null ? '/api/groups/' + classSession.group.groupId : '#'}"
+                           th:text="${classSession.group != null ? classSession.group.groupName : 'null'}"
                            class="text-decoration-none text-dark">AA-111</a>
                     </td>
                 </tr>
                 <tr>
                     <th>Room:</th>
                     <td>
-                        <a th:href="@{'/api/rooms/' + ${classSession.room.roomId}}" th:text="${classSession.room.roomNumber}"
+                        <a th:href="${classSession.room != null ? '/api/rooms/' + classSession.room.roomId : '#'}"
+                           th:text="${classSession.room != null ? classSession.room.roomNumber : 'null'}"
                            class="text-decoration-none text-dark">111</a>
                     </td>
                 </tr>

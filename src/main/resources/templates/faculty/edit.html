@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      layout:decorate="~{layouts/layout}">
+<head>
+    <title>Edit Faculty</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <h1>Edit Faculty</h1>
+
+    <div class="card">
+        <div class="card-body">
+            <form th:action="@{'/api/faculties/' + ${faculty.facultyId}}"
+                  th:object="${faculty}"
+                  method="post">
+
+                <!-- Hidden field для PUT методу -->
+                <input type="hidden" name="_method" value="PUT">
+
+                <div class="mb-3">
+                    <label for="facultyName" class="form-label">Faculty Name:</label>
+                    <input type="text"
+                           class="form-control"
+                           id="facultyName"
+                           th:field="*{facultyName}"
+                           required>
+                </div>
+
+                <!-- Departments Selection -->
+                <div class="mb-3">
+                    <label for="departments" class="form-label">Assign Departments:</label>
+                    <select class="form-select"
+                            id="departments"
+                            name="departmentIds"
+                            multiple
+                            size="5">
+                        <option th:each="department : ${allDepartments}"
+                                th:value="${department.departmentId}"
+                                th:text="${department.departmentName}"
+                                th:selected="${faculty.departments != null and #lists.contains(faculty.departments.![departmentId], department.departmentId)}">
+                        </option>
+                    </select>
+                    <small class="form-text text-muted">Hold Ctrl/Cmd to select multiple departments</small>
+                </div>
+
+                <!-- Groups Selection -->
+                <div class="mb-3">
+                    <label for="groups" class="form-label">Assign Groups:</label>
+                    <select class="form-select"
+                            id="groups"
+                            name="groupIds"
+                            multiple
+                            size="5">
+                        <option th:each="group : ${allGroups}"
+                                th:value="${group.groupId}"
+                                th:text="${group.groupName}"
+                                th:selected="${faculty.groups != null and #lists.contains(faculty.groups.![groupId], group.groupId)}">
+                        </option>
+                    </select>
+                    <small class="form-text text-muted">Hold Ctrl/Cmd to select multiple groups</small>
+                </div>
+
+                <div class="mt-3">
+                    <button type="submit" class="btn btn-primary">Update Faculty</button>
+                    <a th:href="@{'/api/faculties/' + ${faculty.facultyId}}"
+                       class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>

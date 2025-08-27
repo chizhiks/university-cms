@@ -45,7 +45,7 @@
                 <td th:text="${teacher.user.lastName}">Surname</td>
                 <td th:text="${teacher.user.email}">email@example.com</td>
                 <td th:text="${teacher.position}">Position</td>
-                <td th:text="${teacher.department.departmentId}">1</td>
+                <td th:text="${teacher.department != null ? teacher.department.departmentId : ''}">1</td>
                 <td><a th:href="@{'/api/teachers/' + ${teacher.id}}"
                        class="btn btn-primary btn-sm">View</a>
                     <a sec:authorize="hasAuthority('ADMIN')"

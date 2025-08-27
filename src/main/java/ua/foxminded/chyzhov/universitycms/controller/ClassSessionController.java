@@ -130,13 +130,31 @@ public class ClassSessionController {
         String startTime = eventDate + "T" + classSession.getStartTime();
         String endTime = eventDate + "T" + classSession.getEndTime();
 
+        String subjectName = classSession.getSubject() != null
+                ? classSession.getSubject().getSubjectName()
+                : "Unknown Subject";
+
+        String teacherName = "Unknown Teacher";
+        if (classSession.getTeacher() != null && classSession.getTeacher().getUser() != null) {
+            teacherName = (classSession.getTeacher().getPosition() != null ? classSession.getTeacher().getPosition() + ' ' : "") +
+                    classSession.getTeacher().getUser().getFirstName() + " " + classSession.getTeacher().getUser().getLastName();
+        }
+
+        String groupName = classSession.getGroup() != null
+                ? classSession.getGroup().getGroupName()
+                : "Unknown Group";
+
+        String roomNumber = classSession.getRoom() != null
+                ? String.valueOf(classSession.getRoom().getRoomNumber())
+                : "No Room";
+
         return Map.of(
                 "id", classSession.getSessionId(),
-                "title", classSession.getSubject().getSubjectName() + " (" + classSession.getSessionType() + ")",
+                "title", subjectName + " (" + classSession.getSessionType() + ")",
                 "sessionType", classSession.getSessionType(),
-                "teacher", classSession.getTeacher().getPosition() + " " + classSession.getTeacher().getUser().getFirstName() + " " + classSession.getTeacher().getUser().getLastName(),
-                "group", classSession.getGroup().getGroupName(),
-                "room", classSession.getRoom().getRoomNumber(),
+                "teacher", teacherName,
+                "group", groupName,
+                "room", roomNumber,
                 "start", startTime,
                 "end", endTime
         );
@@ -153,6 +171,24 @@ public class ClassSessionController {
 
         LocalDate currentDate = startDate;
 
+        String subjectName = classSession.getSubject() != null
+                ? classSession.getSubject().getSubjectName()
+                : "Unknown Subject";
+
+        String teacherName = "Unknown Teacher";
+        if (classSession.getTeacher() != null && classSession.getTeacher().getUser() != null) {
+            teacherName = (classSession.getTeacher().getPosition() != null ? classSession.getTeacher().getPosition() + ' ' : "") +
+                    classSession.getTeacher().getUser().getFirstName() + " " + classSession.getTeacher().getUser().getLastName();
+        }
+
+        String groupName = classSession.getGroup() != null
+                ? classSession.getGroup().getGroupName()
+                : "Unknown Group";
+
+        String roomNumber = classSession.getRoom() != null
+                ? String.valueOf(classSession.getRoom().getRoomNumber())
+                : "No Room";
+
         while (!currentDate.isAfter(endDate)) {
 
             String startTime = currentDate + "T" + classSession.getStartTime();
@@ -160,11 +196,11 @@ public class ClassSessionController {
 
             allEvents.add(Map.of(
                     "id", classSession.getSessionId(),
-                    "title", classSession.getSubject().getSubjectName() + " (" + classSession.getSessionType() + ")",
+                    "title", subjectName + " (" + classSession.getSessionType() + ")",
                     "sessionType", classSession.getSessionType(),
-                    "teacher", classSession.getTeacher().getPosition() + " " + classSession.getTeacher().getUser().getFirstName() + " " + classSession.getTeacher().getUser().getLastName(),
-                    "group", classSession.getGroup().getGroupName(),
-                    "room", classSession.getRoom().getRoomNumber(),
+                    "teacher", teacherName,
+                    "group", groupName,
+                    "room", roomNumber,
                     "start", startTime,
                     "end", endTime
             ));

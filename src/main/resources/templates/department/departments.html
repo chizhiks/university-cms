@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
       layout:decorate="~{layouts/layout}">
 <head>
@@ -7,7 +8,17 @@
 </head>
 <body>
 <div layout:fragment="content">
-    <h1>All Departments</h1>
+    <div class="d-flex justify-content-between align-items-center mb-3">
+
+        <h1>All Departments</h1>
+
+        <a sec:authorize="hasAuthority('ADMIN')"
+           th:href="@{/api/departments/new}"
+           class="btn btn-success">
+            <i class="fas fa-plus"></i> Add Department
+        </a>
+
+    </div>
 
     <div th:if="${departments.empty}">
         <p>No departments found</p>
@@ -27,13 +38,16 @@
             <tr th:each="department : ${departments}">
                 <td th:text="${department.departmentId}">1</td>
                 <td th:text="${department.departmentName}">Name</td>
-                <td th:text="${department.faculty.facultyId}">1</td>
+                <td th:text="${department.faculty != null ? department.faculty.facultyId : ''}">1</td>
                 <td><a th:href="@{'/api/departments/' + ${department.departmentId}}"
-                       class="btn btn-primary btn-sm">View</a> <a
-                        th:href="@{'/api/departments/' + ${department.departmentId}}"
-                        class="btn btn-warning btn-sm">Update</a> <a
-                        th:href="@{'/api/departments/' + ${department.departmentId}}"
-                        class="btn btn-danger btn-sm">Delete</a></td>
+                       class="btn btn-primary btn-sm">View</a>
+                    <a sec:authorize="hasAuthority('ADMIN')"
+                       th:href="@{'/api/departments/' + ${department.departmentId} + '/edit'}"
+                       class="btn btn-warning btn-sm">Update</a>
+                    <a sec:authorize="hasAuthority('ADMIN')"
+                       th:href="@{'/api/departments/' + ${department.departmentId} + '/delete'}"
+                       class="btn btn-danger btn-sm">Delete</a>
+                </td>
             </tr>
             </tbody>
         </table>

@@ -16,7 +16,6 @@ import ua.foxminded.chyzhov.universitycms.entity.Group;
 import ua.foxminded.chyzhov.universitycms.service.*;
 
 import java.util.Arrays;
-import java.util.List;
 import java.util.Optional;
 
 import static org.hamcrest.Matchers.*;

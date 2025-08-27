@@ -39,7 +39,7 @@
             <tr th:each="group : ${groups}">
                 <td th:text="${group.groupId}">1</td>
                 <td th:text="${group.groupName}">AA-11</td>
-                <td th:text="${group.faculty.facultyId}">1</td>
+                <td th:text="${group.faculty != null ? group.faculty.facultyId : ''}">1</td>
                 <td><a th:href="@{'/api/groups/' + ${group.groupId}}"
                        class="btn btn-primary btn-sm">View</a>
                     <a sec:authorize="hasAuthority('ADMIN')"

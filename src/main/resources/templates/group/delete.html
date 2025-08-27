@@ -30,7 +30,9 @@
                 </tr>
                 <tr>
                     <th>Faculty Name:</th>
-                    <td th:text="${group.faculty.facultyName}">Faculty</td>
+                    <a th:href="${group.faculty != null ? '/api/faculties/' + group.faculty.facultyId : '#'}"
+                       th:text="${group.faculty != null ? group.faculty.facultyName : 'null'}"
+                       class="text-decoration-none text-dark">Faculty</a>
                 </tr>
                 <tr>
                     <th>Students:</th>

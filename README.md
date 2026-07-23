@@ -28,16 +28,16 @@ Spring Security enforces authorization server-side:
 
 ## Tech Stack
 
-| Category | Technology |
-|---|---|
-| Language | Java |
-| Framework | Spring Framework (Spring MVC, Spring Web) |
-| Security | Spring Security (form login, role-based authorization) |
-| ORM | Hibernate / Spring Data JPA |
-| Database | PostgreSQL |
-| Migrations | Flyway |
-| View Layer | Thymeleaf, Bootstrap, HTML5, CSS3 |
-| Testing | JUnit, Testcontainers |
+| Category   | Technology                                             |
+|-------------|-----------------------------------------------------------|
+| Language   | Java                                                   |
+| Framework  | Spring Framework (Spring MVC, Spring Web)              |
+| Security   | Spring Security (form login, role-based authorization) |
+| ORM        | Hibernate / Spring Data JPA                            |
+| Database   | PostgreSQL                                             |
+| Migrations | Flyway                                                  |
+| View Layer | Thymeleaf, Bootstrap, HTML5, CSS3                       |
+| Testing    | JUnit, Testcontainers                                   |
 
 ## Architecture
 
@@ -86,10 +86,15 @@ The project has both repository-level and full controller-level (HTTP integratio
 ```bash
 git clone https://github.com/chizhiks/university-cms.git
 cd university-cms
-mvn spring-boot:run
+
+docker compose up --build
 ```
 
-Requires a local PostgreSQL instance; schema is managed automatically by Flyway on startup. Tests (`mvn test`) spin up their own PostgreSQL via Testcontainers — Docker must be running.
+One command builds the app image, starts PostgreSQL, waits for it to become healthy, then starts the app. Flyway applies the schema automatically on startup — no local Java, Maven, or PostgreSQL installation needed.
+
+App runs on `http://localhost:8080`.
+
+Tests (`mvn test`) spin up their own PostgreSQL via Testcontainers — Docker must be running.
 
 ## Author
 
